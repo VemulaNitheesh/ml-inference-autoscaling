@@ -1,0 +1,23 @@
+# Helm values for prometheus-adapter: exposes inference_requests_in_flight through the
+# custom metrics API so a plain HPA can use it (scaler B).
+# Resource metrics (kubectl top, CPU HPA) stay with metrics-server: no `rules.resource` here.
+prometheus:
+  url: http://prom-kube-prometheus-stack-prometheus.monitoring.svc
+  port: 9090
+
+# How often the adapter refreshes its list of available series. Part of the pipeline delay
+# that scaler B pays and KEDA does not; kept short so the comparison is not unfairly slow.
+metricsRelistInterval: 15s
+
+rules:
+  default: false
+  custom:
+    - seriesQuery: 'inference_requests_in_flight{namespace!="",pod!=""}'
+      resources:
+        overrides:
+          namespace: {resource: namespace}
+          pod: {resource: pod}
+      name:
+        matches: "^inference_requests_in_flight$"
+        as: "inference_requests_in_flight"
+      metricsQuery: 'sum(<<.Series>>{<<.LabelMatchers>>}) by (<<.GroupBy>>)'

@@ -1,15 +1,18 @@
-"""Automated autoscaler runs for one scaler (default: CPU HPA).
- 
-For each load (normal, bursty) x 3 runs:
-  1. precheck: 1 idle replica, HPA config as expected, /health /predict /metrics OK
-  2. record cluster state and run Locust
-  3. keep recording until the Deployment is back to 1 pod
-  4. save raw data and summary.json
+"""Automated autoscaler runs for one scaler (cpu-hpa, hpa-inflight or keda).
+
+For each load (normal, bursty, heavy) x 3 runs:
+  1. activate the selected scaler (removes the others) and reset to 1 replica
+  2. precheck: 1 idle replica, scaler config as expected, /health /predict /metrics OK
+  3. record cluster state and run Locust
+  4. keep recording until the Deployment is back to 1 pod
+  5. save raw data and summary.json
 test_aggregate then writes mean/std/CV and pooled percentiles per load.
- 
-Run from the project root:
-    pytest -v -s tests/test_scaler_runs.py
-    pytest -v -s tests/test_scaler_runs.py -k normal-run1      # one run only
+
+Load levels are multiples of C (requests/sec one pod sustains under the SLO), measured by
+tests/calibrate_c.py. Each Locust user sends ~1 request/sec, so users ~= requests/sec.
+
+Run from the project root (normally via scripts/run_experiment.sh):
+    SCALER=keda pytest -v -s tests/test_scaler_runs.py -k normal-run1   # one run only
 """
 import csv
 import json
@@ -29,25 +32,59 @@ from pathlib import Path
 import pytest
  
 ROOT = Path(__file__).resolve().parents[1]
-SCALER = os.environ.get("SCALER", "cpu-hpa")
-HPA_NAME = os.environ.get("HPA_NAME", "ml-inference-keda" if SCALER == "keda" else "ml-inference-cpu")
+SCALER = os.environ.get("SCALER", "cpu-hpa")  # cpu-hpa | hpa-inflight | keda
+SCALER_SETTINGS = {
+    "cpu-hpa": {"hpa": "ml-inference-cpu", "manifest": "k8s/scalers/hpa-cpu.yaml"},
+    "hpa-inflight": {"hpa": "ml-inference-inflight", "manifest": "k8s/scalers/hpa-inflight.yaml"},
+    "keda": {"hpa": "ml-inference-keda", "manifest": "k8s/scaledobject-keda.yaml"},
+}
+if SCALER not in SCALER_SETTINGS:
+    raise SystemExit(f"SCALER must be one of {list(SCALER_SETTINGS)}, got {SCALER!r}")
+HPA_NAME = os.environ.get("HPA_NAME", SCALER_SETTINGS[SCALER]["hpa"])
 SCALEDOBJECT_NAME = os.environ.get("SCALEDOBJECT_NAME", "ml-inference-keda")
-PROM_URL = os.environ.get("PROM_URL", "http://localhost:9090")  # optional: for the in-flight total
+PROM_URL = os.environ.get("PROM_URL", "http://localhost:9090")  # needed for the in-flight total
 DEPLOYMENT = "ml-inference"
 LABEL = "app=ml-inference"
-RESULTS = ROOT / "results" / "runs" / SCALER
- 
-LOADS = ["normal", "bursty"]
+EXPERIMENT = os.environ.get("EXPERIMENT", "exp2_controlled")
+RESULTS = ROOT / "results" / EXPERIMENT / SCALER
+
+LOADS = ["normal", "bursty", "heavy"]
 RUNS = 3
 SLO_MS = 500
 SAMPLE_S = 2.0
 REQUEST_CPU_M = 250
 IDLE_CPU_M = 50                 # total pod CPU must be below this before a run starts
 SETTLE_TIMEOUT_S = 900
-EXPECTED = {"min": 1, "max": 4, "iterations": "50", "matrix_size": "256"}
- 
-NORMAL = {"users": 40, "spawn": 4, "seconds": 240}
-BURST = {"base": 4, "spike": 40, "lead": 180, "spike_s": 60, "gap": 180, "spikes": 3, "tail": 180, "spawn": 50}
+EXPECTED = {"min": 1, "max": 8, "iterations": "50", "matrix_size": "256"}
+
+
+def _read_c():
+    if os.environ.get("C_RPS"):
+        return float(os.environ["C_RPS"])
+    cal = ROOT / "results" / "calibration.json"
+    return float(json.loads(cal.read_text())["C_RPS"]) if cal.exists() else None
+
+
+C_RPS = _read_c()  # requests/sec one pod sustains with p95 under the SLO
+# Load levels as multiples of C. CPU HPA targets 50% of the CPU *request* (= 25% of the
+# 500m limit), so it needs about 4 pods per C of load; these defaults keep that in mind.
+MULT = {
+    "normal": float(os.environ.get("MULT_NORMAL", "1.0")),
+    "bursty_base": float(os.environ.get("MULT_BURSTY_BASE", "0.25")),
+    "bursty_spike": float(os.environ.get("MULT_BURSTY_SPIKE", "2.0")),
+    "heavy": float(os.environ.get("MULT_HEAVY", "3.0")),
+}
+
+
+def users_for(multiple):
+    return max(1, round(multiple * (C_RPS or 1.0)))
+
+
+NORMAL = {"users": users_for(MULT["normal"]), "spawn": max(1, users_for(MULT["normal"]) // 10),
+          "seconds": int(os.environ.get("NORMAL_SECONDS", "480"))}
+BURST = {"base": users_for(MULT["bursty_base"]), "spike": users_for(MULT["bursty_spike"]),
+         "lead": 180, "spike_s": 60, "gap": 180, "spikes": 3, "tail": 180, "spawn": 50}
+HEAVY = {"users": users_for(MULT["heavy"]), "ramp_s": 120, "hold_s": 360, "step_s": 10, "spawn": 50}
  
 REQUEST_LOGGER = '''import csv
 import os
@@ -191,6 +228,16 @@ def hpa_state():
                         "target", {}
                     ).get("averageUtilization")
 
+        elif metric_type == "Pods":
+            pods_metric = m.get("pods", {})
+            metric_current = metric_number(pods_metric.get("current", {}).get("averageValue"))
+            metric_name = pods_metric.get("metric", {}).get("name")
+            for spec_metric in h["spec"].get("metrics", []):
+                if spec_metric.get("type") == "Pods" and \
+                        spec_metric["pods"].get("metric", {}).get("name") == metric_name:
+                    metric_target = metric_number(spec_metric["pods"].get("target", {}).get("averageValue"))
+                    break
+
         elif metric_type == "External":
             external = m.get("external", {})
             current = external.get("current", {})
@@ -313,6 +360,15 @@ def check_cluster():
         ]
         if not external_metrics:
             problems.append("KEDA HPA has no External metric")
+
+    if SCALER == "hpa-inflight":
+        raw = sh("kubectl", "get", "--raw",
+                 "/apis/custom.metrics.k8s.io/v1beta1/namespaces/default/pods/*/inference_requests_in_flight")
+        if "inference_requests_in_flight" not in raw:
+            problems.append("custom metrics API does not serve inference_requests_in_flight "
+                            "(is prometheus-adapter installed?)")
+        if not [m for m in spec.get("metrics", []) if m.get("type") == "Pods"]:
+            problems.append("HPA has no Pods metric")
 
     inflight = prom_in_flight()
     if inflight is None:
@@ -455,7 +511,7 @@ def wait_until_settled(collector, timeout):
  
 # ---------------------------------------------------------------- load definitions
 def step_times(load):
-    if load == "normal":
+    if load in ("normal", "heavy"):
         return [0.0]
     return [BURST["lead"] + i * (BURST["spike_s"] + BURST["gap"]) for i in range(BURST["spikes"])]
  
@@ -477,6 +533,14 @@ def burst_stages():
     return stages
  
  
+def heavy_stages():
+    """Ramp linearly to the heavy level over ramp_s, then hold."""
+    n = HEAVY["ramp_s"] // HEAVY["step_s"]
+    stages = [((i + 1) * HEAVY["step_s"], max(1, round(HEAVY["users"] * (i + 1) / n))) for i in range(n)]
+    stages.append((HEAVY["ramp_s"] + HEAVY["hold_s"], HEAVY["users"]))
+    return stages
+
+
 def run_locust(load, run_dir):
     (run_dir / "request_logger.py").write_text(REQUEST_LOGGER)
     files = [ROOT / "load" / "locustfile.py", run_dir / "request_logger.py"]
@@ -485,9 +549,10 @@ def run_locust(load, run_dir):
         extra = ["-u", str(NORMAL["users"]), "-r", str(NORMAL["spawn"]), "-t", f"{NORMAL['seconds']}s"]
         duration = NORMAL["seconds"]
     else:
-        stages = burst_stages()
+        stages = burst_stages() if load == "bursty" else heavy_stages()
+        spawn = BURST["spawn"] if load == "bursty" else HEAVY["spawn"]
         (run_dir / "shape.py").write_text(
-            SHAPE_TEMPLATE.replace("__STAGES__", repr(stages)).replace("__SPAWN__", str(BURST["spawn"])))
+            SHAPE_TEMPLATE.replace("__STAGES__", repr(stages)).replace("__SPAWN__", str(spawn)))
         files.append(run_dir / "shape.py")
         duration = stages[-1][0]
     cmd = [sys.executable, "-m", "locust", "-f", ",".join(map(str, files)), "--headless",
@@ -554,17 +619,21 @@ def summarize(run_dir, load, collector):
     currents = [d["hpa_current"] for d in series if d["hpa_current"] is not None]
     s["peak_replicas"] = max(currents) if currents else None
     s["peak_pods"] = max(d["pods_total"] for d in series)
-    first_peak = next(
-        (d["t"] for d in series if d["hpa_current"] == s["peak_replicas"]),
-        None
-    )
-    # All times in series are relative to the first request timestamp.
-    # This avoids negative values when a bursty run reaches its peak
-    # during the initial baseline period.
-    s["time_to_peak_s"] = first_peak
-    s["time_to_peak_definition"] = "seconds from first request timestamp to first observed peak replica count"
+    peaks = []
+    for st in step_times(load):
+        end = (st + BURST["spike_s"] + 120) if load == "bursty" else load_end
+        win = [d for d in series if st <= d["t"] <= end and d["hpa_current"] is not None]
+        if not win:
+            peaks.append(None)
+            continue
+        top = max(d["hpa_current"] for d in win)
+        peaks.append(next(d["t"] for d in win if d["hpa_current"] == top) - st)
+    s["time_to_peak_s_per_step"] = peaks
+    s["time_to_peak_s"] = mean_or_none(peaks)
+    s["time_to_peak_definition"] = ("seconds from the start of each load step to the first moment the "
+                                    "replica count reached its maximum inside that step's window; mean over steps")
  
-    t_down_from = load_end if load == "normal" else last_spike_end()
+    t_down_from = last_spike_end() if load == "bursty" else load_end
     s["scale_down_s"] = settle_delay(series, t0, t_down_from)
  
     desired = [d["hpa_desired"] for d in series if d["hpa_desired"] is not None]
@@ -584,6 +653,8 @@ def summarize(run_dir, load, collector):
     inflight = [d["inflight_total"] for d in during if d["inflight_total"] is not None]
     s["inflight_mean"] = mean_or_none(inflight)
     s["inflight_max"] = max(inflight) if inflight else None
+    s["inflight_p95"] = pct(inflight, 95) if inflight else None
+    s["users_peak"] = {"normal": NORMAL["users"], "bursty": BURST["spike"], "heavy": HEAVY["users"]}[load]
  
     startups = [r["ready"] - r["created"] for r in collector.pods_seen.values()
                 if r["ready"] and r["created"] >= t0 - 5]
@@ -602,12 +673,35 @@ def summarize(run_dir, load, collector):
     return s
  
  
+# ---------------------------------------------------------------- scaler activation
+@pytest.fixture(scope="session")
+def activate_scaler():
+    """Make the selected scaler the only active autoscaler and start from 1 replica."""
+    if os.environ.get("SKIP_ACTIVATE") == "1":
+        return
+    for name in ("ml-inference-cpu", "ml-inference-inflight"):
+        sh("kubectl", "delete", "hpa", name, "--ignore-not-found")
+    sh("kubectl", "delete", "scaledobject", SCALEDOBJECT_NAME, "--ignore-not-found")  # also removes KEDA's HPA
+    sh("kubectl", "scale", "deployment", DEPLOYMENT, "--replicas=1")
+    sh("kubectl", "rollout", "status", f"deployment/{DEPLOYMENT}", "--timeout=300s", timeout=330)
+    applied = subprocess.run(["kubectl", "apply", "-f", str(ROOT / SCALER_SETTINGS[SCALER]["manifest"])],
+                             capture_output=True, text=True)
+    assert applied.returncode == 0, applied.stderr
+    for _ in range(40):  # KEDA creates its HPA a few seconds after the ScaledObject
+        if kube_json("get", "hpa", HPA_NAME):
+            return
+        time.sleep(3)
+    raise AssertionError(f"HPA {HPA_NAME} did not appear after applying {SCALER}")
+
+
 # ---------------------------------------------------------------- the tests
 CASES = [(load, run) for load in LOADS for run in range(1, RUNS + 1)]
  
  
+@pytest.mark.usefixtures("activate_scaler")
 @pytest.mark.parametrize("load,run", CASES, ids=[f"{l}-run{r}" for l, r in CASES])
 def test_run(load, run):
+    assert C_RPS, "C is unknown: run `python tests/calibrate_c.py` first (or export C_RPS=<value>)"
     run_dir = RESULTS / load / f"run{run}"
     if (run_dir / "summary.json").exists():
         pytest.skip(f"{run_dir} already complete")
@@ -636,7 +730,9 @@ def test_run(load, run):
     (run_dir / "hpa_describe.log").write_text(sh("kubectl", "describe", "hpa", HPA_NAME))
     meta = {
         "scaler": SCALER, "hpa_name": HPA_NAME, "load": load, "run": run, "slo_ms": SLO_MS,
-        "normal": NORMAL, "bursty": BURST, "sample_interval_s": SAMPLE_S,
+        "experiment": EXPERIMENT, "C_RPS": C_RPS, "multiples_of_C": MULT,
+        "user_rps": os.environ.get("USER_RPS", "1"),
+        "normal": NORMAL, "bursty": BURST, "heavy": HEAVY, "sample_interval_s": SAMPLE_S,
         "locust_started_epoch": started, "locust_finished_epoch": finished,
         "settled_epoch": settled, "locust_cmd": cmd, "expected": EXPECTED,
         "versions": {

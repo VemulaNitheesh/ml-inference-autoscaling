@@ -8,7 +8,7 @@ spec:
     kind: Deployment
     name: ml-inference
   minReplicas: 1
-  maxReplicas: 4
+  maxReplicas: 8
   metrics:
     - type: Resource
       resource:
@@ -16,6 +16,22 @@ spec:
         target:
           type: Utilization
           averageUtilization: 50
+  # Identical behavior block for all three scalers (cpu-hpa, hpa-inflight, keda).
   behavior:
     scaleDown:
       stabilizationWindowSeconds: 120
+      selectPolicy: Max
+      policies:
+        - type: Percent
+          value: 100
+          periodSeconds: 15
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      selectPolicy: Max
+      policies:
+        - type: Pods
+          value: 4
+          periodSeconds: 15
+        - type: Percent
+          value: 100
+          periodSeconds: 15
