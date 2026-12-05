@@ -11,10 +11,15 @@ PAYLOAD = json.loads(
 
 # Requests per second sent by ONE simulated user.
 #   1 (default): each user sends at most 1 request/sec, so users ~= offered requests/sec.
-#                This gives controlled load levels (a "light" baseline really is light).
-#   0          : no think time. Every user sends back-to-back and keeps a pod's CPU
-#                saturated (the saturation mode used in experiment 1).
+#   0          : no think time. Every user sends back-to-back and keeps a pod's CPU busy
+#                (saturation mode, LOAD_MODEL=saturation in the test harness).
 USER_RPS = float(os.getenv("USER_RPS", "1"))
+
+# Client timeouts (connect, read) in seconds. Without them a request sent to a pod that is
+# being removed can hang for minutes and distort the latency tail; with them it is recorded
+# as a failure after at most CONNECT_TIMEOUT + READ_TIMEOUT seconds.
+CONNECT_TIMEOUT = float(os.getenv("CONNECT_TIMEOUT_S", "5"))
+READ_TIMEOUT = float(os.getenv("READ_TIMEOUT_S", "30"))
 
 
 class InferenceUser(HttpUser):
@@ -28,5 +33,6 @@ class InferenceUser(HttpUser):
             "/predict",
             json=PAYLOAD,
             headers={"Connection": "close"},
+            timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
             name="/predict"
         )

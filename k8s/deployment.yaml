@@ -14,10 +14,23 @@ spec:
       labels:
         app: ml-inference
     spec:
+      # Give kube-proxy time to drop the endpoint before the process stops, and let in-flight
+      # requests finish; without this, scale-in under load produces 'connection refused' errors.
+      terminationGracePeriodSeconds: 60
       containers:
         - name: ml-inference
           image: ml-inference:v2
           imagePullPolicy: IfNotPresent
+          env:
+            # Synthetic CPU work per request (50 x 256x256 matrix-vector products, see inference-app/cpu_workload.py).
+            - name: CPU_WORKLOAD_ITERATIONS
+              value: "50"
+            - name: CPU_WORKLOAD_MATRIX_SIZE
+              value: "256"
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "10"]
           ports:
             - name: http
               containerPort: 8000

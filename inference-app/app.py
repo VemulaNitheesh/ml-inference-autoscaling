@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 import numpy as np
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.responses import Response
-from prometheus_client import CONTENT_TYPE_LATEST, Gauge, generate_latest
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, generate_latest
 from starlette.concurrency import run_in_threadpool
 
 from cpu_workload import CpuWorkload, WorkloadConfigurationError
@@ -22,6 +22,11 @@ LOGGER = logging.getLogger("ml_inference")
 IN_FLIGHT = Gauge(
     "inference_requests_in_flight",
     "Prediction requests accepted and not yet completed",
+)
+
+REQUESTS_TOTAL = Counter(
+    "inference_requests_total",
+    "Total number of prediction requests",
 )
 
 
@@ -147,6 +152,7 @@ async def predict(
     request: Request,
 ) -> PredictionResponse:
     """Count the request before submitting prediction to the worker pool."""
+    REQUESTS_TOTAL.inc()
     IN_FLIGHT.inc()
 
     try:

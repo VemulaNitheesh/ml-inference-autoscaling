@@ -1,23 +1,27 @@
-"""Automated autoscaler runs for one scaler (cpu-hpa, hpa-inflight or keda).
+"""Automated autoscaler runs for one scaler (cpu-hpa, hpa-inflight, keda, or static).
 
-For each load (normal, bursty, heavy) x 3 runs:
+For each load x RUNS (default 10) runs:
   1. activate the selected scaler (removes the others) and reset to 1 replica
-  2. precheck: 1 idle replica, scaler config as expected, /health /predict /metrics OK
-  3. record cluster state and run Locust
-  4. keep recording until the Deployment is back to 1 pod
+  2. precheck: 1 idle replica, scaler configured with the calibrated targets, endpoints OK
+  3. record cluster state and run Locust (separate machine recommended)
+  4. keep recording until the Deployment is back to its baseline replica count
   5. save raw data and summary.json
-test_aggregate then writes mean/std/CV and pooled percentiles per load.
+test_aggregate writes mean/std/CV and pooled percentiles; scripts/analyze_stats.py runs the tests.
 
-Load levels are multiples of C (requests/sec one pod sustains under the SLO), measured by
-tests/calibrate_c.py. Each Locust user sends ~1 request/sec, so users ~= requests/sec.
+LOAD_MODEL=controlled (default): loads are multiples of C (req/s one pod sustains under the SLO),
+  measured by tests/calibrate_c.py; each Locust user sends ~1 request/s, so users ~= req/s.
+LOAD_MODEL=saturation: users send back-to-back (no think time); absolute user counts.
 
-Run from the project root (normally via scripts/run_experiment.sh):
-    SCALER=keda pytest -v -s tests/test_scaler_runs.py -k normal-run1   # one run only
+Targets for the scalers come from results/targets.json (scripts/derive_targets.py).
+Normally run through scripts/run_experiment.sh.  One run only:
+    SCALER=keda pytest -v -s tests/test_scaler_runs.py -k normal-run1
 """
+import bisect
 import csv
 import json
 import math
 import os
+import platform
 import shutil
 import statistics
 import subprocess
@@ -32,11 +36,13 @@ from pathlib import Path
 import pytest
  
 ROOT = Path(__file__).resolve().parents[1]
-SCALER = os.environ.get("SCALER", "cpu-hpa")  # cpu-hpa | hpa-inflight | keda
+SCALER = os.environ.get("SCALER", "cpu-hpa")  # cpu-hpa | hpa-inflight | keda | static
+GENERATED = ROOT / "k8s" / "generated"
 SCALER_SETTINGS = {
-    "cpu-hpa": {"hpa": "ml-inference-cpu", "manifest": "k8s/scalers/hpa-cpu.yaml"},
-    "hpa-inflight": {"hpa": "ml-inference-inflight", "manifest": "k8s/scalers/hpa-inflight.yaml"},
-    "keda": {"hpa": "ml-inference-keda", "manifest": "k8s/scaledobject-keda.yaml"},
+    "cpu-hpa": {"hpa": "ml-inference-cpu", "manifest": GENERATED / "hpa-cpu.yaml"},
+    "hpa-inflight": {"hpa": "ml-inference-inflight", "manifest": GENERATED / "hpa-inflight.yaml"},
+    "keda": {"hpa": "ml-inference-keda", "manifest": GENERATED / "scaledobject-keda.yaml"},
+    "static": {"hpa": None, "manifest": None},   # fixed replica count: noise-floor control
 }
 if SCALER not in SCALER_SETTINGS:
     raise SystemExit(f"SCALER must be one of {list(SCALER_SETTINGS)}, got {SCALER!r}")
@@ -45,34 +51,46 @@ SCALEDOBJECT_NAME = os.environ.get("SCALEDOBJECT_NAME", "ml-inference-keda")
 PROM_URL = os.environ.get("PROM_URL", "http://localhost:9090")  # needed for the in-flight total
 DEPLOYMENT = "ml-inference"
 LABEL = "app=ml-inference"
-EXPERIMENT = os.environ.get("EXPERIMENT", "exp2_controlled")
+STATIC_REPLICAS = int(os.environ.get("STATIC_REPLICAS", "1"))
+MAX_REPLICAS = int(os.environ.get("MAX_REPLICAS", "10"))
+LOAD_MODEL = os.environ.get("LOAD_MODEL", "controlled")   # controlled | saturation
+if LOAD_MODEL not in ("controlled", "saturation"):
+    raise SystemExit("LOAD_MODEL must be 'controlled' or 'saturation'")
+EXPERIMENT = os.environ.get("EXPERIMENT", "exp3_calibrated" if LOAD_MODEL == "controlled" else "exp1_saturation_v2")
 RESULTS = ROOT / "results" / EXPERIMENT / SCALER
 
-LOADS = ["normal", "bursty", "heavy"]
-RUNS = 3
+LOADS = ["normal", "bursty", "heavy"] if LOAD_MODEL == "controlled" else ["normal", "bursty"]
+RUNS = int(os.environ.get("RUNS", "10"))
 SLO_MS = 500
 SAMPLE_S = 2.0
 REQUEST_CPU_M = 250
 IDLE_CPU_M = 50                 # total pod CPU must be below this before a run starts
 SETTLE_TIMEOUT_S = 900
-EXPECTED = {"min": 1, "max": 8, "iterations": "50", "matrix_size": "256"}
+EXPECTED = {"min": 1, "max": MAX_REPLICAS, "iterations": "50", "matrix_size": "256"}
+
+
+def _read_json(path):
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+TARGETS = _read_json(ROOT / "results" / "targets.json")   # written by scripts/derive_targets.py
 
 
 def _read_c():
     if os.environ.get("C_RPS"):
         return float(os.environ["C_RPS"])
-    cal = ROOT / "results" / "calibration.json"
-    return float(json.loads(cal.read_text())["C_RPS"]) if cal.exists() else None
+    cal = _read_json(ROOT / "results" / "calibration.json")
+    return float(cal["C_RPS"]) if cal else None
 
 
 C_RPS = _read_c()  # requests/sec one pod sustains with p95 under the SLO
-# Load levels as multiples of C. CPU HPA targets 50% of the CPU *request* (= 25% of the
-# 500m limit), so it needs about 4 pods per C of load; these defaults keep that in mind.
+# Load levels as multiples of C (controlled model). With scaler targets at ~0.8 C per pod,
+# 6C and 8C need about 8 and 10 replicas, i.e. the spikes and the heavy load reach the ceiling.
 MULT = {
-    "normal": float(os.environ.get("MULT_NORMAL", "1.0")),
-    "bursty_base": float(os.environ.get("MULT_BURSTY_BASE", "0.25")),
-    "bursty_spike": float(os.environ.get("MULT_BURSTY_SPIKE", "2.0")),
-    "heavy": float(os.environ.get("MULT_HEAVY", "3.0")),
+    "normal": float(os.environ.get("MULT_NORMAL", "2.0")),
+    "bursty_base": float(os.environ.get("MULT_BURSTY_BASE", "0.5")),
+    "bursty_spike": float(os.environ.get("MULT_BURSTY_SPIKE", "6.0")),
+    "heavy": float(os.environ.get("MULT_HEAVY", "8.0")),
 }
 
 
@@ -80,11 +98,19 @@ def users_for(multiple):
     return max(1, round(multiple * (C_RPS or 1.0)))
 
 
-NORMAL = {"users": users_for(MULT["normal"]), "spawn": max(1, users_for(MULT["normal"]) // 10),
-          "seconds": int(os.environ.get("NORMAL_SECONDS", "480"))}
-BURST = {"base": users_for(MULT["bursty_base"]), "spike": users_for(MULT["bursty_spike"]),
-         "lead": 180, "spike_s": 60, "gap": 180, "spikes": 3, "tail": 180, "spawn": 50}
-HEAVY = {"users": users_for(MULT["heavy"]), "ramp_s": 120, "hold_s": 360, "step_s": 10, "spawn": 50}
+if LOAD_MODEL == "controlled":
+    NORMAL = {"users": users_for(MULT["normal"]), "spawn": max(1, users_for(MULT["normal"]) // 10),
+              "seconds": int(os.environ.get("NORMAL_SECONDS", "480"))}
+    BURST = {"base": users_for(MULT["bursty_base"]), "spike": users_for(MULT["bursty_spike"]),
+             "lead": 180, "spike_s": int(os.environ.get("SPIKE_SECONDS", "180")), "gap": 240,
+             "spikes": 3, "tail": 240, "spawn": 50}
+    HEAVY = {"users": users_for(MULT["heavy"]), "ramp_s": 180, "hold_s": 420, "step_s": 10, "spawn": 50}
+else:  # saturation: absolute user counts, no think time (see load/locustfile.py, USER_RPS=0)
+    SAT = int(os.environ.get("SAT_USERS", "40"))
+    NORMAL = {"users": SAT, "spawn": max(1, SAT // 10), "seconds": int(os.environ.get("NORMAL_SECONDS", "240"))}
+    BURST = {"base": max(1, SAT // 10), "spike": SAT, "lead": 180, "spike_s": 60, "gap": 180,
+             "spikes": 3, "tail": 180, "spawn": 50}
+    HEAVY = {"users": SAT, "ramp_s": 120, "hold_s": 360, "step_s": 10, "spawn": 50}
  
 REQUEST_LOGGER = '''import csv
 import os
@@ -203,6 +229,8 @@ def metric_number(value):
 
 
 def hpa_state():
+    if not HPA_NAME:
+        return None
     h = kube_json("get", "hpa", HPA_NAME)
     if not h:
         return None
@@ -306,69 +334,78 @@ def read_requests(run_dir):
  
  
 # ---------------------------------------------------------------- precheck
+def check_targets(spec):
+    """Compare the live scaler configuration with the calibrated targets."""
+    out = []
+    for m in spec.get("metrics", []):
+        if SCALER == "cpu-hpa" and m.get("type") == "Resource":
+            v = m["resource"]["target"].get("averageUtilization")
+            if v != TARGETS["cpu_target_pct"]:
+                out.append(f"CPU target is {v}%, expected {TARGETS['cpu_target_pct']}%")
+        if SCALER == "hpa-inflight" and m.get("type") == "Pods":
+            v = metric_number(m["pods"]["target"].get("averageValue"))
+            if v is None or abs(v - TARGETS["request_rate_target"]) > 1e-6:
+                out.append(f"request-rate target is {v}, expected {TARGETS['request_rate_target']}")
+        if SCALER == "keda" and m.get("type") == "External":
+            v = metric_number(m["external"]["target"].get("averageValue"))
+            if v is None or abs(v - TARGETS["request_rate_target"]) > 1e-6:
+                out.append(f"KEDA HPA target is {v}, expected {TARGETS['request_rate_target']}")
+    return out
+
+
 def check_cluster():
     """Return a list of problems; an empty list means the cluster is ready for a run."""
     dep, hpa, pods = kube_json("get", "deployment", DEPLOYMENT), hpa_state(), live_pods()
-    if not dep or not hpa:
+    if not dep or (SCALER != "static" and not hpa):
         return ["deployment or HPA not found"]
     problems = []
-    if len(pods) != 1 or "deletionTimestamp" in pods[0]["metadata"] or not pod_ready_time(pods[0]):
-        problems.append(f"expected exactly 1 ready pod, found {len(pods)}")
-    if (dep["status"].get("readyReplicas") or 0) != 1:
-        problems.append("deployment readyReplicas != 1")
-    if hpa["current"] != 1 or hpa["desired"] != 1:
-        problems.append(f"HPA current/desired = {hpa['current']}/{hpa['desired']}")
+    n_expected = STATIC_REPLICAS if SCALER == "static" else 1
+    live = [p for p in pods if "deletionTimestamp" not in p["metadata"]]
+    if len(pods) != n_expected or len(live) != n_expected or not all(pod_ready_time(p) for p in live):
+        problems.append(f"expected exactly {n_expected} ready pod(s), found {len(pods)}")
+    if (dep["status"].get("readyReplicas") or 0) != n_expected:
+        problems.append(f"deployment readyReplicas != {n_expected}")
     top = top_pods()
     if not top:
         problems.append("no pod metrics yet")
-    elif sum(c for c, _ in top.values()) > IDLE_CPU_M:
-        problems.append(f"pod CPU {sum(c for c, _ in top.values()):.0f}m is not idle (limit {IDLE_CPU_M}m)")
-    spec = hpa["spec"]
-    if (spec["minReplicas"], spec["maxReplicas"]) != (EXPECTED["min"], EXPECTED["max"]):
-        problems.append(f"HPA min/max = {spec['minReplicas']}/{spec['maxReplicas']}")
+    elif sum(c for c, _ in top.values()) > IDLE_CPU_M * n_expected:
+        problems.append(f"pod CPU {sum(c for c, _ in top.values()):.0f}m is not idle")
+    spec = {}
+    if SCALER != "static":
+        if hpa["current"] != 1 or hpa["desired"] != 1:
+            problems.append(f"HPA current/desired = {hpa['current']}/{hpa['desired']}")
+        spec = hpa["spec"]
+        if (spec["minReplicas"], spec["maxReplicas"]) != (EXPECTED["min"], EXPECTED["max"]):
+            problems.append(f"HPA min/max = {spec['minReplicas']}/{spec['maxReplicas']}, expected "
+                            f"{EXPECTED['min']}/{EXPECTED['max']}")
+        if not TARGETS:
+            problems.append("results/targets.json missing: run scripts/derive_targets.py")
+        else:
+            problems += check_targets(spec)
 
     if SCALER == "keda":
         so = kube_json("get", "scaledobject", SCALEDOBJECT_NAME)
-
         if not so:
             problems.append(f"ScaledObject {SCALEDOBJECT_NAME} not found")
         else:
-            conditions = {
-                c["type"]: c["status"]
-                for c in so.get("status", {}).get("conditions", [])
-            }
+            conditions = {c["type"]: c["status"] for c in so.get("status", {}).get("conditions", [])}
             if conditions.get("Ready") != "True":
                 problems.append(f"ScaledObject is not Ready: {conditions}")
-
-            triggers = so.get("spec", {}).get("triggers", [])
-            prometheus_trigger = next(
-                (t for t in triggers if t.get("type") == "prometheus"), None
-            )
-
-            if not prometheus_trigger:
+            trig = next((t for t in so.get("spec", {}).get("triggers", []) if t.get("type") == "prometheus"), None)
+            if not trig:
                 problems.append("ScaledObject has no Prometheus trigger")
-            else:
-                metadata = prometheus_trigger.get("metadata", {})
-                if metadata.get("threshold") != "5":
-                    problems.append(
-                        f"KEDA threshold is {metadata.get('threshold')}, expected 5"
-                    )
-
-        external_metrics = [
-            m for m in spec.get("metrics", [])
-            if m.get("type") == "External"
-        ]
-        if not external_metrics:
+            elif TARGETS and trig.get("metadata", {}).get("threshold") != TARGETS["request_rate_threshold_str"]:
+                problems.append(f"KEDA threshold is {trig.get('metadata', {}).get('threshold')}, "
+                                f"expected {TARGETS["request_rate_threshold_str"]}")
+        if not [m for m in spec.get("metrics", []) if m.get("type") == "External"]:
             problems.append("KEDA HPA has no External metric")
 
     if SCALER == "hpa-inflight":
         raw = sh("kubectl", "get", "--raw",
-                 "/apis/custom.metrics.k8s.io/v1beta1/namespaces/default/pods/*/inference_requests_in_flight")
-        if "inference_requests_in_flight" not in raw:
-            problems.append("custom metrics API does not serve inference_requests_in_flight "
+                 "/apis/custom.metrics.k8s.io/v1beta1/namespaces/default/pods/*/inference_requests_per_second")
+        if "inference_requests_per_second" not in raw:
+            problems.append("custom metrics API does not serve inference_requests_per_second "
                             "(is prometheus-adapter installed?)")
-        if not [m for m in spec.get("metrics", []) if m.get("type") == "Pods"]:
-            problems.append("HPA has no Pods metric")
 
     inflight = prom_in_flight()
     if inflight is None:
@@ -392,6 +429,8 @@ def check_cluster():
         ]
         if not metric_lines:
             problems.append("in-flight gauge missing from /metrics")
+        if "inference_requests_total" not in metrics_text:
+            problems.append("request counter missing from /metrics")
     except Exception as exc:
         problems.append(f"HTTP check failed: {exc}")
     return problems
@@ -489,6 +528,12 @@ class Collector(threading.Thread):
                 w.writerow([name, r["created"], r["ready"] or "", r["terminating"] or "", startup])
  
  
+def _settled(d):
+    if SCALER == "static":
+        return d["pods_total"] == STATIC_REPLICAS and d["pods_ready"] == STATIC_REPLICAS
+    return d["pods_total"] == 1 and d["pods_ready"] == 1 and d["hpa_current"] == 1 and d["hpa_desired"] == 1
+
+
 def wait_until_settled(collector, timeout):
     """Block until 1 pod / HPA 1 / desired 1 holds for 3 consecutive samples; return when it began."""
     deadline = time.time() + timeout
@@ -498,7 +543,7 @@ def wait_until_settled(collector, timeout):
         while seen < len(collector.rows):
             d = collector.rows[seen]
             seen += 1
-            if d["pods_total"] == 1 and d["pods_ready"] == 1 and d["hpa_current"] == 1 and d["hpa_desired"] == 1:
+            if _settled(d):
                 if streak == 0:
                     began = d["epoch"]
                 streak += 1
@@ -560,6 +605,8 @@ def run_locust(load, run_dir):
            "--html", str(run_dir / "locust_report.html"), "--logfile", str(run_dir / "locust.log"),
            "--exit-code-on-error", "0", *extra]
     env = {**os.environ, "RUN_DIR": str(run_dir)}
+    if LOAD_MODEL == "saturation":
+        env["USER_RPS"] = "0"
     with open(run_dir / "locust.stdout", "w") as out:
         proc = subprocess.run(cmd, env=env, stdout=out, stderr=subprocess.STDOUT, timeout=duration + 180)
     assert proc.returncode == 0, f"locust exited with {proc.returncode}; see {run_dir / 'locust.stdout'}"
@@ -570,18 +617,7 @@ def run_locust(load, run_dir):
 def settle_delay(series, t0, t_from):
     """Seconds from t_from until pods and HPA stay at 1 for the rest of the recording."""
     tail = [d for d in series if d["epoch"] - t0 >= t_from]
-    last_bad = max(
-        (
-            d["epoch"] for d in tail
-            if not (
-                d["pods_total"] == 1
-                and d["pods_ready"] == 1
-                and d["hpa_current"] == 1
-                and d["hpa_desired"] == 1
-            )
-        ),
-        default=None
-    )
+    last_bad = max((d["epoch"] for d in tail if not _settled(d)), default=None)
     good = [d["epoch"] for d in tail if last_bad is None or d["epoch"] > last_bad]
     return (good[0] - t0 - t_from) if good else None
  
@@ -606,18 +642,31 @@ def summarize(run_dir, load, collector):
     series = [dict(d, t=d["epoch"] - t0) for d in collector.rows]
     during = [d for d in series if 0 <= d["t"] <= load_end]
  
-    responses = []
-    for st in step_times(load):
+    steps = step_times(load)
+    responses, step_info = [], []
+    for i, st in enumerate(steps):
+        if load == "bursty":   # a scale-up counts for this spike only if it happens before the next one
+            end = steps[i + 1] if i + 1 < len(steps) else st + BURST["spike_s"] + BURST["gap"]
+        else:
+            end = load_end
         before = [d["hpa_desired"] for d in series if d["t"] <= st and d["hpa_desired"] is not None]
         base = before[-1] if before else 1
-        hit = next((d["t"] for d in series
-                    if d["t"] >= st and d["hpa_desired"] is not None and d["hpa_desired"] > base), None)
+        hit = next((d["t"] for d in series if st < d["t"] <= end
+                    and d["hpa_desired"] is not None and d["hpa_desired"] > base), None)
         responses.append(None if hit is None else hit - st)
+        step_info.append({"step_start_s": st, "window_end_s": end, "baseline_desired": base,
+                          "scaled_up": hit is not None})
     s["scale_response_s_per_step"] = responses
+    s["scale_response_steps"] = step_info
+    s["steps_total"] = len(steps)
+    s["steps_scaled_up"] = sum(1 for r in responses if r is not None)
     s["scale_response_mean_s"] = mean_or_none(responses)
+    s["scale_response_definition"] = ("seconds from the start of a load step (spike onset) to the first rise of the "
+                                      "HPA desired replica count above its value at that moment, counted only if it "
+                                      "occurs before the next step; mean over the steps in which it occurred")
  
     currents = [d["hpa_current"] for d in series if d["hpa_current"] is not None]
-    s["peak_replicas"] = max(currents) if currents else None
+    s["peak_replicas"] = max(currents) if currents else max(d["pods_ready"] for d in series)
     s["peak_pods"] = max(d["pods_total"] for d in series)
     peaks = []
     for st in step_times(load):
@@ -644,6 +693,19 @@ def summarize(run_dir, load, collector):
     s["replica_minutes"] = sum(a["pods_total"] * (b["epoch"] - a["epoch"])
                                for a, b in zip(window, window[1:])) / 60
  
+    # --- data-quality diagnostics (see scripts/investigate_anomalies.py)
+    cpu_s = sum(a["cpu_m_total"] / 1000 * (b["epoch"] - a["epoch"])
+                for a, b in zip(window, window[1:]) if a["t"] <= load_end)
+    s["cpu_ms_per_request"] = 1000 * cpu_s / n if n else None
+    drops = [b["t"] for a, b in zip(series, series[1:]) if b["pods_ready"] < a["pods_ready"]]
+    fail_t = [t - t0 for t, o in zip(ts, ok) if not o]
+    s["failures_near_pod_removal"] = sum(1 for t in fail_t if any(-6 <= t - dr <= 2 for dr in drops))
+    starts, ends = sorted(ts), sorted(t + l / 1000 for t, l in zip(ts, lat))
+    pairs = [(bisect.bisect_right(starts, d["epoch"]) - bisect.bisect_right(ends, d["epoch"]), d["inflight_total"])
+             for d in during if d["inflight_total"] is not None]
+    busy = [(c, v) for c, v in pairs if c >= 5]
+    s["inflight_server_over_client"] = (sum(v for _, v in busy) / sum(c for c, _ in busy)) if busy else None
+
     util = [d["cpu_m_total"] / (d["pods_total"] * REQUEST_CPU_M) * 100 for d in during if d["pods_total"]]
     s["cpu_util_pct_mean"] = mean_or_none(util)
     s["cpu_util_pct_max"] = max(util) if util else None
@@ -676,16 +738,27 @@ def summarize(run_dir, load, collector):
 # ---------------------------------------------------------------- scaler activation
 @pytest.fixture(scope="session")
 def activate_scaler():
-    """Make the selected scaler the only active autoscaler and start from 1 replica."""
+    """Make the selected scaler the only active autoscaler and start from the baseline replica count."""
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import capture_environment
+        env_file = RESULTS.parent / "environment.json"
+        if not env_file.exists():   # once per experiment; scripts/run_experiment.sh also writes it
+            capture_environment.write(env_file)
+    except Exception as exc:  # never block a run because of metadata capture
+        print(f"  environment capture skipped: {exc}")
     if os.environ.get("SKIP_ACTIVATE") == "1":
         return
     for name in ("ml-inference-cpu", "ml-inference-inflight"):
         sh("kubectl", "delete", "hpa", name, "--ignore-not-found")
     sh("kubectl", "delete", "scaledobject", SCALEDOBJECT_NAME, "--ignore-not-found")  # also removes KEDA's HPA
-    sh("kubectl", "scale", "deployment", DEPLOYMENT, "--replicas=1")
+    sh("kubectl", "scale", "deployment", DEPLOYMENT, f"--replicas={STATIC_REPLICAS if SCALER == 'static' else 1}")
     sh("kubectl", "rollout", "status", f"deployment/{DEPLOYMENT}", "--timeout=300s", timeout=330)
-    applied = subprocess.run(["kubectl", "apply", "-f", str(ROOT / SCALER_SETTINGS[SCALER]["manifest"])],
-                             capture_output=True, text=True)
+    if SCALER == "static":
+        return
+    manifest = SCALER_SETTINGS[SCALER]["manifest"]
+    assert manifest.exists(), f"{manifest} not found: run scripts/derive_targets.py first"
+    applied = subprocess.run(["kubectl", "apply", "-f", str(manifest)], capture_output=True, text=True)
     assert applied.returncode == 0, applied.stderr
     for _ in range(40):  # KEDA creates its HPA a few seconds after the ScaledObject
         if kube_json("get", "hpa", HPA_NAME):
@@ -711,7 +784,8 @@ def test_run(load, run):
     print(f"\n[{SCALER} {load} run{run}] precheck")
     precheck()
     (run_dir / "deployment.yaml").write_text(sh("kubectl", "get", "deployment", DEPLOYMENT, "-o", "yaml"))
-    (run_dir / "hpa.yaml").write_text(sh("kubectl", "get", "hpa", HPA_NAME, "-o", "yaml"))
+    if HPA_NAME:
+        (run_dir / "hpa.yaml").write_text(sh("kubectl", "get", "hpa", HPA_NAME, "-o", "yaml"))
  
     collector = Collector(run_dir)
     collector.start()
@@ -727,10 +801,13 @@ def test_run(load, run):
         collector.stop()
  
     (run_dir / "events.log").write_text(sh("kubectl", "get", "events", "--sort-by=.lastTimestamp"))
-    (run_dir / "hpa_describe.log").write_text(sh("kubectl", "describe", "hpa", HPA_NAME))
+    if HPA_NAME:
+        (run_dir / "hpa_describe.log").write_text(sh("kubectl", "describe", "hpa", HPA_NAME))
     meta = {
         "scaler": SCALER, "hpa_name": HPA_NAME, "load": load, "run": run, "slo_ms": SLO_MS,
-        "experiment": EXPERIMENT, "C_RPS": C_RPS, "multiples_of_C": MULT,
+        "experiment": EXPERIMENT, "C_RPS": C_RPS, "multiples_of_C": MULT, "load_model": LOAD_MODEL,
+        "targets": TARGETS, "max_replicas": MAX_REPLICAS, "static_replicas": STATIC_REPLICAS,
+        "target_url": service_url(), "generator_host": platform.node(),
         "user_rps": os.environ.get("USER_RPS", "1"),
         "normal": NORMAL, "bursty": BURST, "heavy": HEAVY, "sample_interval_s": SAMPLE_S,
         "locust_started_epoch": started, "locust_finished_epoch": finished,
