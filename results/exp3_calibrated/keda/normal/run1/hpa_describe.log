@@ -6,7 +6,7 @@ Labels:                                    app.kubernetes.io/managed-by=keda-ope
                                            app.kubernetes.io/version=2.21.1
                                            scaledobject.keda.sh/name=ml-inference-keda
 Annotations:                               <none>
-CreationTimestamp:                         Sat, 05 Dec 2026 23:02:05 +0530
+CreationTimestamp:                         Sun, 06 Dec 2026 00:01:49 +0530
 Reference:                                 Deployment/ml-inference
 Metrics:                                   ( current / target )
   "s0-prometheus" (target average value):  0 / 19.200
@@ -37,5 +37,5 @@ Events:
   ----    ------             ----   ----                       -------
   Normal  SuccessfulRescale  10m    horizontal-pod-autoscaler  New size: 2; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
   Normal  SuccessfulRescale  9m38s  horizontal-pod-autoscaler  New size: 3; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
-  Normal  SuccessfulRescale  38s    horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+  Normal  SuccessfulRescale  37s    horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
   Normal  SuccessfulRescale  22s    horizontal-pod-autoscaler  New size: 1; reason: All metrics below target

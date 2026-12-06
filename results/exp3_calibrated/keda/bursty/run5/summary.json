@@ -1,0 +1,72 @@
+{
+  "requests": 30053,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_ms": 2331.641919275946,
+  "p50_ms": 96.7,
+  "p95_ms": 6593.9,
+  "p99_ms": 6907.628,
+  "max_ms": 7361.2,
+  "throughput_rps": 20.873509091983617,
+  "slo_violation_rate": 0.3726416663893788,
+  "load_duration_s": 1439.767499923706,
+  "scale_response_s_per_step": [
+    37.663477420806885,
+    39.68759346008301,
+    39.710856437683105
+  ],
+  "scale_response_steps": [
+    {
+      "step_start_s": 180,
+      "window_end_s": 600,
+      "baseline_desired": 1,
+      "scaled_up": true
+    },
+    {
+      "step_start_s": 600,
+      "window_end_s": 1020,
+      "baseline_desired": 1,
+      "scaled_up": true
+    },
+    {
+      "step_start_s": 1020,
+      "window_end_s": 1440,
+      "baseline_desired": 1,
+      "scaled_up": true
+    }
+  ],
+  "steps_total": 3,
+  "steps_scaled_up": 3,
+  "scale_response_mean_s": 39.02064243952433,
+  "scale_response_definition": "seconds from the start of a load step (spike onset) to the first rise of the HPA desired replica count above its value at that moment, counted only if it occurs before the next step; mean over the steps in which it occurred",
+  "peak_replicas": 2,
+  "peak_pods": 2,
+  "time_to_peak_s_per_step": [
+    53.66435933113098,
+    53.68848466873169,
+    55.71167063713074
+  ],
+  "time_to_peak_s": 54.35483821233114,
+  "time_to_peak_definition": "seconds from the start of each load step to the first moment the replica count reached its maximum inside that step's window; mean over steps",
+  "scale_down_s": 175.72743606567383,
+  "direction_changes": 5,
+  "replica_minutes": 39.10225908756256,
+  "cpu_ms_per_request": 18.64357355868793,
+  "failures_near_pod_removal": 0,
+  "inflight_server_over_client": 0.984277275886032,
+  "cpu_util_pct_mean": 88.3625,
+  "cpu_util_pct_max": 165.79999999999998,
+  "mem_mi_per_pod_mean": 119.2076388888889,
+  "mem_mi_per_pod_max": 239.0,
+  "inflight_mean": 47.27916666666667,
+  "inflight_max": 144.0,
+  "inflight_p95": 144.0,
+  "users_peak": 144,
+  "pod_startup_mean_s": 6.0,
+  "pod_startup_max_s": 6.0,
+  "per_spike_peak_pods": [
+    2,
+    2,
+    2
+  ]
+}

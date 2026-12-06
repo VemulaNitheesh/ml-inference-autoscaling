@@ -2,16 +2,16 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   annotations:
-    deployment.kubernetes.io/revision: "7"
+    deployment.kubernetes.io/revision: "8"
     kubectl.kubernetes.io/last-applied-configuration: |
-      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"ml-inference"},"name":"ml-inference","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"ml-inference"}},"template":{"metadata":{"labels":{"app":"ml-inference"}},"spec":{"containers":[{"env":[{"name":"CPU_WORKLOAD_ITERATIONS","value":"50"},{"name":"CPU_WORKLOAD_MATRIX_SIZE","value":"256"}],"image":"ml-inference:v2","imagePullPolicy":"IfNotPresent","lifecycle":{"preStop":{"exec":{"command":["sleep","10"]}}},"livenessProbe":{"failureThreshold":3,"httpGet":{"path":"/health","port":"http"},"initialDelaySeconds":20,"periodSeconds":10,"timeoutSeconds":3},"name":"ml-inference","ports":[{"containerPort":8000,"name":"http"}],"readinessProbe":{"exec":{"command":["python","-c","import json,sys,urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)); sys.exit(0 if d.get('status')=='healthy' else 1)"]},"failureThreshold":3,"initialDelaySeconds":5,"periodSeconds":5,"timeoutSeconds":3},"resources":{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"250m","memory":"256Mi"}}}],"terminationGracePeriodSeconds":60}}}}
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"ml-inference"},"name":"ml-inference","namespace":"default"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"ml-inference"}},"template":{"metadata":{"labels":{"app":"ml-inference"}},"spec":{"containers":[{"env":[{"name":"CPU_WORKLOAD_ITERATIONS","value":"50"},{"name":"CPU_WORKLOAD_MATRIX_SIZE","value":"256"}],"image":"ml-inference:v3","imagePullPolicy":"Never","lifecycle":{"preStop":{"exec":{"command":["sleep","10"]}}},"livenessProbe":{"failureThreshold":3,"httpGet":{"path":"/health","port":"http"},"initialDelaySeconds":20,"periodSeconds":10,"timeoutSeconds":3},"name":"ml-inference","ports":[{"containerPort":8000,"name":"http"}],"readinessProbe":{"exec":{"command":["python","-c","import json,sys,urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)); sys.exit(0 if d.get('status')=='healthy' else 1)"]},"failureThreshold":3,"initialDelaySeconds":5,"periodSeconds":5,"timeoutSeconds":3},"resources":{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"250m","memory":"256Mi"}}}],"terminationGracePeriodSeconds":60}}}}
   creationTimestamp: "2026-11-26T16:19:16Z"
-  generation: 127
+  generation: 169
   labels:
     app: ml-inference
   name: ml-inference
   namespace: default
-  resourceVersion: "357116"
+  resourceVersion: "371748"
   uid: 642745f4-10a4-4b74-bff4-8e140a391406
 spec:
   progressDeadlineSeconds: 600
@@ -38,8 +38,8 @@ spec:
           value: "50"
         - name: CPU_WORKLOAD_MATRIX_SIZE
           value: "256"
-        image: ml-inference:v2
-        imagePullPolicy: IfNotPresent
+        image: ml-inference:v3
+        imagePullPolicy: Never
         lifecycle:
           preStop:
             exec:
@@ -90,19 +90,19 @@ spec:
 status:
   availableReplicas: 1
   conditions:
-  - lastTransitionTime: "2026-12-05T15:24:41Z"
-    lastUpdateTime: "2026-12-05T15:24:41Z"
+  - lastTransitionTime: "2026-11-26T16:19:16Z"
+    lastUpdateTime: "2026-12-05T18:08:11Z"
+    message: ReplicaSet "ml-inference-666fffdc68" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-12-05T18:45:11Z"
+    lastUpdateTime: "2026-12-05T18:45:11Z"
     message: Deployment has minimum availability.
     reason: MinimumReplicasAvailable
     status: "True"
     type: Available
-  - lastTransitionTime: "2026-11-26T16:19:16Z"
-    lastUpdateTime: "2026-12-05T16:26:13Z"
-    message: ReplicaSet "ml-inference-75fb5f896" has successfully progressed.
-    reason: NewReplicaSetAvailable
-    status: "True"
-    type: Progressing
-  observedGeneration: 127
+  observedGeneration: 169
   readyReplicas: 1
   replicas: 1
   terminatingReplicas: 0

@@ -1,0 +1,93 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"keda.sh/v1alpha1","kind":"ScaledObject","metadata":{"annotations":{},"name":"ml-inference-keda","namespace":"default"},"spec":{"advanced":{"horizontalPodAutoscalerConfig":{"behavior":{"scaleDown":{"policies":[{"periodSeconds":15,"type":"Percent","value":100}],"selectPolicy":"Max","stabilizationWindowSeconds":120},"scaleUp":{"policies":[{"periodSeconds":15,"type":"Pods","value":4},{"periodSeconds":15,"type":"Percent","value":100}],"selectPolicy":"Max","stabilizationWindowSeconds":0}},"name":"ml-inference-keda"}},"cooldownPeriod":120,"maxReplicaCount":10,"minReplicaCount":1,"pollingInterval":5,"scaleTargetRef":{"name":"ml-inference"},"triggers":[{"metadata":{"metricName":"inference_requests_per_second","query":"sum(rate(inference_requests_total{job=\"ml-inference\"}[1m]))","serverAddress":"http://prom-kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090","threshold":"19.2"},"metricType":"AverageValue","type":"prometheus"}]}}
+  creationTimestamp: "2026-12-06T03:59:34Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/managed-by: keda-operator
+    app.kubernetes.io/name: ml-inference-keda
+    app.kubernetes.io/part-of: ml-inference-keda
+    app.kubernetes.io/version: 2.21.1
+    scaledobject.keda.sh/name: ml-inference-keda
+  name: ml-inference-keda
+  namespace: default
+  ownerReferences:
+  - apiVersion: keda.sh/v1alpha1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ScaledObject
+    name: ml-inference-keda
+    uid: 18baa8ac-26d5-4385-a0b7-8fc2acb7d53f
+  resourceVersion: "425994"
+  uid: fe1e1e6e-bd3f-4909-b091-05e24871e044
+spec:
+  behavior:
+    scaleDown:
+      policies:
+      - periodSeconds: 15
+        type: Percent
+        value: 100
+      selectPolicy: Max
+      stabilizationWindowSeconds: 120
+    scaleUp:
+      policies:
+      - periodSeconds: 15
+        type: Pods
+        value: 4
+      - periodSeconds: 15
+        type: Percent
+        value: 100
+      selectPolicy: Max
+      stabilizationWindowSeconds: 0
+  maxReplicas: 10
+  metrics:
+  - external:
+      metric:
+        name: s0-prometheus
+        selector:
+          matchLabels:
+            scaledobject.keda.sh/name: ml-inference-keda
+      target:
+        averageValue: "19.200"
+        type: AverageValue
+    type: External
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ml-inference
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-06T03:59:34Z"
+    message: recommended size matches current size
+    reason: ReadyForNewScale
+    status: "True"
+    type: AbleToScale
+  - lastTransitionTime: "2026-12-06T03:59:34Z"
+    message: 'the HPA was able to successfully calculate a replica count from external
+      metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name:
+      ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},})'
+    reason: ValidMetricFound
+    status: "True"
+    type: ScalingActive
+  - lastTransitionTime: "2026-12-06T03:59:34Z"
+    message: the desired count is within the acceptable range
+    reason: DesiredWithinRange
+    status: "False"
+    type: ScalingLimited
+  currentMetrics:
+  - external:
+      current:
+        averageValue: 91m
+      metric:
+        name: s0-prometheus
+        selector:
+          matchLabels:
+            scaledobject.keda.sh/name: ml-inference-keda
+    type: External
+  currentReplicas: 1
+  desiredReplicas: 1
+  observedGeneration: 1

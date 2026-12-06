@@ -1,0 +1,33 @@
+LAST SEEN   TYPE      REASON               OBJECT                                      MESSAGE
+52m         Normal    KEDAScalerInfo       scaledobject/ml-inference-keda              PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+52m         Normal    ScaledObjectReady    scaledobject/ml-inference-keda              ScaledObject is ready for scaling
+52m         Normal    ScaledObjectReady    scaledobject/ml-inference-keda              ScaledObject is ready for scaling
+52m         Normal    KEDAScalersStarted   scaledobject/ml-inference-keda              Started scalers watch
+52m         Normal    KEDAScalersStarted   scaledobject/ml-inference-keda              Scaler prometheus is built
+52m         Normal    KEDAScalerInfo       scaledobject/ml-inference-keda              PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+52m         Normal    KEDAScalerInfo       scaledobject/ml-inference-keda              PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+6m33s       Normal    SuccessfulRescale    horizontalpodautoscaler/ml-inference-keda   New size: 2; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+6m33s       Normal    ScalingReplicaSet    deployment/ml-inference                     Scaled up replica set ml-inference-666fffdc68 from 1 to 2
+6m33s       Normal    SuccessfulCreate     replicaset/ml-inference-666fffdc68          Created pod: ml-inference-666fffdc68-nml9l
+6m33s       Normal    Scheduled            pod/ml-inference-666fffdc68-nml9l           Successfully assigned default/ml-inference-666fffdc68-nml9l to minikube
+6m32s       Normal    Pulled               pod/ml-inference-666fffdc68-nml9l           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+6m32s       Normal    Created              pod/ml-inference-666fffdc68-nml9l           Container created
+6m32s       Normal    Started              pod/ml-inference-666fffdc68-nml9l           Container started
+5m48s       Normal    SuccessfulRescale    horizontalpodautoscaler/ml-inference-keda   New size: 3; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+5m48s       Normal    ScalingReplicaSet    deployment/ml-inference                     Scaled up replica set ml-inference-666fffdc68 from 2 to 3
+5m47s       Normal    SuccessfulCreate     replicaset/ml-inference-666fffdc68          Created pod: ml-inference-666fffdc68-dkfnr
+5m47s       Normal    Scheduled            pod/ml-inference-666fffdc68-dkfnr           Successfully assigned default/ml-inference-666fffdc68-dkfnr to minikube
+5m47s       Normal    Pulled               pod/ml-inference-666fffdc68-dkfnr           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+5m47s       Normal    Started              pod/ml-inference-666fffdc68-dkfnr           Container started
+5m47s       Normal    Created              pod/ml-inference-666fffdc68-dkfnr           Container created
+5m36s       Warning   Unhealthy            pod/ml-inference-666fffdc68-jpcqk           Readiness probe failed: Traceback (most recent call last):...
+4m54s       Warning   Unhealthy            pod/ml-inference-666fffdc68-dkfnr           Liveness probe failed: Get "http://10.244.0.54:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+4m51s       Warning   Unhealthy            pod/ml-inference-666fffdc68-dkfnr           Readiness probe failed: Traceback (most recent call last):...
+2m2s        Normal    Killing              pod/ml-inference-666fffdc68-dkfnr           Stopping container ml-inference
+2m2s        Normal    SuccessfulRescale    horizontalpodautoscaler/ml-inference-keda   New size: 2; reason: All metrics below target
+2m2s        Normal    SuccessfulDelete     replicaset/ml-inference-666fffdc68          Deleted pod: ml-inference-666fffdc68-dkfnr
+2m2s        Normal    ScalingReplicaSet    deployment/ml-inference                     Scaled down replica set ml-inference-666fffdc68 from 3 to 2
+107s        Normal    SuccessfulDelete     replicaset/ml-inference-666fffdc68          Deleted pod: ml-inference-666fffdc68-nml9l
+107s        Normal    SuccessfulRescale    horizontalpodautoscaler/ml-inference-keda   New size: 1; reason: All metrics below target
+107s        Normal    ScalingReplicaSet    deployment/ml-inference                     Scaled down replica set ml-inference-666fffdc68 from 2 to 1
+107s        Normal    Killing              pod/ml-inference-666fffdc68-nml9l           Stopping container ml-inference

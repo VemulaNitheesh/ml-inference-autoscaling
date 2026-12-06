@@ -2,10 +2,10 @@ Name:                                                  ml-inference-cpu
 Namespace:                                             default
 Labels:                                                <none>
 Annotations:                                           <none>
-CreationTimestamp:                                     Sat, 05 Dec 2026 22:31:19 +0530
+CreationTimestamp:                                     Sun, 06 Dec 2026 00:23:29 +0530
 Reference:                                             Deployment/ml-inference
 Metrics:                                               ( current / target )
-  resource cpu on pods  (as a percentage of request):  4% (10m) / 60%
+  resource cpu on pods  (as a percentage of request):  4% (11m) / 60%
 Min replicas:                                          1
 Max replicas:                                          10
 Behavior:
@@ -29,10 +29,12 @@ Conditions:
   ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
   ScaledToZero    False   NotScaledToZero     the HPA controller did not scale the workload to zero
 Events:
-  Type    Reason             Age   From                       Message
-  ----    ------             ----  ----                       -------
-  Normal  SuccessfulRescale  11m   horizontal-pod-autoscaler  New size: 2; reason: cpu resource utilization (percentage of request) above target
-  Normal  SuccessfulRescale  10m   horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
-  Normal  SuccessfulRescale  9m9s  horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
-  Normal  SuccessfulRescale  83s   horizontal-pod-autoscaler  New size: 3; reason: All metrics below target
-  Normal  SuccessfulRescale  23s   horizontal-pod-autoscaler  New size: 1; reason: All metrics below target
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  10m    horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  8m8s   horizontal-pod-autoscaler  New size: 8; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  4m22s  horizontal-pod-autoscaler  New size: 7; reason: All metrics below target
+  Normal  SuccessfulRescale  3m22s  horizontal-pod-autoscaler  New size: 6; reason: All metrics below target
+  Normal  SuccessfulRescale  2m22s  horizontal-pod-autoscaler  New size: 5; reason: All metrics below target
+  Normal  SuccessfulRescale  82s    horizontal-pod-autoscaler  New size: 3; reason: All metrics below target
+  Normal  SuccessfulRescale  22s    horizontal-pod-autoscaler  New size: 1; reason: All metrics below target

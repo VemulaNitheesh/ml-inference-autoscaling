@@ -1,0 +1,95 @@
+{
+  "scaler": "keda",
+  "hpa_name": "ml-inference-keda",
+  "load": "normal",
+  "run": 6,
+  "slo_ms": 500,
+  "experiment": "exp3_calibrated",
+  "C_RPS": 24.0,
+  "multiples_of_C": {
+    "normal": 2.0,
+    "bursty_base": 0.5,
+    "bursty_spike": 6.0,
+    "heavy": 8.0
+  },
+  "load_model": "controlled",
+  "targets": {
+    "C_RPS": 24.0,
+    "target_fraction": 0.8,
+    "max_replicas": 10,
+    "window": "1m",
+    "cpu_pct_at_C": 76.45,
+    "cpu_target_pct": 60,
+    "request_rate_target": 19.2,
+    "request_rate_threshold_str": "19.2",
+    "notes": []
+  },
+  "max_replicas": 10,
+  "static_replicas": 1,
+  "target_url": "http://192.168.49.2:30080",
+  "generator_host": "nitheeshvemula",
+  "user_rps": "1",
+  "normal": {
+    "users": 48,
+    "spawn": 4,
+    "seconds": 480
+  },
+  "bursty": {
+    "base": 12,
+    "spike": 144,
+    "lead": 180,
+    "spike_s": 180,
+    "gap": 240,
+    "spikes": 3,
+    "tail": 240,
+    "spawn": 50
+  },
+  "heavy": {
+    "users": 192,
+    "ramp_s": 180,
+    "hold_s": 420,
+    "step_s": 10,
+    "spawn": 50
+  },
+  "sample_interval_s": 2.0,
+  "locust_started_epoch": 1796544449.0136502,
+  "locust_finished_epoch": 1796544929.385634,
+  "settled_epoch": 1796545089.045838,
+  "locust_cmd": [
+    "/home/iiitb/ml-inference-autoscaling/.venv/bin/python3",
+    "-m",
+    "locust",
+    "-f",
+    "/home/iiitb/ml-inference-autoscaling/load/locustfile.py,/home/iiitb/ml-inference-autoscaling/results/exp3_calibrated/keda/normal/run6/request_logger.py",
+    "--headless",
+    "-H",
+    "http://192.168.49.2:30080",
+    "--csv",
+    "/home/iiitb/ml-inference-autoscaling/results/exp3_calibrated/keda/normal/run6/locust",
+    "--csv-full-history",
+    "--html",
+    "/home/iiitb/ml-inference-autoscaling/results/exp3_calibrated/keda/normal/run6/locust_report.html",
+    "--logfile",
+    "/home/iiitb/ml-inference-autoscaling/results/exp3_calibrated/keda/normal/run6/locust.log",
+    "--exit-code-on-error",
+    "0",
+    "-u",
+    "48",
+    "-r",
+    "4",
+    "-t",
+    "480s"
+  ],
+  "expected": {
+    "min": 1,
+    "max": 10,
+    "iterations": "50",
+    "matrix_size": "256"
+  },
+  "versions": {
+    "locust": "locust 2.47.0 from /home/iiitb/ml-inference-autoscaling/.venv/lib/python3.12/site-packages/locust (Python 3.12.3)",
+    "kubectl": "Client Version: v1.35.11\nKustomize Version: v5.7.1",
+    "minikube": "minikube version: v1.39.0\ncommit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10",
+    "helm": "v3.22.1+gd6c1a0e"
+  }
+}

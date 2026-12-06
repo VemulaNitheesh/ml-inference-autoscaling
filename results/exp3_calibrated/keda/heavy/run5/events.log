@@ -1,0 +1,193 @@
+LAST SEEN   TYPE      REASON                OBJECT                                      MESSAGE
+10m         Normal    ScaledObjectReady     scaledobject/ml-inference-keda              ScaledObject is ready for scaling
+36m         Warning   ScaledObjectDeleted   scaledobject/ml-inference-keda              ScaledObject was deleted
+36m         Normal    KEDAScalersStopped    scaledobject/ml-inference-keda              Stopped scalers watch
+10m         Normal    KEDAScalersStarted    scaledobject/ml-inference-keda              Started scalers watch
+10m         Normal    KEDAScalersStarted    scaledobject/ml-inference-keda              Scaler prometheus is built
+10m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda              PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+10m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda              PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+10m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda              PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+57m         Normal    Created               pod/ml-inference-666fffdc68-t64gq           Container created
+57m         Normal    SuccessfulCreate      replicaset/ml-inference-666fffdc68          Created pod: ml-inference-666fffdc68-t64gq
+57m         Normal    Started               pod/ml-inference-666fffdc68-t64gq           Container started
+57m         Normal    Pulled                pod/ml-inference-666fffdc68-t64gq           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+57m         Normal    Scheduled             pod/ml-inference-666fffdc68-t64gq           Successfully assigned default/ml-inference-666fffdc68-t64gq to minikube
+52m         Normal    SuccessfulDelete      replicaset/ml-inference-666fffdc68          Deleted pod: ml-inference-666fffdc68-t64gq
+52m         Normal    Killing               pod/ml-inference-666fffdc68-t64gq           Stopping container ml-inference
+52m         Warning   Unhealthy             pod/ml-inference-666fffdc68-t64gq           Readiness probe errored and resulted in unknown state: rpc error: code = Unknown desc = failed to exec in container: container is in CONTAINER_EXITED state
+50m         Normal    Started               pod/ml-inference-666fffdc68-6gjkx           Container started
+50m         Normal    Created               pod/ml-inference-666fffdc68-6gjkx           Container created
+50m         Normal    Scheduled             pod/ml-inference-666fffdc68-6gjkx           Successfully assigned default/ml-inference-666fffdc68-6gjkx to minikube
+50m         Normal    Pulled                pod/ml-inference-666fffdc68-6gjkx           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+45m         Normal    Killing               pod/ml-inference-666fffdc68-6gjkx           Stopping container ml-inference
+45m         Normal    SuccessfulDelete      replicaset/ml-inference-666fffdc68          Deleted pod: ml-inference-666fffdc68-6gjkx
+43m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda   New size: 2; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+43m         Normal    Scheduled             pod/ml-inference-666fffdc68-ws77g           Successfully assigned default/ml-inference-666fffdc68-ws77g to minikube
+43m         Normal    Created               pod/ml-inference-666fffdc68-ws77g           Container created
+43m         Normal    Pulled                pod/ml-inference-666fffdc68-ws77g           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+43m         Normal    Started               pod/ml-inference-666fffdc68-ws77g           Container started
+38m         Normal    Killing               pod/ml-inference-666fffdc68-ws77g           Stopping container ml-inference
+38m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda   New size: 1; reason: All metrics below target
+38m         Normal    SuccessfulDelete      replicaset/ml-inference-666fffdc68          Deleted pod: ml-inference-666fffdc68-ws77g
+38m         Warning   Unhealthy             pod/ml-inference-666fffdc68-ws77g           Readiness probe failed: Traceback (most recent call last):...
+33m         Normal    Created               pod/ml-inference-666fffdc68-w2nzd           Container created
+33m         Normal    Started               pod/ml-inference-666fffdc68-w2nzd           Container started
+33m         Normal    Pulled                pod/ml-inference-666fffdc68-w2nzd           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+33m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu    New size: 2; reason: cpu resource utilization (percentage of request) above target
+33m         Normal    Scheduled             pod/ml-inference-666fffdc68-w2nzd           Successfully assigned default/ml-inference-666fffdc68-w2nzd to minikube
+33m         Normal    ScalingReplicaSet     deployment/ml-inference                     Scaled up replica set ml-inference-666fffdc68 from 1 to 2
+33m         Normal    SuccessfulCreate      replicaset/ml-inference-666fffdc68          Created pod: ml-inference-666fffdc68-w2nzd
+31m         Normal    Started               pod/ml-inference-666fffdc68-njh4g           Container started
+31m         Normal    Created               pod/ml-inference-666fffdc68-47tkg           Container created
+31m         Normal    Pulled                pod/ml-inference-666fffdc68-fx2nd           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+31m         Normal    Created               pod/ml-inference-666fffdc68-fx2nd           Container created
+31m         Normal    Pulled                pod/ml-inference-666fffdc68-njh4g           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+31m         Normal    Scheduled             pod/ml-inference-666fffdc68-njh4g           Successfully assigned default/ml-inference-666fffdc68-njh4g to minikube
+31m         Normal    Started               pod/ml-inference-666fffdc68-47tkg           Container started
+31m         Normal    Pulled                pod/ml-inference-666fffdc68-47tkg           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+31m         Normal    Created               pod/ml-inference-666fffdc68-njh4g           Container created
+31m         Normal    Started               pod/ml-inference-666fffdc68-fx2nd           Container started
+31m         Normal    Scheduled             pod/ml-inference-666fffdc68-47tkg           Successfully assigned default/ml-inference-666fffdc68-47tkg to minikube
+31m         Normal    SuccessfulCreate      replicaset/ml-inference-666fffdc68          Created pod: ml-inference-666fffdc68-47tkg
+31m         Normal    Scheduled             pod/ml-inference-666fffdc68-fx2nd           Successfully assigned default/ml-inference-666fffdc68-fx2nd to minikube
+29m         Normal    Scheduled             pod/ml-inference-666fffdc68-l8px9           Successfully assigned default/ml-inference-666fffdc68-l8px9 to minikube
+29m         Normal    Pulled                pod/ml-inference-666fffdc68-l8px9           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+29m         Normal    Pulled                pod/ml-inference-666fffdc68-2h5bb           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+29m         Normal    Scheduled             pod/ml-inference-666fffdc68-2h5bb           Successfully assigned default/ml-inference-666fffdc68-2h5bb to minikube
+29m         Normal    Scheduled             pod/ml-inference-666fffdc68-jf9vg           Successfully assigned default/ml-inference-666fffdc68-jf9vg to minikube
+29m         Normal    Scheduled             pod/ml-inference-666fffdc68-hz7ht           Successfully assigned default/ml-inference-666fffdc68-hz7ht to minikube
+29m         Normal    Pulled                pod/ml-inference-666fffdc68-hz7ht           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+29m         Normal    Created               pod/ml-inference-666fffdc68-hz7ht           Container created
+29m         Normal    Scheduled             pod/ml-inference-666fffdc68-schp7           Successfully assigned default/ml-inference-666fffdc68-schp7 to minikube
+29m         Normal    Started               pod/ml-inference-666fffdc68-schp7           Container started
+29m         Normal    Created               pod/ml-inference-666fffdc68-jf9vg           Container created
+29m         Normal    Started               pod/ml-inference-666fffdc68-jf9vg           Container started
+29m         Normal    Started               pod/ml-inference-666fffdc68-2h5bb           Container started
+29m         Normal    Created               pod/ml-inference-666fffdc68-2h5bb           Container created
+29m         Normal    Started               pod/ml-inference-666fffdc68-hz7ht           Container started
+29m         Normal    Pulled                pod/ml-inference-666fffdc68-jf9vg           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+29m         Normal    Created               pod/ml-inference-666fffdc68-l8px9           Container created
+29m         Normal    Started               pod/ml-inference-666fffdc68-l8px9           Container started
+29m         Normal    Created               pod/ml-inference-666fffdc68-schp7           Container created
+29m         Normal    Pulled                pod/ml-inference-666fffdc68-schp7           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+25m         Normal    Killing               pod/ml-inference-666fffdc68-2h5bb           Stopping container ml-inference
+25m         Normal    Killing               pod/ml-inference-666fffdc68-l8px9           Stopping container ml-inference
+25m         Normal    SuccessfulDelete      replicaset/ml-inference-666fffdc68          Deleted pod: ml-inference-666fffdc68-njh4g
+25m         Normal    Killing               pod/ml-inference-666fffdc68-fx2nd           Stopping container ml-inference
+25m         Normal    Killing               pod/ml-inference-666fffdc68-47tkg           Stopping container ml-inference
+25m         Normal    Killing               pod/ml-inference-666fffdc68-njh4g           Stopping container ml-inference
+25m         Normal    Killing               pod/ml-inference-666fffdc68-jf9vg           Stopping container ml-inference
+25m         Normal    Killing               pod/ml-inference-666fffdc68-schp7           Stopping container ml-inference
+25m         Normal    Killing               pod/ml-inference-666fffdc68-hz7ht           Stopping container ml-inference
+25m         Warning   Unhealthy             pod/ml-inference-666fffdc68-njh4g           Readiness probe failed:
+25m         Warning   Unhealthy             pod/ml-inference-666fffdc68-fx2nd           Readiness probe failed:
+25m         Warning   Unhealthy             pod/ml-inference-666fffdc68-47tkg           Readiness probe failed: Traceback (most recent call last):...
+24m         Normal    Scheduled             pod/ml-inference-666fffdc68-x26cv           Successfully assigned default/ml-inference-666fffdc68-x26cv to minikube
+24m         Normal    Scheduled             pod/ml-inference-666fffdc68-2hp8q           Successfully assigned default/ml-inference-666fffdc68-2hp8q to minikube
+24m         Normal    Scheduled             pod/ml-inference-666fffdc68-8sbjv           Successfully assigned default/ml-inference-666fffdc68-8sbjv to minikube
+24m         Normal    Created               pod/ml-inference-666fffdc68-8sbjv           Container created
+24m         Normal    Pulled                pod/ml-inference-666fffdc68-8sbjv           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+24m         Normal    Created               pod/ml-inference-666fffdc68-2hp8q           Container created
+24m         Normal    Pulled                pod/ml-inference-666fffdc68-x26cv           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+24m         Normal    Created               pod/ml-inference-666fffdc68-x26cv           Container created
+24m         Normal    Started               pod/ml-inference-666fffdc68-x26cv           Container started
+24m         Normal    Started               pod/ml-inference-666fffdc68-8sbjv           Container started
+24m         Normal    Started               pod/ml-inference-666fffdc68-2hp8q           Container started
+24m         Normal    Pulled                pod/ml-inference-666fffdc68-2hp8q           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+22m         Normal    Scheduled             pod/ml-inference-666fffdc68-vljlf           Successfully assigned default/ml-inference-666fffdc68-vljlf to minikube
+22m         Normal    Scheduled             pod/ml-inference-666fffdc68-mnjmt           Successfully assigned default/ml-inference-666fffdc68-mnjmt to minikube
+22m         Normal    Scheduled             pod/ml-inference-666fffdc68-rqdgv           Successfully assigned default/ml-inference-666fffdc68-rqdgv to minikube
+22m         Normal    Scheduled             pod/ml-inference-666fffdc68-6hpnq           Successfully assigned default/ml-inference-666fffdc68-6hpnq to minikube
+22m         Normal    Scheduled             pod/ml-inference-666fffdc68-m6psn           Successfully assigned default/ml-inference-666fffdc68-m6psn to minikube
+22m         Normal    Started               pod/ml-inference-666fffdc68-mnjmt           Container started
+22m         Normal    Pulled                pod/ml-inference-666fffdc68-6hpnq           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+22m         Normal    Created               pod/ml-inference-666fffdc68-mnjmt           Container created
+22m         Normal    Pulled                pod/ml-inference-666fffdc68-mnjmt           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+22m         Normal    Started               pod/ml-inference-666fffdc68-vljlf           Container started
+22m         Normal    Pulled                pod/ml-inference-666fffdc68-rqdgv           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+22m         Normal    Created               pod/ml-inference-666fffdc68-rqdgv           Container created
+22m         Normal    Started               pod/ml-inference-666fffdc68-rqdgv           Container started
+22m         Normal    Created               pod/ml-inference-666fffdc68-vljlf           Container created
+22m         Normal    Pulled                pod/ml-inference-666fffdc68-vljlf           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+22m         Normal    Started               pod/ml-inference-666fffdc68-m6psn           Container started
+22m         Normal    Created               pod/ml-inference-666fffdc68-m6psn           Container created
+22m         Normal    Pulled                pod/ml-inference-666fffdc68-m6psn           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+22m         Normal    Started               pod/ml-inference-666fffdc68-6hpnq           Container started
+22m         Normal    Created               pod/ml-inference-666fffdc68-6hpnq           Container created
+18m         Normal    Killing               pod/ml-inference-666fffdc68-6hpnq           Stopping container ml-inference
+18m         Normal    ScalingReplicaSet     deployment/ml-inference                     Scaled down replica set ml-inference-666fffdc68 from 10 to 2
+18m         Normal    Killing               pod/ml-inference-666fffdc68-8sbjv           Stopping container ml-inference
+18m         Normal    Killing               pod/ml-inference-666fffdc68-rqdgv           Stopping container ml-inference
+18m         Normal    Killing               pod/ml-inference-666fffdc68-m6psn           Stopping container ml-inference
+18m         Normal    Killing               pod/ml-inference-666fffdc68-mnjmt           Stopping container ml-inference
+18m         Normal    Killing               pod/ml-inference-666fffdc68-x26cv           Stopping container ml-inference
+18m         Normal    Killing               pod/ml-inference-666fffdc68-2hp8q           Stopping container ml-inference
+18m         Normal    Killing               pod/ml-inference-666fffdc68-vljlf           Stopping container ml-inference
+18m         Warning   Unhealthy             pod/ml-inference-666fffdc68-2hp8q           Readiness probe failed:
+18m         Warning   Unhealthy             pod/ml-inference-666fffdc68-x26cv           Readiness probe failed:
+18m         Warning   Unhealthy             pod/ml-inference-666fffdc68-rqdgv           Readiness probe errored and resulted in unknown state: rpc error: code = Unknown desc = failed to exec in container: container is in CONTAINER_EXITED state
+18m         Warning   Unhealthy             pod/ml-inference-666fffdc68-8sbjv           Readiness probe failed:
+18m         Warning   Unhealthy             pod/ml-inference-666fffdc68-vljlf           Readiness probe failed: Traceback (most recent call last):...
+17m         Normal    SuccessfulCreate      replicaset/ml-inference-666fffdc68          (combined from similar events): Created pod: ml-inference-666fffdc68-8nlvs
+17m         Normal    Scheduled             pod/ml-inference-666fffdc68-czs57           Successfully assigned default/ml-inference-666fffdc68-czs57 to minikube
+17m         Normal    Scheduled             pod/ml-inference-666fffdc68-slqf9           Successfully assigned default/ml-inference-666fffdc68-slqf9 to minikube
+17m         Normal    Scheduled             pod/ml-inference-666fffdc68-8nlvs           Successfully assigned default/ml-inference-666fffdc68-8nlvs to minikube
+17m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu    New size: 5; reason: cpu resource utilization (percentage of request) above target
+17m         Normal    Created               pod/ml-inference-666fffdc68-czs57           Container created
+17m         Normal    Created               pod/ml-inference-666fffdc68-slqf9           Container created
+17m         Normal    Started               pod/ml-inference-666fffdc68-czs57           Container started
+17m         Normal    Started               pod/ml-inference-666fffdc68-8nlvs           Container started
+17m         Normal    Pulled                pod/ml-inference-666fffdc68-czs57           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+17m         Normal    Pulled                pod/ml-inference-666fffdc68-8nlvs           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+17m         Normal    Pulled                pod/ml-inference-666fffdc68-slqf9           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+17m         Normal    Started               pod/ml-inference-666fffdc68-slqf9           Container started
+17m         Normal    Created               pod/ml-inference-666fffdc68-8nlvs           Container created
+15m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu    New size: 10; reason: cpu resource utilization (percentage of request) above target
+15m         Normal    Scheduled             pod/ml-inference-666fffdc68-5jxs9           Successfully assigned default/ml-inference-666fffdc68-5jxs9 to minikube
+15m         Normal    Scheduled             pod/ml-inference-666fffdc68-jlc6h           Successfully assigned default/ml-inference-666fffdc68-jlc6h to minikube
+15m         Normal    Scheduled             pod/ml-inference-666fffdc68-9r9fn           Successfully assigned default/ml-inference-666fffdc68-9r9fn to minikube
+15m         Normal    Scheduled             pod/ml-inference-666fffdc68-xwrzp           Successfully assigned default/ml-inference-666fffdc68-xwrzp to minikube
+15m         Normal    Scheduled             pod/ml-inference-666fffdc68-tdgwd           Successfully assigned default/ml-inference-666fffdc68-tdgwd to minikube
+15m         Normal    Created               pod/ml-inference-666fffdc68-9r9fn           Container created
+15m         Normal    Started               pod/ml-inference-666fffdc68-xwrzp           Container started
+15m         Normal    Started               pod/ml-inference-666fffdc68-jlc6h           Container started
+15m         Normal    Pulled                pod/ml-inference-666fffdc68-9r9fn           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+15m         Normal    Started               pod/ml-inference-666fffdc68-9r9fn           Container started
+15m         Normal    Pulled                pod/ml-inference-666fffdc68-5jxs9           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+15m         Normal    Pulled                pod/ml-inference-666fffdc68-tdgwd           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+15m         Normal    Pulled                pod/ml-inference-666fffdc68-xwrzp           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+15m         Normal    Created               pod/ml-inference-666fffdc68-xwrzp           Container created
+15m         Normal    Created               pod/ml-inference-666fffdc68-tdgwd           Container created
+15m         Normal    Started               pod/ml-inference-666fffdc68-tdgwd           Container started
+15m         Normal    Created               pod/ml-inference-666fffdc68-5jxs9           Container created
+15m         Normal    Started               pod/ml-inference-666fffdc68-5jxs9           Container started
+15m         Normal    Created               pod/ml-inference-666fffdc68-jlc6h           Container created
+15m         Normal    Pulled                pod/ml-inference-666fffdc68-jlc6h           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+15m         Warning   Unhealthy             pod/ml-inference-666fffdc68-xwrzp           Readiness probe failed: Traceback (most recent call last):...
+15m         Warning   Unhealthy             pod/ml-inference-666fffdc68-9r9fn           Readiness probe failed: Traceback (most recent call last):...
+12m         Normal    Killing               pod/ml-inference-666fffdc68-5jxs9           Stopping container ml-inference
+12m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu    New size: 5; reason: All metrics below target
+12m         Normal    Killing               pod/ml-inference-666fffdc68-jlc6h           Stopping container ml-inference
+12m         Normal    Killing               pod/ml-inference-666fffdc68-xwrzp           Stopping container ml-inference
+12m         Normal    Killing               pod/ml-inference-666fffdc68-9r9fn           Stopping container ml-inference
+12m         Normal    Killing               pod/ml-inference-666fffdc68-tdgwd           Stopping container ml-inference
+11m         Normal    Killing               pod/ml-inference-666fffdc68-slqf9           Stopping container ml-inference
+11m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu    New size: 2; reason: All metrics below target
+11m         Normal    Killing               pod/ml-inference-666fffdc68-czs57           Stopping container ml-inference
+11m         Normal    Killing               pod/ml-inference-666fffdc68-8nlvs           Stopping container ml-inference
+11m         Warning   Unhealthy             pod/ml-inference-666fffdc68-8nlvs           Readiness probe errored and resulted in unknown state: rpc error: code = Unknown desc = failed to exec in container: failed to create exec "84ee98055312c89f0817d15beb0b6ab3d6648d707d6df78bb5c5ff46c7e4c8ce": ttrpc: closed
+11m         Warning   Unhealthy             pod/ml-inference-666fffdc68-czs57           Readiness probe failed:
+11m         Warning   Unhealthy             pod/ml-inference-666fffdc68-slqf9           Readiness probe failed:
+10m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu    New size: 1; reason: All metrics below target
+10m         Normal    Killing               pod/ml-inference-666fffdc68-w2nzd           Stopping container ml-inference
+8m59s       Normal    Scheduled             pod/ml-inference-666fffdc68-7zshl           Successfully assigned default/ml-inference-666fffdc68-7zshl to minikube
+8m59s       Normal    Pulled                pod/ml-inference-666fffdc68-7zshl           Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+8m59s       Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda   New size: 2; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+8m59s       Normal    ScalingReplicaSet     deployment/ml-inference                     (combined from similar events): Scaled up replica set ml-inference-666fffdc68 from 1 to 2
+8m58s       Normal    Started               pod/ml-inference-666fffdc68-7zshl           Container started
+8m58s       Normal    Created               pod/ml-inference-666fffdc68-7zshl           Container created
+5m14s       Normal    SuccessfulDelete      replicaset/ml-inference-666fffdc68          (combined from similar events): Deleted pod: ml-inference-666fffdc68-7zshl
+5m14s       Normal    Killing               pod/ml-inference-666fffdc68-7zshl           Stopping container ml-inference
+5m14s       Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda   New size: 1; reason: All metrics below target
+5m14s       Normal    ScalingReplicaSet     deployment/ml-inference                     Scaled down replica set ml-inference-666fffdc68 from 2 to 1
+5m3s        Warning   Unhealthy             pod/ml-inference-666fffdc68-7zshl           Readiness probe failed: Traceback (most recent call last):...

@@ -4,7 +4,7 @@ metadata:
   annotations:
     kubectl.kubernetes.io/last-applied-configuration: |
       {"apiVersion":"keda.sh/v1alpha1","kind":"ScaledObject","metadata":{"annotations":{},"name":"ml-inference-keda","namespace":"default"},"spec":{"advanced":{"horizontalPodAutoscalerConfig":{"behavior":{"scaleDown":{"policies":[{"periodSeconds":15,"type":"Percent","value":100}],"selectPolicy":"Max","stabilizationWindowSeconds":120},"scaleUp":{"policies":[{"periodSeconds":15,"type":"Pods","value":4},{"periodSeconds":15,"type":"Percent","value":100}],"selectPolicy":"Max","stabilizationWindowSeconds":0}},"name":"ml-inference-keda"}},"cooldownPeriod":120,"maxReplicaCount":10,"minReplicaCount":1,"pollingInterval":5,"scaleTargetRef":{"name":"ml-inference"},"triggers":[{"metadata":{"metricName":"inference_requests_per_second","query":"sum(rate(inference_requests_total{job=\"ml-inference\"}[1m]))","serverAddress":"http://prom-kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090","threshold":"19.2"},"metricType":"AverageValue","type":"prometheus"}]}}
-  creationTimestamp: "2026-12-05T17:32:05Z"
+  creationTimestamp: "2026-12-05T18:31:49Z"
   generation: 1
   labels:
     app.kubernetes.io/managed-by: keda-operator
@@ -20,9 +20,9 @@ metadata:
     controller: true
     kind: ScaledObject
     name: ml-inference-keda
-    uid: 45e483bc-87dd-4d40-963d-7cfb569d1972
-  resourceVersion: "363019"
-  uid: ea2601a3-ff73-4c6a-9489-97f85586fc57
+    uid: febc0029-d626-4080-8452-b8a5e9959896
+  resourceVersion: "369450"
+  uid: ffedcef4-f11a-4477-ab6e-9b80cbd5f629
 spec:
   behavior:
     scaleDown:
@@ -61,23 +61,22 @@ spec:
     name: ml-inference
 status:
   conditions:
-  - lastTransitionTime: "2026-12-05T17:32:05Z"
-    message: recent recommendations were higher than current one, applying the highest
-      recent recommendation
-    reason: ScaleDownStabilized
+  - lastTransitionTime: "2026-12-05T18:31:49Z"
+    message: recommended size matches current size
+    reason: ReadyForNewScale
     status: "True"
     type: AbleToScale
-  - lastTransitionTime: "2026-12-05T17:32:05Z"
+  - lastTransitionTime: "2026-12-05T18:31:49Z"
     message: 'the HPA was able to successfully calculate a replica count from external
       metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name:
       ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},})'
     reason: ValidMetricFound
     status: "True"
     type: ScalingActive
-  - lastTransitionTime: "2026-12-05T17:32:05Z"
-    message: the desired count is within the acceptable range
-    reason: DesiredWithinRange
-    status: "False"
+  - lastTransitionTime: "2026-12-05T18:31:49Z"
+    message: the desired replica count is less than the minimum replica count
+    reason: TooFewReplicas
+    status: "True"
     type: ScalingLimited
   currentMetrics:
   - external:
