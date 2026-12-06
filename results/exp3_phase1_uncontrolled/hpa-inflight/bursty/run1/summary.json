@@ -1,0 +1,72 @@
+{
+  "requests": 19428,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_ms": 4054.433966440189,
+  "p50_ms": 544.2,
+  "p95_ms": 9102.2,
+  "p99_ms": 9345.146,
+  "max_ms": 10013.7,
+  "throughput_rps": 13.488323621109464,
+  "slo_violation_rate": 0.5650607370805024,
+  "load_duration_s": 1440.356900215149,
+  "scale_response_s_per_step": [
+    null,
+    null,
+    null
+  ],
+  "scale_response_steps": [
+    {
+      "step_start_s": 180,
+      "window_end_s": 600,
+      "baseline_desired": 1,
+      "scaled_up": false
+    },
+    {
+      "step_start_s": 600,
+      "window_end_s": 1020,
+      "baseline_desired": 1,
+      "scaled_up": false
+    },
+    {
+      "step_start_s": 1020,
+      "window_end_s": 1440,
+      "baseline_desired": 1,
+      "scaled_up": false
+    }
+  ],
+  "steps_total": 3,
+  "steps_scaled_up": 0,
+  "scale_response_mean_s": null,
+  "scale_response_definition": "seconds from the start of a load step (spike onset) to the first rise of the HPA desired replica count above its value at that moment, counted only if it occurs before the next step; mean over the steps in which it occurred",
+  "peak_replicas": 1,
+  "peak_pods": 1,
+  "time_to_peak_s_per_step": [
+    1.517869234085083,
+    1.546872854232788,
+    1.5706102848052979
+  ],
+  "time_to_peak_s": 1.545117457707723,
+  "time_to_peak_definition": "seconds from the start of each load step to the first moment the replica count reached its maximum inside that step's window; mean over steps",
+  "scale_down_s": 1.5795612335205078,
+  "direction_changes": 0,
+  "replica_minutes": 24.068091158072153,
+  "cpu_ms_per_request": 26.287622880599418,
+  "failures_near_pod_removal": 0,
+  "inflight_server_over_client": 0.02838439246532809,
+  "cpu_util_pct_mean": 141.85722222222222,
+  "cpu_util_pct_max": 200.4,
+  "mem_mi_per_pod_mean": 127.91388888888889,
+  "mem_mi_per_pod_max": 138.0,
+  "inflight_mean": 1.6777777777777778,
+  "inflight_max": 144.0,
+  "inflight_p95": 2.0499999999999545,
+  "users_peak": 144,
+  "pod_startup_mean_s": null,
+  "pod_startup_max_s": null,
+  "per_spike_peak_pods": [
+    1,
+    1,
+    1
+  ]
+}

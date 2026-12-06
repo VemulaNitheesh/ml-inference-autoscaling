@@ -1,0 +1,722 @@
+nohup: ignoring input
+=== warm-up: cpu-hpa
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run1] 
+[cpu-hpa normal run1] precheck
+[cpu-hpa normal run1] load started
+[cpu-hpa normal run1] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run1] done: requests=474 p50=162ms p95=386ms p99=467ms failures=0 peak=1 scale_down=0.2564113140106201
+PASSED
+
+================= 1 passed, 9 deselected in 133.06s (0:02:13) ==================
+=== warm-up: hpa-inflight
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run1] 
+[hpa-inflight normal run1] precheck
+  waiting for clean start: ['pod CPU 138m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 138m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 83m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 83m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 83m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 83m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 83m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 83m is not idle (limit 50m)']
+[hpa-inflight normal run1] load started
+[hpa-inflight normal run1] load finished; waiting for replicas to return to 1
+[hpa-inflight normal run1] done: requests=474 p50=59ms p95=258ms p99=353ms failures=0 peak=1 scale_down=0.5637385845184326
+PASSED
+
+================= 1 passed, 9 deselected in 221.68s (0:03:41) ==================
+=== warm-up: keda
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run1] 
+[keda normal run1] precheck
+  waiting for clean start: ['pod CPU 96m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 96m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 96m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 96m is not idle (limit 50m)']
+[keda normal run1] load started
+[keda normal run1] load finished; waiting for replicas to return to 1
+[keda normal run1] done: requests=474 p50=227ms p95=334ms p99=342ms failures=0 peak=1 scale_down=0.47090816497802734
+PASSED
+
+================= 1 passed, 9 deselected in 178.54s (0:02:58) ==================
+=== 2026-11-27 14:16:18  hpa-inflight  normal  run1
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run1] 
+[hpa-inflight normal run1] precheck
+  waiting for clean start: ['pod CPU 142m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 142m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 142m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 142m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 54m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 54m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 54m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 54m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 54m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 54m is not idle (limit 50m)']
+[hpa-inflight normal run1] load started
+[hpa-inflight normal run1] load finished; waiting for replicas to return to 1
+[hpa-inflight normal run1] done: requests=1914 p50=100ms p95=310ms p99=379ms failures=0 peak=1 scale_down=0.38757896423339844
+PASSED
+
+================= 1 passed, 9 deselected in 603.69s (0:10:03) ==================
+=== 2026-11-27 14:26:22  cpu-hpa  normal  run1
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run1] 
+[cpu-hpa normal run1] precheck
+  waiting for clean start: ['pod CPU 136m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 136m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 136m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 136m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 70m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 70m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 70m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 70m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 70m is not idle (limit 50m)']
+[cpu-hpa normal run1] load started
+[cpu-hpa normal run1] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run1] done: requests=1914 p50=36ms p95=229ms p99=251ms failures=0 peak=1 scale_down=0.5191121101379395
+PASSED
+
+================= 1 passed, 9 deselected in 591.57s (0:09:51) ==================
+=== 2026-11-27 14:36:14  keda  normal  run1
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run1] 
+[keda normal run1] precheck
+  waiting for clean start: ['pod CPU 65m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 65m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 65m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 65m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 65m is not idle (limit 50m)']
+[keda normal run1] load started
+[keda normal run1] load finished; waiting for replicas to return to 1
+[keda normal run1] done: requests=1914 p50=96ms p95=227ms p99=310ms failures=0 peak=1 scale_down=0.5124783515930176
+PASSED
+
+================= 1 passed, 9 deselected in 549.41s (0:09:09) ==================
+=== 2026-11-27 14:45:24  hpa-inflight  bursty  run1
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[hpa-inflight bursty run1] precheck
+  waiting for clean start: ['pod CPU 90m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 90m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 90m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 90m is not idle (limit 50m)']
+[hpa-inflight bursty run1] load started
+[hpa-inflight bursty run1] load finished; waiting for replicas to return to 1
+[hpa-inflight bursty run1] done: requests=2162 p50=104ms p95=423ms p99=508ms failures=0 peak=1 scale_down=1.668870449066162
+PASSED
+
+================= 1 passed, 9 deselected in 959.42s (0:15:59) ==================
+=== 2026-11-27 15:01:23  cpu-hpa  bursty  run1
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[cpu-hpa bursty run1] precheck
+[cpu-hpa bursty run1] load started
+[cpu-hpa bursty run1] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run1] done: requests=2169 p50=63ms p95=432ms p99=481ms failures=0 peak=2 scale_down=219.67672872543335
+PASSED
+
+================= 1 passed, 9 deselected in 953.89s (0:15:53) ==================
+=== 2026-11-27 15:17:17  keda  bursty  run1
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[keda bursty run1] precheck
+[keda bursty run1] load started
+[keda bursty run1] load finished; waiting for replicas to return to 1
+[keda bursty run1] done: requests=2162 p50=87ms p95=403ms p99=499ms failures=0 peak=1 scale_down=1.6714093685150146
+PASSED
+
+================= 1 passed, 9 deselected in 915.89s (0:15:15) ==================
+=== 2026-11-27 15:32:33  hpa-inflight  heavy  run1
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run1] 
+[hpa-inflight heavy run1] precheck
+[hpa-inflight heavy run1] load started
+[hpa-inflight heavy run1] load finished; waiting for replicas to return to 1
+[hpa-inflight heavy run1] done: requests=5107 p50=19ms p95=638ms p99=798ms failures=0 peak=2 scale_down=39.75980615615845
+PASSED
+
+================= 1 passed, 9 deselected in 533.52s (0:08:53) ==================
+=== 2026-11-27 15:41:27  cpu-hpa  heavy  run1
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run1] 
+[cpu-hpa heavy run1] precheck
+  waiting for clean start: ['pod CPU 88m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 88m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 88m is not idle (limit 50m)']
+[cpu-hpa heavy run1] load started
+[cpu-hpa heavy run1] load finished; waiting for replicas to return to 1
+[cpu-hpa heavy run1] done: requests=5104 p50=20ms p95=566ms p99=769ms failures=0 peak=3 scale_down=187.61119437217712
+PASSED
+
+================= 1 passed, 9 deselected in 713.56s (0:11:53) ==================
+=== 2026-11-27 15:53:21  keda  heavy  run1
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run1] 
+[keda heavy run1] precheck
+[keda heavy run1] load started
+[keda heavy run1] load finished; waiting for replicas to return to 1
+[keda heavy run1] done: requests=5112 p50=12ms p95=384ms p99=612ms failures=0 peak=2 scale_down=83.50285840034485
+PASSED
+
+================= 1 passed, 9 deselected in 578.28s (0:09:38) ==================
+=== 2026-11-27 16:02:59  keda  normal  run2
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run2] 
+[keda normal run2] precheck
+[keda normal run2] load started
+[keda normal run2] load finished; waiting for replicas to return to 1
+[keda normal run2] done: requests=1914 p50=60ms p95=249ms p99=338ms failures=0 peak=1 scale_down=0.41716575622558594
+PASSED
+
+================= 1 passed, 9 deselected in 495.33s (0:08:15) ==================
+=== 2026-11-27 16:11:15  hpa-inflight  normal  run2
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run2] 
+[hpa-inflight normal run2] precheck
+  waiting for clean start: ['pod CPU 94m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 94m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 94m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 94m is not idle (limit 50m)']
+[hpa-inflight normal run2] load started
+[hpa-inflight normal run2] load finished; waiting for replicas to return to 1
+[hpa-inflight normal run2] done: requests=1914 p50=165ms p95=272ms p99=285ms failures=0 peak=1 scale_down=0.4861152172088623
+PASSED
+
+================= 1 passed, 9 deselected in 538.67s (0:08:58) ==================
+=== 2026-11-27 16:20:14  cpu-hpa  normal  run2
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run2] 
+[cpu-hpa normal run2] precheck
+  waiting for clean start: ['pod CPU 99m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 99m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 99m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 99m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 99m is not idle (limit 50m)']
+[cpu-hpa normal run2] load started
+[cpu-hpa normal run2] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run2] done: requests=1914 p50=97ms p95=297ms p99=389ms failures=0 peak=2 scale_down=166.55704855918884
+PASSED
+
+================= 1 passed, 9 deselected in 714.81s (0:11:54) ==================
+=== 2026-11-27 16:32:09  keda  bursty  run2
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] 
+[keda bursty run2] precheck
+[keda bursty run2] load started
+[keda bursty run2] load finished; waiting for replicas to return to 1
+[keda bursty run2] done: requests=2169 p50=108ms p95=638ms p99=744ms failures=0 peak=2 scale_down=83.69105219841003
+PASSED
+
+================= 1 passed, 9 deselected in 915.93s (0:15:15) ==================
+=== 2026-11-27 16:47:25  hpa-inflight  bursty  run2
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] 
+[hpa-inflight bursty run2] precheck
+[hpa-inflight bursty run2] load started
+[hpa-inflight bursty run2] load finished; waiting for replicas to return to 1
+[hpa-inflight bursty run2] done: requests=2162 p50=172ms p95=666ms p99=829ms failures=0 peak=1 scale_down=1.6471102237701416
+PASSED
+
+================= 1 passed, 9 deselected in 916.16s (0:15:16) ==================
+=== 2026-11-27 17:02:41  cpu-hpa  bursty  run2
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] 
+[cpu-hpa bursty run2] precheck
+[cpu-hpa bursty run2] load started
+[cpu-hpa bursty run2] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run2] done: requests=2061 p50=198ms p95=678ms p99=741ms failures=0 peak=3 scale_down=203.68538308143616
+PASSED
+
+================= 1 passed, 9 deselected in 938.13s (0:15:38) ==================
+=== 2026-11-27 17:18:20  keda  heavy  run2
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run2] 
+[keda heavy run2] precheck
+[keda heavy run2] load started
+[keda heavy run2] load finished; waiting for replicas to return to 1
+[keda heavy run2] done: requests=4992 p50=27ms p95=1038ms p99=1493ms failures=3 peak=3 scale_down=1.5058200359344482
+PASSED
+
+================= 1 passed, 9 deselected in 495.87s (0:08:15) ==================
+=== 2026-11-27 17:26:36  hpa-inflight  heavy  run2
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run2] 
+[hpa-inflight heavy run2] precheck
+  waiting for clean start: ['pod CPU 101m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 101m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 101m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 145m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 145m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 145m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 145m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 145m is not idle (limit 50m)']
+[hpa-inflight heavy run2] load started
+[hpa-inflight heavy run2] load finished; waiting for replicas to return to 1
+[hpa-inflight heavy run2] done: requests=4736 p50=15ms p95=586ms p99=733ms failures=0 peak=3 scale_down=73.55521655082703
+PASSED
+
+================= 1 passed, 9 deselected in 654.29s (0:10:54) ==================
+=== 2026-11-27 17:37:30  cpu-hpa  heavy  run2
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run2] 
+[cpu-hpa heavy run2] precheck
+[cpu-hpa heavy run2] load started
+[cpu-hpa heavy run2] load finished; waiting for replicas to return to 1
+[cpu-hpa heavy run2] done: requests=5105 p50=13ms p95=260ms p99=617ms failures=0 peak=2 scale_down=203.60416889190674
+PASSED
+
+================= 1 passed, 9 deselected in 697.24s (0:11:37) ==================
+=== 2026-11-27 17:49:08  cpu-hpa  normal  run3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run3] 
+[cpu-hpa normal run3] precheck
+[cpu-hpa normal run3] load started
+[cpu-hpa normal run3] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run3] done: requests=1914 p50=87ms p95=361ms p99=373ms failures=0 peak=1 scale_down=0.3423938751220703
+PASSED
+
+================= 1 passed, 9 deselected in 495.07s (0:08:15) ==================
+=== 2026-11-27 17:57:23  keda  normal  run3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run3] 
+[keda normal run3] precheck
+  waiting for clean start: ['pod CPU 123m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 123m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 123m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 123m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 64m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 64m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 64m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 64m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 64m is not idle (limit 50m)']
+[keda normal run3] load started
+[keda normal run3] load finished; waiting for replicas to return to 1
+[keda normal run3] done: requests=1914 p50=129ms p95=398ms p99=408ms failures=0 peak=1 scale_down=0.5639750957489014
+PASSED
+
+================= 1 passed, 9 deselected in 592.79s (0:09:52) ==================
+=== 2026-11-27 18:07:16  hpa-inflight  normal  run3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run3] 
+[hpa-inflight normal run3] precheck
+  waiting for clean start: ['pod CPU 145m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 145m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 145m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 145m is not idle (limit 50m)']
+[hpa-inflight normal run3] load started
+[hpa-inflight normal run3] load finished; waiting for replicas to return to 1
+[hpa-inflight normal run3] done: requests=1914 p50=77ms p95=377ms p99=475ms failures=0 peak=1 scale_down=0.5801334381103516
+PASSED
+
+================= 1 passed, 9 deselected in 538.65s (0:08:58) ==================
+=== 2026-11-27 18:16:15  cpu-hpa  bursty  run3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[cpu-hpa bursty run3] precheck
+  waiting for clean start: ['pod CPU 116m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 116m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 116m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 116m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 116m is not idle (limit 50m)']
+[cpu-hpa bursty run3] load started
+[cpu-hpa bursty run3] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run3] done: requests=2171 p50=147ms p95=709ms p99=803ms failures=0 peak=2 scale_down=165.68701553344727
+PASSED
+
+================= 1 passed, 9 deselected in 969.60s (0:16:09) ==================
+=== 2026-11-27 18:32:24  keda  bursty  run3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[keda bursty run3] precheck
+[keda bursty run3] load started
+[keda bursty run3] load finished; waiting for replicas to return to 1
+[keda bursty run3] done: requests=2173 p50=78ms p95=603ms p99=805ms failures=0 peak=2 scale_down=83.65454912185669
+PASSED
+
+================= 1 passed, 9 deselected in 916.20s (0:15:16) ==================
+=== 2026-11-27 18:47:41  hpa-inflight  bursty  run3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[hpa-inflight bursty run3] precheck
+[hpa-inflight bursty run3] load started
+[hpa-inflight bursty run3] load finished; waiting for replicas to return to 1
+[hpa-inflight bursty run3] done: requests=2165 p50=122ms p95=641ms p99=830ms failures=0 peak=2 scale_down=1.67242431640625
+PASSED
+
+================= 1 passed, 9 deselected in 916.20s (0:15:16) ==================
+=== 2026-11-27 19:02:57  cpu-hpa  heavy  run3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run3] 
+[cpu-hpa heavy run3] precheck
+[cpu-hpa heavy run3] load started
+[cpu-hpa heavy run3] load finished; waiting for replicas to return to 1
+[cpu-hpa heavy run3] done: requests=5109 p50=13ms p95=490ms p99=721ms failures=0 peak=2 scale_down=189.54731607437134
+PASSED
+
+================= 1 passed, 9 deselected in 683.31s (0:11:23) ==================
+=== 2026-11-27 19:14:21  keda  heavy  run3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run3] 
+[keda heavy run3] precheck
+[keda heavy run3] load started
+[keda heavy run3] load finished; waiting for replicas to return to 1
+[keda heavy run3] done: requests=5110 p50=209ms p95=709ms p99=820ms failures=0 peak=2 scale_down=0.6264278888702393
+PASSED
+
+================= 1 passed, 9 deselected in 496.43s (0:08:16) ==================
+=== 2026-11-27 19:22:37  hpa-inflight  heavy  run3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run3] 
+[hpa-inflight heavy run3] precheck
+  waiting for clean start: ['pod CPU 368m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 368m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 287m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 287m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 287m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 287m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 287m is not idle (limit 50m)']
+  waiting for clean start: ['pod CPU 287m is not idle (limit 50m)']
+[hpa-inflight heavy run3] load started
+[hpa-inflight heavy run3] load finished; waiting for replicas to return to 1
+[hpa-inflight heavy run3] done: requests=5105 p50=12ms p95=604ms p99=789ms failures=0 peak=3 scale_down=41.59217858314514
+PASSED
+
+================= 1 passed, 9 deselected in 622.53s (0:10:22) ==================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_aggregate 
+cpu-hpa / normal (3 runs): mean +- std (CV %)
+  p50_ms                        73.43 +-    32.38  (CV 44.1%)
+  p95_ms                       295.72 +-    66.06  (CV 22.3%)
+  p99_ms                       337.55 +-    75.68  (CV 22.4%)
+  throughput_rps                 3.99 +-     0.00  (CV 0.0%)
+  failure_rate                   0.00 +-     0.00
+  peak_replicas                  1.33 +-     0.58  (CV 43.3%)
+  time_to_peak_s                80.95 +-   137.41  (CV 169.7%)
+  scale_down_s                  55.81 +-    95.91  (CV 171.9%)
+  replica_minutes               10.81 +-     4.75  (CV 44.0%)
+  pooled p50/p95/p99 (ms): 73 / 296 / 375
+
+cpu-hpa / bursty (3 runs): mean +- std (CV %)
+  p50_ms                       136.23 +-    68.25  (CV 50.1%)
+  p95_ms                       606.67 +-   151.71  (CV 25.0%)
+  p99_ms                       675.20 +-   171.10  (CV 25.3%)
+  throughput_rps                 2.37 +-     0.07  (CV 3.0%)
+  failure_rate                   0.00 +-     0.00
+  peak_replicas                  2.33 +-     0.58  (CV 24.7%)
+  scale_response_mean_s         76.31 +-    27.73  (CV 36.3%)
+  time_to_peak_s                56.76 +-    21.15  (CV 37.3%)
+  scale_down_s                 196.35 +-    27.73  (CV 14.1%)
+  replica_minutes               24.55 +-     4.15  (CV 16.9%)
+  pooled p50/p95/p99 (ms): 113 / 638 / 742
+
+cpu-hpa / heavy (3 runs): mean +- std (CV %)
+  p50_ms                        15.17 +-     4.02  (CV 26.5%)
+  p95_ms                       438.49 +-   159.46  (CV 36.4%)
+  p99_ms                       702.21 +-    78.08  (CV 11.1%)
+  throughput_rps                10.64 +-     0.00  (CV 0.0%)
+  failure_rate                   0.00 +-     0.00
+  peak_replicas                  2.33 +-     0.58  (CV 24.7%)
+  scale_response_mean_s        112.28 +-    24.85  (CV 22.1%)
+  time_to_peak_s               127.61 +-    26.00  (CV 20.4%)
+  scale_down_s                 193.59 +-     8.73  (CV 4.5%)
+  replica_minutes               21.62 +-     1.90  (CV 8.8%)
+  pooled p50/p95/p99 (ms): 14 / 460 / 704
+PASSED
+
+======================= 1 passed, 9 deselected in 0.05s ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_aggregate 
+hpa-inflight / normal (3 runs): mean +- std (CV %)
+  p50_ms                       114.03 +-    45.38  (CV 39.8%)
+  p95_ms                       319.88 +-    53.32  (CV 16.7%)
+  p99_ms                       379.71 +-    94.97  (CV 25.0%)
+  throughput_rps                 3.99 +-     0.00  (CV 0.0%)
+  failure_rate                   0.00 +-     0.00
+  peak_replicas                  1.00 +-     0.00  (CV 0.0%)
+  time_to_peak_s                 1.62 +-     0.01  (CV 0.6%)
+  scale_down_s                   0.48 +-     0.10  (CV 19.9%)
+  replica_minutes                8.07 +-     0.00  (CV 0.0%)
+  pooled p50/p95/p99 (ms): 93 / 307 / 387
+
+hpa-inflight / bursty (3 runs): mean +- std (CV %)
+  p50_ms                       132.73 +-    35.01  (CV 26.4%)
+  p95_ms                       576.67 +-   133.81  (CV 23.2%)
+  p99_ms                       722.28 +-   185.82  (CV 25.7%)
+  throughput_rps                 2.40 +-     0.00  (CV 0.0%)
+  failure_rate                   0.00 +-     0.00
+  peak_replicas                  1.33 +-     0.58  (CV 43.3%)
+  time_to_peak_s                 4.08 +-     4.24  (CV 103.9%)
+  scale_down_s                   1.66 +-     0.01  (CV 0.8%)
+  replica_minutes               15.75 +-     1.17  (CV 7.5%)
+  pooled p50/p95/p99 (ms): 126 / 633 / 763
+
+hpa-inflight / heavy (3 runs): mean +- std (CV %)
+  p50_ms                        15.20 +-     3.28  (CV 21.6%)
+  p95_ms                       609.01 +-    26.38  (CV 4.3%)
+  p99_ms                       773.01 +-    35.36  (CV 4.6%)
+  throughput_rps                10.38 +-     0.44  (CV 4.3%)
+  failure_rate                   0.00 +-     0.00
+  peak_replicas                  2.67 +-     0.58  (CV 21.7%)
+  scale_response_mean_s         95.62 +-    15.62  (CV 16.3%)
+  time_to_peak_s               210.38 +-    71.45  (CV 34.0%)
+  scale_down_s                  51.64 +-    19.00  (CV 36.8%)
+  replica_minutes               16.93 +-     2.07  (CV 12.2%)
+  pooled p50/p95/p99 (ms): 14 / 612 / 774
+PASSED
+
+======================= 1 passed, 9 deselected in 0.06s ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_aggregate 
+keda / normal (3 runs): mean +- std (CV %)
+  p50_ms                        94.95 +-    34.78  (CV 36.6%)
+  p95_ms                       291.38 +-    93.32  (CV 32.0%)
+  p99_ms                       352.06 +-    50.40  (CV 14.3%)
+  throughput_rps                 3.99 +-     0.00  (CV 0.0%)
+  failure_rate                   0.00 +-     0.00
+  peak_replicas                  1.00 +-     0.00  (CV 0.0%)
+  time_to_peak_s                 1.62 +-     0.02  (CV 1.0%)
+  scale_down_s                   0.50 +-     0.07  (CV 15.0%)
+  replica_minutes                8.07 +-     0.00  (CV 0.0%)
+  pooled p50/p95/p99 (ms): 123 / 329 / 403
+
+keda / bursty (3 runs): mean +- std (CV %)
+  p50_ms                        90.93 +-    15.39  (CV 16.9%)
+  p95_ms                       547.92 +-   126.52  (CV 23.1%)
+  p99_ms                       682.90 +-   161.80  (CV 23.7%)
+  throughput_rps                 2.41 +-     0.01  (CV 0.2%)
+  failure_rate                   0.00 +-     0.00
+  peak_replicas                  1.67 +-     0.58  (CV 34.6%)
+  time_to_peak_s                14.76 +-    16.75  (CV 113.5%)
+  scale_down_s                  56.34 +-    47.34  (CV 84.0%)
+  replica_minutes               17.75 +-     3.07  (CV 17.3%)
+  pooled p50/p95/p99 (ms): 86 / 571 / 732
+
+keda / heavy (3 runs): mean +- std (CV %)
+  p50_ms                        82.68 +-   109.52  (CV 132.5%)
+  p95_ms                       710.49 +-   327.06  (CV 46.0%)
+  p99_ms                       975.00 +-   460.47  (CV 47.2%)
+  throughput_rps                10.56 +-     0.14  (CV 1.3%)
+  failure_rate                   0.00 +-     0.00  (CV 173.2%)
+  peak_replicas                  2.33 +-     0.58  (CV 24.7%)
+  scale_response_mean_s        107.59 +-    45.77  (CV 42.5%)
+  time_to_peak_s               123.59 +-    45.77  (CV 37.0%)
+  scale_down_s                  28.55 +-    47.60  (CV 166.7%)
+  replica_minutes               13.86 +-     3.30  (CV 23.8%)
+  pooled p50/p95/p99 (ms): 25 / 716 / 1204
+PASSED
+
+======================= 1 passed, 9 deselected in 0.05s ========================
+      scaler   load  runs  pooled_p50_ms  pooled_p95_ms  pooled_p99_ms  slo_violation_rate_mean  replica_minutes_mean  scale_response_mean_s_mean
+     cpu-hpa normal     3          72.80         295.90         375.26                     0.00                 10.81                      225.61
+hpa-inflight normal     3          92.60         306.80         386.76                     0.00                  8.07                         NaN
+        keda normal     3         123.00         329.20         402.62                     0.00                  8.07                         NaN
+     cpu-hpa bursty     3         113.20         637.50         742.00                     0.16                 24.55                       76.31
+hpa-inflight bursty     3         125.50         632.86         762.62                     0.14                 15.75                      129.65
+        keda bursty     3          85.55         571.37         732.19                     0.07                 17.75                      134.32
+     cpu-hpa  heavy     3          14.40         460.37         704.14                     0.04                 21.62                      112.28
+hpa-inflight  heavy     3          13.90         611.70         773.81                     0.08                 16.93                       95.62
+        keda  heavy     3          25.20         715.50        1204.41                     0.17                 13.86                      107.59
+
+Wrote results/exp2_controlled/comparison.csv and figures in results/exp2_controlled/figures
+Done. Results in results/exp2_controlled (failures, if any, in failures.log)

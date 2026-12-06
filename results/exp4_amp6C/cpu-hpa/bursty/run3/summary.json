@@ -1,0 +1,63 @@
+{
+  "requests": 29510,
+  "failures": 0,
+  "failure_rate": 0.0,
+  "avg_ms": 1259.4707658420873,
+  "p50_ms": 35.1,
+  "p95_ms": 5106.264999999999,
+  "p99_ms": 6004.2,
+  "max_ms": 6890.9,
+  "throughput_rps": 35.12019472504051,
+  "slo_violation_rate": 0.2826160623517452,
+  "load_duration_s": 840.2573001384735,
+  "scale_response_s_per_step": [
+    57.70788836479187,
+    177.73690509796143
+  ],
+  "scale_response_steps": [
+    {
+      "step_start_s": 120,
+      "window_end_s": 480,
+      "baseline_desired": 2,
+      "scaled_up": true
+    },
+    {
+      "step_start_s": 480,
+      "window_end_s": 840,
+      "baseline_desired": 4,
+      "scaled_up": true
+    }
+  ],
+  "steps_total": 2,
+  "steps_scaled_up": 2,
+  "scale_response_mean_s": 117.72239673137665,
+  "scale_response_definition": "seconds from the start of a load step (spike onset) to the first rise of the HPA desired replica count above its value at that moment, counted only if it occurs before the next step; mean over the steps in which it occurred",
+  "peak_replicas": 7,
+  "peak_pods": 7,
+  "time_to_peak_s_per_step": [
+    193.71525192260742,
+    193.73767232894897
+  ],
+  "time_to_peak_s": 193.7264621257782,
+  "time_to_peak_definition": "seconds from the start of each load step to the first moment the replica count reached its maximum inside that step's window; mean over steps",
+  "scale_down_s": 357.7573311328888,
+  "direction_changes": 3,
+  "replica_minutes": 72.20432585875193,
+  "cpu_ms_per_request": 17.514507902157344,
+  "failures_near_pod_removal": 0,
+  "inflight_server_over_client": 0.9738544178908134,
+  "cpu_util_pct_mean": 60.61997052154195,
+  "cpu_util_pct_max": 409.99999999999994,
+  "mem_mi_per_pod_mean": 100.21993764172335,
+  "mem_mi_per_pod_max": 460.0,
+  "inflight_mean": 42.595238095238095,
+  "inflight_max": 144.0,
+  "inflight_p95": 122.0,
+  "users_peak": 144,
+  "pod_startup_mean_s": 6.416666666666667,
+  "pod_startup_max_s": 8.0,
+  "per_spike_peak_pods": [
+    7,
+    7
+  ]
+}

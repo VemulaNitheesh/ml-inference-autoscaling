@@ -1,0 +1,153 @@
+{
+  "captured_at": "2026-12-06T17:31:46+00:00",
+  "load_generator_host": {
+    "hostname": "nitheeshvemula",
+    "os": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+    "kernel": "7.0.0-28-generic",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz",
+    "logical_cores": 8,
+    "memory_gib": 15.4,
+    "cpu_governor": "performance",
+    "python": "3.12.3",
+    "locust": "locust 2.47.0 from /home/iiitb/ml-inference-autoscaling/.venv/lib/python3.12/site-packages/locust (Python 3.12.3)"
+  },
+  "target_url": "http://192.168.49.2:30080",
+  "load_generator_shares_host_with_cluster": true,
+  "operator_note": "",
+  "cluster": {
+    "kubectl_client": "Client Version: v1.35.11\nKustomize Version: v5.7.1",
+    "server_version": {
+      "major": "1",
+      "minor": "37",
+      "emulationMajor": "1",
+      "emulationMinor": "37",
+      "minCompatibilityMajor": "1",
+      "minCompatibilityMinor": "36",
+      "gitVersion": "v1.37.0",
+      "gitCommit": "f54c212e3a2f75d674b717a9b29052b20b60aefc",
+      "gitTreeState": "clean",
+      "buildDate": "2026-08-26T10:44:25Z",
+      "goVersion": "go1.26.6",
+      "compiler": "gc",
+      "platform": "linux/amd64"
+    },
+    "context": "minikube",
+    "node_count": 1,
+    "nodes": [
+      {
+        "name": "minikube",
+        "roles": [
+          "control-plane"
+        ],
+        "kubelet": "v1.37.0",
+        "os_image": "Debian GNU/Linux 12 (bookworm)",
+        "kernel": "7.0.0-28-generic",
+        "container_runtime": "containerd://2.3.4",
+        "capacity": {
+          "cpu": "8",
+          "ephemeral-storage": "157398016k",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "16117700Ki",
+          "pods": "110"
+        },
+        "allocatable": {
+          "cpu": "8",
+          "ephemeral-storage": "157398016k",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "16117700Ki",
+          "pods": "110"
+        }
+      }
+    ],
+    "provisioner": {
+      "minikube": "v1.39.0",
+      "docker": "29.1.3"
+    }
+  },
+  "helm_releases": [
+    {
+      "name": "keda",
+      "namespace": "keda",
+      "chart": "keda-2.21.1",
+      "app_version": "2.21.1"
+    },
+    {
+      "name": "prom",
+      "namespace": "monitoring",
+      "chart": "kube-prometheus-stack-93.11.1",
+      "app_version": "v0.95.2"
+    },
+    {
+      "name": "prometheus-adapter",
+      "namespace": "monitoring",
+      "chart": "prometheus-adapter-5.4.2",
+      "app_version": "v0.12.0"
+    }
+  ],
+  "component_images": {
+    "default/ml-inference": [
+      "ml-inference:v3"
+    ],
+    "keda/keda-admission-webhooks": [
+      "ghcr.io/kedacore/keda-admission-webhooks:2.21.1"
+    ],
+    "keda/keda-operator": [
+      "ghcr.io/kedacore/keda:2.21.1"
+    ],
+    "keda/keda-operator-metrics-apiserver": [
+      "ghcr.io/kedacore/keda-metrics-apiserver:2.21.1"
+    ],
+    "kube-system/metrics-server": [
+      "registry.k8s.io/metrics-server/metrics-server:v0.9.0@sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0"
+    ],
+    "monitoring/prom-kube-prometheus-stack-operator": [
+      "quay.io/prometheus-operator/prometheus-operator:v0.95.2"
+    ],
+    "monitoring/prometheus-adapter": [
+      "registry.k8s.io/prometheus-adapter/prometheus-adapter:v0.12.0"
+    ],
+    "monitoring/prometheus-prom-kube-prometheus-stack-prometheus": [
+      "quay.io/prometheus/prometheus:v3.16.0-distroless",
+      "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2"
+    ],
+    "monitoring/prom-prometheus-node-exporter": [
+      "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+    ]
+  },
+  "application_deployment": {
+    "image": "ml-inference:v3",
+    "resources": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "512Mi"
+      },
+      "requests": {
+        "cpu": "250m",
+        "memory": "256Mi"
+      }
+    },
+    "env": [
+      {
+        "name": "CPU_WORKLOAD_ITERATIONS",
+        "value": "50"
+      },
+      {
+        "name": "CPU_WORKLOAD_MATRIX_SIZE",
+        "value": "256"
+      }
+    ],
+    "lifecycle": {
+      "preStop": {
+        "exec": {
+          "command": [
+            "sleep",
+            "10"
+          ]
+        }
+      }
+    },
+    "terminationGracePeriodSeconds": 60
+  }
+}

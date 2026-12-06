@@ -1,0 +1,79 @@
+{
+  "scaler": "hpa-inflight",
+  "hpa_name": "ml-inference-inflight",
+  "load": "normal",
+  "run": 1,
+  "slo_ms": 500,
+  "experiment": "warmup",
+  "C_RPS": 4.0,
+  "multiples_of_C": {
+    "normal": 1.0,
+    "bursty_base": 0.25,
+    "bursty_spike": 2.0,
+    "heavy": 3.0
+  },
+  "user_rps": "1",
+  "normal": {
+    "users": 4,
+    "spawn": 1,
+    "seconds": 120
+  },
+  "bursty": {
+    "base": 1,
+    "spike": 8,
+    "lead": 180,
+    "spike_s": 60,
+    "gap": 180,
+    "spikes": 3,
+    "tail": 180,
+    "spawn": 50
+  },
+  "heavy": {
+    "users": 12,
+    "ramp_s": 120,
+    "hold_s": 360,
+    "step_s": 10,
+    "spawn": 50
+  },
+  "sample_interval_s": 2.0,
+  "locust_started_epoch": 1795768872.8669379,
+  "locust_finished_epoch": 1795768993.2188897,
+  "settled_epoch": 1795768992.8775384,
+  "locust_cmd": [
+    "/home/iiitb/ml-inference-autoscaling/.venv/bin/python3",
+    "-m",
+    "locust",
+    "-f",
+    "/home/iiitb/ml-inference-autoscaling/load/locustfile.py,/home/iiitb/ml-inference-autoscaling/results/warmup/hpa-inflight/normal/run1/request_logger.py",
+    "--headless",
+    "-H",
+    "http://192.168.49.2:30080",
+    "--csv",
+    "/home/iiitb/ml-inference-autoscaling/results/warmup/hpa-inflight/normal/run1/locust",
+    "--csv-full-history",
+    "--html",
+    "/home/iiitb/ml-inference-autoscaling/results/warmup/hpa-inflight/normal/run1/locust_report.html",
+    "--logfile",
+    "/home/iiitb/ml-inference-autoscaling/results/warmup/hpa-inflight/normal/run1/locust.log",
+    "--exit-code-on-error",
+    "0",
+    "-u",
+    "4",
+    "-r",
+    "1",
+    "-t",
+    "120s"
+  ],
+  "expected": {
+    "min": 1,
+    "max": 8,
+    "iterations": "50",
+    "matrix_size": "256"
+  },
+  "versions": {
+    "locust": "locust 2.47.0 from /home/iiitb/ml-inference-autoscaling/.venv/lib/python3.12/site-packages/locust (Python 3.12.3)",
+    "kubectl": "Client Version: v1.35.10\nKustomize Version: v5.7.1",
+    "minikube": "minikube version: v1.39.0\ncommit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10",
+    "helm": "v3.22.1+gd6c1a0e"
+  }
+}

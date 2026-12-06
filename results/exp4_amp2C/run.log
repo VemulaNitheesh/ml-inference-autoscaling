@@ -1,0 +1,206 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[keda bursty run1] precheck
+  waiting for clean start: ['no pod metrics yet']
+  waiting for clean start: ['pod CPU 90m is not idle']
+  waiting for clean start: ['pod CPU 90m is not idle']
+  waiting for clean start: ['pod CPU 90m is not idle']
+  waiting for clean start: ['pod CPU 90m is not idle']
+  waiting for clean start: ['pod CPU 90m is not idle']
+  platform gate OK: 9.8 ms = 1.09x reference
+[keda bursty run1] load started
+[keda bursty run1] load finished; waiting for replicas to return to 1
+[keda bursty run1] done: requests=23027 p50=156ms p95=805ms p99=1139ms failures=0 peak=3 scale_down=181.73953771591187
+PASSED
+
+================= 1 passed, 15 deselected in 921.40s (0:15:21) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[cpu-hpa bursty run1] precheck
+  waiting for clean start: ['pod CPU 51m is not idle']
+  waiting for clean start: ['pod CPU 51m is not idle']
+  waiting for clean start: ['pod CPU 51m is not idle']
+  waiting for clean start: ['pod CPU 51m is not idle']
+  waiting for clean start: ['pod CPU 51m is not idle']
+  platform gate OK: 6.4 ms = 0.72x reference
+[cpu-hpa bursty run1] load started
+[cpu-hpa bursty run1] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run1] done: requests=22661 p50=109ms p95=788ms p99=1785ms failures=0 peak=3 scale_down=225.762925863266
+PASSED
+
+================= 1 passed, 15 deselected in 952.99s (0:15:52) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] 
+[keda bursty run2] precheck
+  platform gate OK: 8.9 ms = 0.99x reference
+[keda bursty run2] load started
+[keda bursty run2] load finished; waiting for replicas to return to 1
+[keda bursty run2] done: requests=21337 p50=13ms p95=1757ms p99=1942ms failures=0 peak=3 scale_down=171.74578595161438
+PASSED
+
+================= 1 passed, 15 deselected in 857.02s (0:14:17) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] 
+[cpu-hpa bursty run2] precheck
+  waiting for clean start: ['pod CPU 57m is not idle']
+  waiting for clean start: ['pod CPU 57m is not idle']
+  waiting for clean start: ['pod CPU 57m is not idle']
+  waiting for clean start: ['pod CPU 57m is not idle']
+  waiting for clean start: ['pod CPU 58m is not idle']
+  waiting for clean start: ['pod CPU 58m is not idle']
+  waiting for clean start: ['pod CPU 58m is not idle']
+  waiting for clean start: ['pod CPU 58m is not idle']
+  waiting for clean start: ['pod CPU 58m is not idle']
+  platform gate OK: 8.8 ms = 0.98x reference
+[cpu-hpa bursty run2] load started
+[cpu-hpa bursty run2] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run2] done: requests=22570 p50=29ms p95=860ms p99=1813ms failures=0 peak=4 scale_down=243.7629406452179
+PASSED
+
+================ 1 passed, 15 deselected in 1013.66s (0:16:53) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[keda bursty run3] precheck
+  platform gate OK: 8.8 ms = 0.97x reference
+[keda bursty run3] load started
+[keda bursty run3] load finished; waiting for replicas to return to 1
+[keda bursty run3] done: requests=21349 p50=17ms p95=1752ms p99=1942ms failures=0 peak=3 scale_down=173.7462990283966
+PASSED
+
+================= 1 passed, 15 deselected in 857.09s (0:14:17) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[cpu-hpa bursty run3] precheck
+  waiting for clean start: ['pod CPU 51m is not idle']
+  waiting for clean start: ['pod CPU 51m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  platform gate OK: 9.0 ms = 1.00x reference
+[cpu-hpa bursty run3] load started
+[cpu-hpa bursty run3] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run3] done: requests=22486 p50=16ms p95=1078ms p99=1809ms failures=0 peak=4 scale_down=237.76563119888306
+PASSED
+
+================= 1 passed, 15 deselected in 997.70s (0:16:37) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run4] 
+[keda bursty run4] precheck
+  platform gate OK: 8.9 ms = 0.99x reference
+[keda bursty run4] load started
+[keda bursty run4] load finished; waiting for replicas to return to 1
+[keda bursty run4] done: requests=21365 p50=14ms p95=1748ms p99=1918ms failures=0 peak=3 scale_down=171.76554131507874
+PASSED
+
+================= 1 passed, 15 deselected in 857.06s (0:14:17) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run4] 
+[cpu-hpa bursty run4] precheck
+  waiting for clean start: ['pod CPU 53m is not idle']
+  waiting for clean start: ['pod CPU 53m is not idle']
+  waiting for clean start: ['pod CPU 53m is not idle']
+  waiting for clean start: ['pod CPU 58m is not idle']
+  waiting for clean start: ['pod CPU 58m is not idle']
+  waiting for clean start: ['pod CPU 58m is not idle']
+  waiting for clean start: ['pod CPU 58m is not idle']
+  waiting for clean start: ['pod CPU 58m is not idle']
+  waiting for clean start: ['pod CPU 58m is not idle']
+  platform gate OK: 9.0 ms = 1.00x reference
+[cpu-hpa bursty run4] load started
+[cpu-hpa bursty run4] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run4] done: requests=22647 p50=20ms p95=791ms p99=1787ms failures=0 peak=4 scale_down=227.74054431915283
+PASSED
+
+================= 1 passed, 15 deselected in 997.57s (0:16:37) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run5] 
+[keda bursty run5] precheck
+  platform gate OK: 8.7 ms = 0.96x reference
+[keda bursty run5] load started
+[keda bursty run5] load finished; waiting for replicas to return to 1
+[keda bursty run5] done: requests=21361 p50=19ms p95=1776ms p99=1920ms failures=0 peak=3 scale_down=171.73920273780823
+PASSED
+
+================= 1 passed, 15 deselected in 857.14s (0:14:17) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run5] 
+[cpu-hpa bursty run5] precheck
+  waiting for clean start: ['pod CPU 53m is not idle']
+  waiting for clean start: ['pod CPU 53m is not idle']
+  waiting for clean start: ['pod CPU 53m is not idle']
+  waiting for clean start: ['pod CPU 57m is not idle']
+  waiting for clean start: ['pod CPU 57m is not idle']
+  waiting for clean start: ['pod CPU 57m is not idle']
+  waiting for clean start: ['pod CPU 57m is not idle']
+  waiting for clean start: ['pod CPU 57m is not idle']
+  waiting for clean start: ['pod CPU 57m is not idle']
+  platform gate OK: 8.9 ms = 0.99x reference
+[cpu-hpa bursty run5] load started
+[cpu-hpa bursty run5] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run5] done: requests=22501 p50=16ms p95=698ms p99=1833ms failures=0 peak=4 scale_down=243.74756598472595
+PASSED
+
+================ 1 passed, 15 deselected in 1013.62s (0:16:53) =================

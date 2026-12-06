@@ -1,0 +1,1515 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 29 deselected / 2 selected
+
+tests/test_scaler_runs.py::test_run[normal-run1] 
+[keda normal run1] precheck
+[keda normal run1] load started
+[keda normal run1] load finished; waiting for replicas to return to 1
+[keda normal run1] done: requests=22677 p50=13ms p95=826ms p99=1047ms failures=0 peak=3 scale_down=157.89211058616638
+PASSED
+tests/test_scaler_runs.py::test_run[normal-run10] 
+[keda normal run10] precheck
+[keda normal run10] load started
+[keda normal run10] load finished; waiting for replicas to return to 1
+[keda normal run10] done: requests=20694 p50=32ms p95=1836ms p99=2080ms failures=0 peak=3 scale_down=151.83037853240967
+PASSED
+
+================ 2 passed, 29 deselected in 1299.45s (0:21:39) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 29 deselected / 2 selected
+
+tests/test_scaler_runs.py::test_run[normal-run1] 
+[cpu-hpa normal run1] precheck
+[cpu-hpa normal run1] load started
+[cpu-hpa normal run1] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run1] done: requests=20134 p50=20ms p95=2661ms p99=3104ms failures=0 peak=8 scale_down=203.82319903373718
+PASSED
+tests/test_scaler_runs.py::test_run[normal-run10] 
+[cpu-hpa normal run10] precheck
+[cpu-hpa normal run10] load started
+[cpu-hpa normal run10] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run10] done: requests=21605 p50=16ms p95=1596ms p99=1972ms failures=0 peak=5 scale_down=225.86303734779358
+PASSED
+
+================ 2 passed, 29 deselected in 1419.56s (0:23:39) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 29 deselected / 2 selected
+
+tests/test_scaler_runs.py::test_run[normal-run1] 
+[hpa-inflight normal run1] precheck
+[hpa-inflight normal run1] load started
+[hpa-inflight normal run1] load finished; waiting for replicas to return to 1
+[hpa-inflight normal run1] done: requests=9206 p50=2487ms p95=2855ms p99=2994ms failures=0 peak=1 scale_down=1.866886854171753
+PASSED
+tests/test_scaler_runs.py::test_run[normal-run10] 
+[hpa-inflight normal run10] precheck
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 191m is not idle']
+  waiting for clean start: ['pod CPU 191m is not idle']
+  waiting for clean start: ['pod CPU 191m is not idle']
+  waiting for clean start: ['pod CPU 191m is not idle']
+  waiting for clean start: ['pod CPU 191m is not idle']
+[hpa-inflight normal run10] load started
+[hpa-inflight normal run10] load finished; waiting for replicas to return to 1
+[hpa-inflight normal run10] done: requests=8698 p50=2614ms p95=2983ms p99=3113ms failures=0 peak=1 scale_down=1.882232666015625
+PASSED
+
+================ 2 passed, 29 deselected in 1086.80s (0:18:06) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 29 deselected / 2 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[keda bursty run1] precheck
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 145m is not idle']
+  waiting for clean start: ['pod CPU 145m is not idle']
+  waiting for clean start: ['pod CPU 145m is not idle']
+  waiting for clean start: ['pod CPU 145m is not idle']
+  waiting for clean start: ['pod CPU 145m is not idle']
+  waiting for clean start: ['pod CPU 145m is not idle']
+[keda bursty run1] load started
+[keda bursty run1] load finished; waiting for replicas to return to 1
+[keda bursty run1] done: requests=20291 p50=504ms p95=8300ms p99=8494ms failures=0 peak=1 scale_down=1.6391892433166504
+PASSED
+tests/test_scaler_runs.py::test_run[bursty-run10] 
+[keda bursty run10] precheck
+  waiting for clean start: ['pod CPU 207m is not idle']
+  waiting for clean start: ['pod CPU 207m is not idle']
+  waiting for clean start: ['pod CPU 207m is not idle']
+  waiting for clean start: ['pod CPU 207m is not idle']
+  waiting for clean start: ['pod CPU 84m is not idle']
+  waiting for clean start: ['pod CPU 84m is not idle']
+  waiting for clean start: ['pod CPU 84m is not idle']
+  waiting for clean start: ['pod CPU 84m is not idle']
+  waiting for clean start: ['pod CPU 84m is not idle']
+  waiting for clean start: ['pod CPU 84m is not idle']
+[keda bursty run10] load started
+[keda bursty run10] load finished; waiting for replicas to return to 1
+[keda bursty run10] done: requests=26009 p50=957ms p95=8213ms p99=8598ms failures=0 peak=3 scale_down=155.64116406440735
+PASSED
+
+================ 2 passed, 29 deselected in 3126.59s (0:52:06) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 29 deselected / 2 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[cpu-hpa bursty run1] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'pod CPU 256m is not idle', 'HPA current/desired = 1/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 256m is not idle', 'HPA current/desired = 1/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 256m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 256m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 144m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 144m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 144m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 144m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 144m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'HPA current/desired = 2/1']
+[cpu-hpa bursty run1] load started
+[cpu-hpa bursty run1] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run1] done: requests=43469 p50=37ms p95=8365ms p99=9460ms failures=0 peak=10 scale_down=349.60717511177063
+PASSED
+tests/test_scaler_runs.py::test_run[bursty-run10] 
+[cpu-hpa bursty run10] precheck
+[cpu-hpa bursty run10] load started
+[cpu-hpa bursty run10] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run10] done: requests=43519 p50=38ms p95=8448ms p99=9702ms failures=0 peak=10 scale_down=347.60374188423157
+PASSED
+
+================ 2 passed, 29 deselected in 3296.54s (0:54:56) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 29 deselected / 2 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[hpa-inflight bursty run1] precheck
+[hpa-inflight bursty run1] load started
+[hpa-inflight bursty run1] load finished; waiting for replicas to return to 1
+[hpa-inflight bursty run1] done: requests=19428 p50=544ms p95=9102ms p99=9345ms failures=0 peak=1 scale_down=1.5795612335205078
+PASSED
+tests/test_scaler_runs.py::test_run[bursty-run10] 
+[hpa-inflight bursty run10] precheck
+  waiting for clean start: ['pod CPU 236m is not idle']
+  waiting for clean start: ['pod CPU 236m is not idle']
+  waiting for clean start: ['pod CPU 236m is not idle']
+  waiting for clean start: ['pod CPU 157m is not idle']
+  waiting for clean start: ['pod CPU 157m is not idle']
+  waiting for clean start: ['pod CPU 157m is not idle']
+  waiting for clean start: ['pod CPU 157m is not idle']
+  waiting for clean start: ['pod CPU 157m is not idle']
+[hpa-inflight bursty run10] load started
+[hpa-inflight bursty run10] load finished; waiting for replicas to return to 1
+[hpa-inflight bursty run10] done: requests=19422 p50=541ms p95=9102ms p99=9298ms failures=0 peak=1 scale_down=1.605787992477417
+PASSED
+
+================ 2 passed, 29 deselected in 2997.80s (0:49:57) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 29 deselected / 2 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run1] 
+[keda heavy run1] precheck
+  waiting for clean start: ['pod CPU 213m is not idle']
+  waiting for clean start: ['pod CPU 213m is not idle']
+  waiting for clean start: ['pod CPU 213m is not idle']
+  waiting for clean start: ['pod CPU 213m is not idle']
+  waiting for clean start: ['pod CPU 68m is not idle']
+  waiting for clean start: ['pod CPU 68m is not idle']
+  waiting for clean start: ['pod CPU 68m is not idle']
+  waiting for clean start: ['pod CPU 68m is not idle']
+  waiting for clean start: ['pod CPU 68m is not idle']
+  waiting for clean start: ['pod CPU 68m is not idle']
+[keda heavy run1] load started
+[keda heavy run1] load finished; waiting for replicas to return to 1
+[keda heavy run1] done: requests=9593 p50=11800ms p95=12392ms p99=12590ms failures=0 peak=1 scale_down=0.8521585464477539
+PASSED
+tests/test_scaler_runs.py::test_run[heavy-run10] 
+[keda heavy run10] precheck
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 309m is not idle']
+  waiting for clean start: ['pod CPU 309m is not idle']
+  waiting for clean start: ['pod CPU 309m is not idle']
+  waiting for clean start: ['pod CPU 309m is not idle']
+  waiting for clean start: ['pod CPU 309m is not idle']
+[keda heavy run10] load started
+[keda heavy run10] load finished; waiting for replicas to return to 1
+[keda heavy run10] done: requests=9788 p50=11567ms p95=12099ms p99=12292ms failures=0 peak=1 scale_down=0.8083310127258301
+PASSED
+
+================ 2 passed, 29 deselected in 1440.43s (0:24:00) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 29 deselected / 2 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run1] 
+[cpu-hpa heavy run1] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4', 'Prometheus reports 39.0 in-flight requests; expected idle']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 485m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 485m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 485m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 485m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 485m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 485m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 66m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 66m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 66m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 66m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 66m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 69m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 69m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 69m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 69m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 69m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 69m is not idle', 'HPA current/desired = 4/1']
+[cpu-hpa heavy run1] load started
+[cpu-hpa heavy run1] load finished; waiting for replicas to return to 1
+[cpu-hpa heavy run1] done: requests=41758 p50=79ms p95=11399ms p99=13083ms failures=0 peak=10 scale_down=353.1836009025574
+PASSED
+tests/test_scaler_runs.py::test_run[heavy-run10] 
+[cpu-hpa heavy run10] precheck
+[cpu-hpa heavy run10] load started
+[cpu-hpa heavy run10] load finished; waiting for replicas to return to 1
+[cpu-hpa heavy run10] done: requests=42604 p50=63ms p95=10990ms p99=13600ms failures=0 peak=10 scale_down=227.14892435073853
+PASSED
+
+================ 2 passed, 29 deselected in 2035.75s (0:33:55) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 29 deselected / 2 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run1] 
+[hpa-inflight heavy run1] precheck
+[hpa-inflight heavy run1] load started
+[hpa-inflight heavy run1] load finished; waiting for replicas to return to 1
+[hpa-inflight heavy run1] done: requests=9180 p50=12381ms p95=12949ms p99=13119ms failures=0 peak=1 scale_down=0.6898138523101807
+PASSED
+tests/test_scaler_runs.py::test_run[heavy-run10] 
+[hpa-inflight heavy run10] precheck
+  waiting for clean start: ['pod CPU 501m is not idle', 'custom metrics API does not serve inference_requests_per_second (is prometheus-adapter installed?)']
+  waiting for clean start: ['pod CPU 501m is not idle', 'custom metrics API does not serve inference_requests_per_second (is prometheus-adapter installed?)']
+  waiting for clean start: ['pod CPU 501m is not idle']
+  waiting for clean start: ['pod CPU 370m is not idle']
+  waiting for clean start: ['pod CPU 370m is not idle']
+  waiting for clean start: ['pod CPU 370m is not idle']
+  waiting for clean start: ['pod CPU 370m is not idle']
+  waiting for clean start: ['pod CPU 370m is not idle']
+[hpa-inflight heavy run10] load started
+[hpa-inflight heavy run10] load finished; waiting for replicas to return to 1
+[hpa-inflight heavy run10] done: requests=9290 p50=12110ms p95=12674ms p99=12882ms failures=0 peak=1 scale_down=0.8856902122497559
+PASSED
+
+================ 2 passed, 29 deselected in 1322.11s (0:22:02) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run2] 
+[keda normal run2] precheck
+  waiting for clean start: ['pod CPU 500m is not idle', 'Prometheus reports 39.0 in-flight requests; expected idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 235m is not idle']
+  waiting for clean start: ['pod CPU 235m is not idle']
+  waiting for clean start: ['pod CPU 235m is not idle']
+  waiting for clean start: ['pod CPU 235m is not idle']
+  waiting for clean start: ['pod CPU 235m is not idle']
+  waiting for clean start: ['pod CPU 235m is not idle']
+[keda normal run2] load started
+[keda normal run2] load finished; waiting for replicas to return to 1
+[keda normal run2] done: requests=7600 p50=3004ms p95=3401ms p99=3560ms failures=0 peak=1 scale_down=1.8491926193237305
+PASSED
+
+================= 1 passed, 30 deselected in 605.68s (0:10:05) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run2] 
+[cpu-hpa normal run2] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 455m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 455m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 455m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 455m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 455m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 70m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 70m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 70m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 70m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 70m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 70m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 70m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 70m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 70m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 70m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 70m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 70m is not idle', 'HPA current/desired = 4/1']
+[cpu-hpa normal run2] load started
+[cpu-hpa normal run2] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run2] done: requests=19427 p50=33ms p95=2709ms p99=3338ms failures=0 peak=9 scale_down=233.75612115859985
+PASSED
+
+================= 1 passed, 30 deselected in 954.71s (0:15:54) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run2] 
+[hpa-inflight normal run2] precheck
+[hpa-inflight normal run2] load started
+[hpa-inflight normal run2] load finished; waiting for replicas to return to 1
+[hpa-inflight normal run2] done: requests=7488 p50=3063ms p95=3471ms p99=3611ms failures=0 peak=1 scale_down=1.892282247543335
+PASSED
+
+================= 1 passed, 30 deselected in 495.95s (0:08:15) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] 
+[keda bursty run2] precheck
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 283m is not idle']
+  waiting for clean start: ['pod CPU 283m is not idle']
+  waiting for clean start: ['pod CPU 283m is not idle']
+  waiting for clean start: ['pod CPU 283m is not idle']
+  waiting for clean start: ['pod CPU 283m is not idle']
+[keda bursty run2] load started
+[keda bursty run2] load finished; waiting for replicas to return to 1
+[keda bursty run2] done: requests=18983 p50=579ms p95=9563ms p99=9785ms failures=0 peak=1 scale_down=1.5586700439453125
+PASSED
+
+================ 1 passed, 30 deselected in 1543.34s (0:25:43) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] 
+[cpu-hpa bursty run2] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'pod CPU 225m is not idle', 'HPA current/desired = 1/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 225m is not idle', 'HPA current/desired = 1/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 225m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 225m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 115m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 115m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 115m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 115m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 115m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 115m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'HPA current/desired = 2/1']
+[cpu-hpa bursty run2] load started
+[cpu-hpa bursty run2] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run2] done: requests=41507 p50=37ms p95=8670ms p99=10065ms failures=0 peak=10 scale_down=349.58304500579834
+PASSED
+
+================ 1 passed, 30 deselected in 1735.61s (0:28:55) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] 
+[hpa-inflight bursty run2] precheck
+[hpa-inflight bursty run2] load started
+[hpa-inflight bursty run2] load finished; waiting for replicas to return to 1
+[hpa-inflight bursty run2] done: requests=19165 p50=625ms p95=9342ms p99=9538ms failures=0 peak=1 scale_down=1.6003592014312744
+PASSED
+
+================ 1 passed, 30 deselected in 1456.86s (0:24:16) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run2] 
+[keda heavy run2] precheck
+  waiting for clean start: ['pod CPU 429m is not idle']
+  waiting for clean start: ['pod CPU 429m is not idle']
+  waiting for clean start: ['pod CPU 429m is not idle']
+  waiting for clean start: ['pod CPU 232m is not idle']
+  waiting for clean start: ['pod CPU 232m is not idle']
+  waiting for clean start: ['pod CPU 232m is not idle']
+  waiting for clean start: ['pod CPU 232m is not idle']
+  waiting for clean start: ['pod CPU 232m is not idle']
+[keda heavy run2] load started
+[keda heavy run2] load finished; waiting for replicas to return to 1
+[keda heavy run2] done: requests=9100 p50=12060ms p95=12806ms p99=13061ms failures=0 peak=1 scale_down=1.0340404510498047
+PASSED
+
+================= 1 passed, 30 deselected in 706.12s (0:11:46) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run2] 
+[cpu-hpa heavy run2] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4', 'Prometheus reports 39.0 in-flight requests; expected idle']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 433m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 433m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 433m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 433m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 433m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 433m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 62m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 62m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 62m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 62m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 62m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 61m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 61m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 61m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 61m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 61m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 61m is not idle', 'HPA current/desired = 4/1']
+[cpu-hpa heavy run2] load started
+[cpu-hpa heavy run2] load finished; waiting for replicas to return to 1
+[cpu-hpa heavy run2] done: requests=44064 p50=48ms p95=11135ms p99=13161ms failures=0 peak=10 scale_down=293.4338240623474
+PASSED
+
+================ 1 passed, 30 deselected in 1134.74s (0:18:54) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run2] 
+[hpa-inflight heavy run2] precheck
+[hpa-inflight heavy run2] load started
+[hpa-inflight heavy run2] load finished; waiting for replicas to return to 1
+[hpa-inflight heavy run2] done: requests=8056 p50=12406ms p95=16401ms p99=16754ms failures=0 peak=1 scale_down=0.48388671875
+PASSED
+
+================= 1 passed, 30 deselected in 617.98s (0:10:17) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run3] 
+[keda normal run3] precheck
+  waiting for clean start: ['pod CPU 500m is not idle', 'Prometheus reports 39.0 in-flight requests; expected idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 347m is not idle']
+  waiting for clean start: ['pod CPU 347m is not idle']
+  waiting for clean start: ['pod CPU 347m is not idle']
+  waiting for clean start: ['pod CPU 347m is not idle']
+  waiting for clean start: ['pod CPU 347m is not idle']
+[keda normal run3] load started
+[keda normal run3] load finished; waiting for replicas to return to 1
+[keda normal run3] done: requests=7559 p50=3015ms p95=3416ms p99=3593ms failures=0 peak=1 scale_down=1.8007991313934326
+PASSED
+
+================= 1 passed, 30 deselected in 584.20s (0:09:44) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run3] 
+[cpu-hpa normal run3] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 384m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 384m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 384m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 384m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 384m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 71m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 71m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 71m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 71m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 71m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 71m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 69m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 69m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 69m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 69m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 69m is not idle', 'HPA current/desired = 4/1']
+  waiting for clean start: ['HPA current/desired = 4/1']
+[cpu-hpa normal run3] load started
+[cpu-hpa normal run3] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run3] done: requests=20139 p50=24ms p95=2416ms p99=3212ms failures=0 peak=7 scale_down=223.77114605903625
+PASSED
+
+================= 1 passed, 30 deselected in 955.30s (0:15:55) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run3] 
+[hpa-inflight normal run3] precheck
+[hpa-inflight normal run3] load started
+[hpa-inflight normal run3] load finished; waiting for replicas to return to 1
+[hpa-inflight normal run3] done: requests=7666 p50=2989ms p95=3375ms p99=3528ms failures=0 peak=1 scale_down=1.8074536323547363
+PASSED
+
+================= 1 passed, 30 deselected in 495.99s (0:08:15) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[keda bursty run3] precheck
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 206m is not idle']
+  waiting for clean start: ['pod CPU 206m is not idle']
+  waiting for clean start: ['pod CPU 206m is not idle']
+  waiting for clean start: ['pod CPU 206m is not idle']
+  waiting for clean start: ['pod CPU 206m is not idle']
+  waiting for clean start: ['pod CPU 206m is not idle']
+[keda bursty run3] load started
+[keda bursty run3] load finished; waiting for replicas to return to 1
+[keda bursty run3] done: requests=19084 p50=542ms p95=9470ms p99=9793ms failures=0 peak=1 scale_down=1.5406513214111328
+PASSED
+
+================ 1 passed, 30 deselected in 1553.93s (0:25:53) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[cpu-hpa bursty run3] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'pod CPU 203m is not idle', 'HPA current/desired = 1/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 203m is not idle', 'HPA current/desired = 1/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 203m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 203m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 158m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 158m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 158m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 158m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 158m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'pod CPU 158m is not idle', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'HPA current/desired = 2/1']
+[cpu-hpa bursty run3] load started
+[cpu-hpa bursty run3] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run3] done: requests=42287 p50=33ms p95=8656ms p99=9895ms failures=0 peak=10 scale_down=349.614515542984
+PASSED
+
+================ 1 passed, 30 deselected in 1735.72s (0:28:55) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[hpa-inflight bursty run3] precheck
+[hpa-inflight bursty run3] load started
+[hpa-inflight bursty run3] load finished; waiting for replicas to return to 1
+[hpa-inflight bursty run3] done: requests=19674 p50=588ms p95=9285ms p99=9548ms failures=0 peak=1 scale_down=1.5975241661071777
+PASSED
+
+================ 1 passed, 30 deselected in 1456.78s (0:24:16) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run3] 
+[keda heavy run3] precheck
+  waiting for clean start: ['pod CPU 291m is not idle']
+  waiting for clean start: ['pod CPU 291m is not idle']
+  waiting for clean start: ['pod CPU 291m is not idle']
+  waiting for clean start: ['pod CPU 186m is not idle']
+  waiting for clean start: ['pod CPU 186m is not idle']
+  waiting for clean start: ['pod CPU 186m is not idle']
+  waiting for clean start: ['pod CPU 186m is not idle']
+  waiting for clean start: ['pod CPU 186m is not idle']
+[keda heavy run3] load started
+[keda heavy run3] load finished; waiting for replicas to return to 1
+[keda heavy run3] done: requests=10376 p50=10589ms p95=11902ms p99=12331ms failures=0 peak=1 scale_down=0.7828443050384521
+PASSED
+
+================= 1 passed, 30 deselected in 703.66s (0:11:43) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run3] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[heavy-run3] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run4] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run4] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[normal-run4] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run4] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run1] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.23s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run1] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.19s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run1] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.18s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run1] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.24s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run1] SKIPPED (/home/iiitb...)
+
+============================== 1 skipped in 1.11s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run1] SKIPPED (/home/iiitb...)
+
+============================== 1 skipped in 1.18s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run2] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.13s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run2] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.21s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run2] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.16s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run2] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.19s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run2] SKIPPED (/home/iiitb...)
+
+============================== 1 skipped in 1.12s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run2] SKIPPED (/home/iiitb...)
+
+============================== 1 skipped in 1.20s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run3] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.12s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run3] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.20s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run3] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.10s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run3] SKIPPED (/home/iiit...)
+
+============================== 1 skipped in 1.22s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run3] SKIPPED (/home/iiitb...)
+
+============================== 1 skipped in 1.16s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run3] 
+[cpu-hpa heavy run3] precheck
+[cpu-hpa heavy run3] load started
+[cpu-hpa heavy run3] load finished; waiting for replicas to return to 1
+[cpu-hpa heavy run3] done: requests=57623 p50=32ms p95=5998ms p99=8708ms failures=0 peak=10 scale_down=252.94949221611023
+PASSED
+
+======================== 1 passed in 868.53s (0:14:28) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run4] 
+[keda normal run4] precheck
+[keda normal run4] load started
+[keda normal run4] load finished; waiting for replicas to return to 1
+[keda normal run4] done: requests=21184 p50=14ms p95=1767ms p99=2592ms failures=0 peak=3 scale_down=159.8744511604309
+PASSED
+
+======================== 1 passed in 655.40s (0:10:55) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run4] 
+[cpu-hpa normal run4] precheck
+[cpu-hpa normal run4] load started
+[cpu-hpa normal run4] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run4] done: requests=21940 p50=15ms p95=1305ms p99=1886ms failures=0 peak=4 scale_down=219.9788818359375
+PASSED
+
+======================== 1 passed in 714.91s (0:11:54) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run4] 
+[keda bursty run4] precheck
+[keda bursty run4] load started
+[keda bursty run4] load finished; waiting for replicas to return to 1
+[keda bursty run4] done: requests=34638 p50=95ms p95=5786ms p99=7156ms failures=0 peak=3 scale_down=175.77821564674377
+PASSED
+
+======================== 1 passed in 1455.16s (0:24:15) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run4] 
+[cpu-hpa bursty run4] precheck
+  waiting for clean start: ['pod CPU 127m is not idle']
+  waiting for clean start: ['pod CPU 127m is not idle']
+  waiting for clean start: ['pod CPU 127m is not idle']
+  waiting for clean start: ['pod CPU 67m is not idle']
+  waiting for clean start: ['pod CPU 67m is not idle']
+  waiting for clean start: ['pod CPU 67m is not idle']
+  waiting for clean start: ['pod CPU 67m is not idle']
+  waiting for clean start: ['pod CPU 67m is not idle']
+  waiting for clean start: ['pod CPU 67m is not idle']
+[cpu-hpa bursty run4] load started
+[cpu-hpa bursty run4] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run4] done: requests=42995 p50=30ms p95=7188ms p99=8101ms failures=0 peak=10 scale_down=349.78199672698975
+PASSED
+
+======================== 1 passed in 1658.28s (0:27:38) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run4] 
+[keda heavy run4] precheck
+[keda heavy run4] load started
+[keda heavy run4] load finished; waiting for replicas to return to 1
+[keda heavy run4] done: requests=16819 p50=8646ms p95=9690ms p99=9992ms failures=0 peak=2 scale_down=1.64744234085083
+PASSED
+
+======================== 1 passed in 615.88s (0:10:15) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run4] 
+[cpu-hpa heavy run4] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4', 'Prometheus reports 37.0 in-flight requests; expected idle']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 495m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 495m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 495m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 495m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 495m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 64m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 64m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 64m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 64m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 64m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 64m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 63m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 63m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 63m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 63m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 63m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 63m is not idle', 'HPA current/desired = 4/1']
+  waiting for clean start: ['HPA current/desired = 4/1']
+[cpu-hpa heavy run4] load started
+[cpu-hpa heavy run4] load finished; waiting for replicas to return to 1
+[cpu-hpa heavy run4] done: requests=52945 p50=72ms p95=6277ms p99=7705ms failures=0 peak=10 scale_down=287.3974504470825
+PASSED
+
+======================== 1 passed in 1134.39s (0:18:54) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run5] 
+[keda normal run5] precheck
+[keda normal run5] load started
+[keda normal run5] load finished; waiting for replicas to return to 1
+[keda normal run5] done: requests=9489 p50=2398ms p95=2765ms p99=2904ms failures=0 peak=1 scale_down=1.7899489402770996
+PASSED
+
+======================== 1 passed in 495.66s (0:08:15) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run5] 
+[cpu-hpa normal run5] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 501m is not idle', 'HPA current/desired = 1/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 501m is not idle', 'HPA current/desired = 1/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 501m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 614m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 614m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 614m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 614m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 614m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 62m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 62m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 62m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 62m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 62m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 62m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 60m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 60m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 60m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 60m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 60m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 60m is not idle', 'HPA current/desired = 4/1']
+[cpu-hpa normal run5] load started
+[cpu-hpa normal run5] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run5] done: requests=21602 p50=18ms p95=1742ms p99=2136ms failures=0 peak=5 scale_down=231.8981442451477
+PASSED
+
+======================== 1 passed in 939.00s (0:15:38) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run5] 
+[keda bursty run5] precheck
+[keda bursty run5] load started
+[keda bursty run5] load finished; waiting for replicas to return to 1
+[keda bursty run5] done: requests=30053 p50=97ms p95=6594ms p99=6908ms failures=0 peak=2 scale_down=175.72743606567383
+PASSED
+
+======================== 1 passed in 1455.50s (0:24:15) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run5] 
+[cpu-hpa bursty run5] precheck
+  waiting for clean start: ['pod CPU 165m is not idle']
+  waiting for clean start: ['pod CPU 165m is not idle']
+  waiting for clean start: ['pod CPU 165m is not idle']
+  waiting for clean start: ['pod CPU 101m is not idle']
+  waiting for clean start: ['pod CPU 101m is not idle']
+  waiting for clean start: ['pod CPU 101m is not idle']
+  waiting for clean start: ['pod CPU 101m is not idle']
+  waiting for clean start: ['pod CPU 101m is not idle']
+  waiting for clean start: ['pod CPU 101m is not idle']
+[cpu-hpa bursty run5] load started
+[cpu-hpa bursty run5] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run5] done: requests=46099 p50=31ms p95=6619ms p99=7512ms failures=0 peak=10 scale_down=289.85048747062683
+PASSED
+
+======================== 1 passed in 1600.19s (0:26:40) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run5] 
+[keda heavy run5] precheck
+[keda heavy run5] load started
+[keda heavy run5] load finished; waiting for replicas to return to 1
+[keda heavy run5] done: requests=15738 p50=9084ms p95=9704ms p99=9907ms failures=0 peak=2 scale_down=1.530670166015625
+PASSED
+
+======================== 1 passed in 615.92s (0:10:15) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run5] 
+[cpu-hpa heavy run5] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4', 'Prometheus reports 39.0 in-flight requests; expected idle']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 559m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 559m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 559m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 559m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 559m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 57m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 57m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 57m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 57m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 57m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 57m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 60m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 60m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 60m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 60m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 60m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 60m is not idle', 'HPA current/desired = 4/1']
+  waiting for clean start: ['HPA current/desired = 4/1']
+[cpu-hpa heavy run5] load started
+[cpu-hpa heavy run5] load finished; waiting for replicas to return to 1
+[cpu-hpa heavy run5] done: requests=52457 p50=42ms p95=8114ms p99=9293ms failures=0 peak=10 scale_down=346.8090205192566
+PASSED
+
+======================== 1 passed in 1195.02s (0:19:55) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run6] 
+[keda normal run6] precheck
+[keda normal run6] load started
+[keda normal run6] load finished; waiting for replicas to return to 1
+[keda normal run6] done: requests=16988 p50=1239ms p95=2189ms p99=2452ms failures=0 peak=2 scale_down=159.8092381954193
+PASSED
+
+======================== 1 passed in 655.50s (0:10:55) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run6] 
+[cpu-hpa normal run6] precheck
+[cpu-hpa normal run6] load started
+[cpu-hpa normal run6] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run6] done: requests=21145 p50=23ms p95=1702ms p99=2486ms failures=0 peak=6 scale_down=219.8011713027954
+PASSED
+
+======================== 1 passed in 715.45s (0:11:55) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run6] 
+[keda bursty run6] precheck
+[keda bursty run6] load started
+[keda bursty run6] load finished; waiting for replicas to return to 1
+[keda bursty run6] done: requests=29748 p50=129ms p95=7183ms p99=7411ms failures=0 peak=3 scale_down=175.67643523216248
+PASSED
+
+======================== 1 passed in 1455.57s (0:24:15) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run6] 
+[cpu-hpa bursty run6] precheck
+  waiting for clean start: ['pod CPU 118m is not idle']
+  waiting for clean start: ['pod CPU 118m is not idle']
+  waiting for clean start: ['pod CPU 118m is not idle']
+  waiting for clean start: ['pod CPU 86m is not idle']
+  waiting for clean start: ['pod CPU 86m is not idle']
+  waiting for clean start: ['pod CPU 86m is not idle']
+  waiting for clean start: ['pod CPU 86m is not idle']
+  waiting for clean start: ['pod CPU 86m is not idle']
+  waiting for clean start: ['pod CPU 86m is not idle']
+[cpu-hpa bursty run6] load started
+[cpu-hpa bursty run6] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run6] done: requests=44085 p50=29ms p95=5270ms p99=6206ms failures=0 peak=10 scale_down=349.7982609272003
+PASSED
+
+======================== 1 passed in 1657.63s (0:27:37) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run6] 
+[keda heavy run6] precheck
+[keda heavy run6] load started
+[keda heavy run6] load finished; waiting for replicas to return to 1
+[keda heavy run6] done: requests=40633 p50=39ms p95=7232ms p99=7614ms failures=0 peak=4 scale_down=173.55113983154297
+PASSED
+
+======================== 1 passed in 787.27s (0:13:07) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run6] 
+[cpu-hpa heavy run6] precheck
+[cpu-hpa heavy run6] load started
+[cpu-hpa heavy run6] load finished; waiting for replicas to return to 1
+[cpu-hpa heavy run6] done: requests=61994 p50=42ms p95=5309ms p99=6449ms failures=0 peak=10 scale_down=218.98694896697998
+PASSED
+
+======================== 1 passed in 833.89s (0:13:53) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run7] 
+[keda normal run7] precheck
+[keda normal run7] load started
+[keda normal run7] load finished; waiting for replicas to return to 1
+[keda normal run7] done: requests=21735 p50=15ms p95=1637ms p99=1896ms failures=0 peak=3 scale_down=159.87278294563293
+PASSED
+
+======================== 1 passed in 654.95s (0:10:54) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run7] 
+[cpu-hpa normal run7] precheck
+[cpu-hpa normal run7] load started
+[cpu-hpa normal run7] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run7] done: requests=21752 p50=12ms p95=1618ms p99=1891ms failures=0 peak=4 scale_down=233.8776023387909
+PASSED
+
+======================== 1 passed in 728.92s (0:12:08) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run7] 
+[keda bursty run7] precheck
+[keda bursty run7] load started
+[keda bursty run7] load finished; waiting for replicas to return to 1
+[keda bursty run7] done: requests=38583 p50=49ms p95=5451ms p99=5748ms failures=0 peak=4 scale_down=175.7799642086029
+PASSED
+
+======================== 1 passed in 1455.18s (0:24:15) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run7] 
+[cpu-hpa bursty run7] precheck
+  waiting for clean start: ['pod CPU 134m is not idle']
+  waiting for clean start: ['pod CPU 134m is not idle']
+  waiting for clean start: ['pod CPU 134m is not idle']
+  waiting for clean start: ['pod CPU 88m is not idle']
+  waiting for clean start: ['pod CPU 88m is not idle']
+  waiting for clean start: ['pod CPU 88m is not idle']
+  waiting for clean start: ['pod CPU 88m is not idle']
+  waiting for clean start: ['pod CPU 88m is not idle']
+  waiting for clean start: ['pod CPU 88m is not idle']
+[cpu-hpa bursty run7] load started
+[cpu-hpa bursty run7] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run7] done: requests=44646 p50=48ms p95=5113ms p99=6037ms failures=0 peak=10 scale_down=365.7972004413605
+PASSED
+
+======================== 1 passed in 1674.00s (0:27:53) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run7] 
+[keda heavy run7] precheck
+[keda heavy run7] load started
+[keda heavy run7] load finished; waiting for replicas to return to 1
+[keda heavy run7] done: requests=41506 p50=26ms p95=6869ms p99=7250ms failures=0 peak=4 scale_down=173.63450264930725
+PASSED
+
+======================== 1 passed in 787.18s (0:13:07) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run7] 
+[cpu-hpa heavy run7] precheck
+[cpu-hpa heavy run7] load started
+[cpu-hpa heavy run7] load finished; waiting for replicas to return to 1
+[cpu-hpa heavy run7] done: requests=60474 p50=48ms p95=5895ms p99=7172ms failures=0 peak=10 scale_down=202.87751293182373
+PASSED
+
+======================== 1 passed in 817.97s (0:13:37) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run8] 
+[keda normal run8] precheck
+[keda normal run8] load started
+[keda normal run8] load finished; waiting for replicas to return to 1
+[keda normal run8] done: requests=20502 p50=18ms p95=2028ms p99=2422ms failures=0 peak=3 scale_down=159.89697909355164
+PASSED
+
+======================== 1 passed in 654.93s (0:10:54) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run8] 
+[cpu-hpa normal run8] precheck
+[cpu-hpa normal run8] load started
+[cpu-hpa normal run8] load finished; waiting for replicas to return to 1
+[cpu-hpa normal run8] done: requests=21663 p50=18ms p95=1672ms p99=2013ms failures=0 peak=6 scale_down=233.85738039016724
+PASSED
+
+======================== 1 passed in 729.14s (0:12:09) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run8] 
+[keda bursty run8] precheck
+[keda bursty run8] load started
+[keda bursty run8] load finished; waiting for replicas to return to 1
+[keda bursty run8] done: requests=21180 p50=1281ms p95=7654ms p99=7809ms failures=0 peak=1 scale_down=1.6438908576965332
+PASSED
+
+======================== 1 passed in 1456.80s (0:24:16) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run8] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run8] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run8] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run9] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run9] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run9] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run9] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run9] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run9] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run10] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[normal-run10] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run10] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run10] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run10] ============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[heavy-run10] 

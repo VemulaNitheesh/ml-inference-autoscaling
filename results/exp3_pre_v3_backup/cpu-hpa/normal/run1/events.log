@@ -1,0 +1,60 @@
+LAST SEEN   TYPE      REASON                OBJECT                                     MESSAGE
+21m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda             PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+21m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda             PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+21m         Normal    KEDAScalersStarted    scaledobject/ml-inference-keda             Scaler prometheus is built
+21m         Normal    KEDAScalersStarted    scaledobject/ml-inference-keda             Started scalers watch
+21m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda             PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+21m         Normal    ScaledObjectReady     scaledobject/ml-inference-keda             ScaledObject is ready for scaling
+11m         Normal    KEDAScalersStopped    scaledobject/ml-inference-keda             Stopped scalers watch
+11m         Warning   ScaledObjectDeleted   scaledobject/ml-inference-keda             ScaledObject was deleted
+52m         Normal    ScalingReplicaSet     deployment/ml-inference                    Scaled up replica set ml-inference-79f68bb8c7 from 0 to 1
+52m         Normal    SuccessfulCreate      replicaset/ml-inference-79f68bb8c7         Created pod: ml-inference-79f68bb8c7-5ljz9
+52m         Normal    Scheduled             pod/ml-inference-79f68bb8c7-5ljz9          Successfully assigned default/ml-inference-79f68bb8c7-5ljz9 to minikube
+52m         Normal    Started               pod/ml-inference-79f68bb8c7-5ljz9          Container started
+52m         Normal    Created               pod/ml-inference-79f68bb8c7-5ljz9          Container created
+52m         Normal    Pulled                pod/ml-inference-79f68bb8c7-5ljz9          Container image "ml-inference:v2" already present on machine and can be accessed by the pod
+52m         Normal    ScalingReplicaSet     deployment/ml-inference                    Scaled down replica set ml-inference-68f7f99cc5 from 1 to 0
+52m         Normal    Killing               pod/ml-inference-68f7f99cc5-hpl5c          Stopping container ml-inference
+52m         Normal    SuccessfulDelete      replicaset/ml-inference-68f7f99cc5         Deleted pod: ml-inference-68f7f99cc5-hpl5c
+47m         Normal    Scheduled             pod/ml-inference-75fb5f896-gr9g7           Successfully assigned default/ml-inference-75fb5f896-gr9g7 to minikube
+47m         Normal    ScalingReplicaSet     deployment/ml-inference                    Scaled up replica set ml-inference-75fb5f896 from 0 to 1
+47m         Normal    Pulled                pod/ml-inference-75fb5f896-gr9g7           Container image "ml-inference:v2" already present on machine and can be accessed by the pod
+47m         Normal    SuccessfulCreate      replicaset/ml-inference-75fb5f896          Created pod: ml-inference-75fb5f896-gr9g7
+47m         Normal    Created               pod/ml-inference-75fb5f896-gr9g7           Container created
+47m         Normal    Started               pod/ml-inference-75fb5f896-gr9g7           Container started
+47m         Normal    ScalingReplicaSet     deployment/ml-inference                    Scaled down replica set ml-inference-79f68bb8c7 from 1 to 0
+47m         Normal    SuccessfulDelete      replicaset/ml-inference-79f68bb8c7         Deleted pod: ml-inference-79f68bb8c7-5ljz9
+47m         Normal    Killing               pod/ml-inference-79f68bb8c7-5ljz9          Stopping container ml-inference
+11m         Normal    Scheduled             pod/ml-inference-75fb5f896-w2g4c           Successfully assigned default/ml-inference-75fb5f896-w2g4c to minikube
+11m         Normal    SuccessfulCreate      replicaset/ml-inference-75fb5f896          Created pod: ml-inference-75fb5f896-w2g4c
+11m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu   New size: 2; reason: cpu resource utilization (percentage of request) above target
+11m         Normal    ScalingReplicaSet     deployment/ml-inference                    Scaled up replica set ml-inference-75fb5f896 from 1 to 2
+11m         Normal    Created               pod/ml-inference-75fb5f896-w2g4c           Container created
+11m         Normal    Started               pod/ml-inference-75fb5f896-w2g4c           Container started
+11m         Normal    Pulled                pod/ml-inference-75fb5f896-w2g4c           Container image "ml-inference:v2" already present on machine and can be accessed by the pod
+10m         Normal    ScalingReplicaSet     deployment/ml-inference                    Scaled up replica set ml-inference-75fb5f896 from 2 to 3
+10m         Normal    SuccessfulCreate      replicaset/ml-inference-75fb5f896          Created pod: ml-inference-75fb5f896-gwj2t
+10m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu   New size: 3; reason: cpu resource utilization (percentage of request) above target
+10m         Normal    Scheduled             pod/ml-inference-75fb5f896-gwj2t           Successfully assigned default/ml-inference-75fb5f896-gwj2t to minikube
+10m         Normal    Started               pod/ml-inference-75fb5f896-gwj2t           Container started
+10m         Normal    Pulled                pod/ml-inference-75fb5f896-gwj2t           Container image "ml-inference:v2" already present on machine and can be accessed by the pod
+10m         Normal    Created               pod/ml-inference-75fb5f896-gwj2t           Container created
+9m9s        Normal    ScalingReplicaSet     deployment/ml-inference                    Scaled up replica set ml-inference-75fb5f896 from 3 to 4
+9m9s        Normal    SuccessfulCreate      replicaset/ml-inference-75fb5f896          Created pod: ml-inference-75fb5f896-lbj7z
+9m9s        Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu   New size: 4; reason: cpu resource utilization (percentage of request) above target
+9m9s        Normal    Scheduled             pod/ml-inference-75fb5f896-lbj7z           Successfully assigned default/ml-inference-75fb5f896-lbj7z to minikube
+9m8s        Normal    Created               pod/ml-inference-75fb5f896-lbj7z           Container created
+9m8s        Normal    Pulled                pod/ml-inference-75fb5f896-lbj7z           Container image "ml-inference:v2" already present on machine and can be accessed by the pod
+9m8s        Normal    Started               pod/ml-inference-75fb5f896-lbj7z           Container started
+83s         Normal    Killing               pod/ml-inference-75fb5f896-lbj7z           Stopping container ml-inference
+83s         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu   New size: 3; reason: All metrics below target
+83s         Normal    ScalingReplicaSet     deployment/ml-inference                    Scaled down replica set ml-inference-75fb5f896 from 4 to 3
+83s         Normal    SuccessfulDelete      replicaset/ml-inference-75fb5f896          Deleted pod: ml-inference-75fb5f896-lbj7z
+73s         Warning   Unhealthy             pod/ml-inference-75fb5f896-lbj7z           Readiness probe errored and resulted in unknown state: rpc error: code = NotFound desc = failed to exec in container: failed to load task: no running task found: task b82c6daa2b15d823a2f3d97eba15cdea5a81239d385a51329dc713968be9ac06 not found
+23s         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu   New size: 1; reason: All metrics below target
+23s         Normal    Killing               pod/ml-inference-75fb5f896-w2g4c           Stopping container ml-inference
+23s         Normal    SuccessfulDelete      replicaset/ml-inference-75fb5f896          Deleted pod: ml-inference-75fb5f896-w2g4c
+23s         Normal    Killing               pod/ml-inference-75fb5f896-gwj2t           Stopping container ml-inference
+23s         Normal    SuccessfulDelete      replicaset/ml-inference-75fb5f896          Deleted pod: ml-inference-75fb5f896-gwj2t
+23s         Normal    ScalingReplicaSet     deployment/ml-inference                    Scaled down replica set ml-inference-75fb5f896 from 3 to 1
+13s         Warning   Unhealthy             pod/ml-inference-75fb5f896-gwj2t           Readiness probe failed: Traceback (most recent call last):...
