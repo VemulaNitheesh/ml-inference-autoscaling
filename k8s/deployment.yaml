@@ -19,8 +19,8 @@ spec:
       terminationGracePeriodSeconds: 60
       containers:
         - name: ml-inference
-          image: ml-inference:v2
-          imagePullPolicy: IfNotPresent
+          image: ml-inference:v3
+          imagePullPolicy: Never
           env:
             # Synthetic CPU work per request (50 x 256x256 matrix-vector products, see inference-app/cpu_workload.py).
             - name: CPU_WORKLOAD_ITERATIONS

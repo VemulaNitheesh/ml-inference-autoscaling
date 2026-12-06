@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 
 MODE="${1:-exp3}"
 export PROM_URL="${PROM_URL:-http://localhost:9090}"
-read -ra SCALERS <<< "${SCALERS:-cpu-hpa hpa-inflight keda}"
+read -ra SCALERS <<< "${SCALERS:-cpu-hpa keda}"
 
 case "$MODE" in
   exp3)  export LOAD_MODEL=controlled EXPERIMENT="${EXPERIMENT:-exp3_calibrated}"; LOADS=(normal bursty heavy); export RUNS="${RUNS:-10}" ;;
@@ -54,7 +54,7 @@ for run in $(seq 1 "$RUNS"); do
   for load in "${LOADS[@]}"; do
     for s in $(printf "%s\n" "${SCALERS[@]}" | shuf --random-source=<(yes "$MODE-$run-$load")); do
       echo "=== $(date '+%F %T')  [$MODE] $s  $load  run$run/$RUNS"
-      SCALER=$s pytest tests/test_scaler_runs.py -v -s -k "${load}-run${run}" 2>&1 | tee -a "results/$EXPERIMENT/run.log"
+      SCALER=$s pytest "tests/test_scaler_runs.py::test_run[${load}-run${run}]" -v -s 2>&1 | tee -a "results/$EXPERIMENT/run.log"
       [ "${PIPESTATUS[0]}" -eq 0 ] || echo "FAILED $s $load run$run" >> "results/$EXPERIMENT/failures.log"
     done
   done
