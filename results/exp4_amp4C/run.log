@@ -164,3 +164,279 @@ tests/test_scaler_runs.py::test_run[bursty-run5]
 PASSED
 
 ================= 1 passed, 15 deselected in 997.45s (0:16:37) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 29 deselected / 2 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] SKIPPED (/home/iiit...)
+tests/test_scaler_runs.py::test_run[bursty-run10] 
+[keda bursty run10] precheck
+  waiting for clean start: ['pod CPU 55m is not idle']
+  waiting for clean start: ['pod CPU 55m is not idle']
+  platform gate OK: 8.6 ms = 0.95x reference
+[keda bursty run10] load started
+[keda bursty run10] load finished; waiting for replicas to return to 1
+[keda bursty run10] done: requests=21556 p50=318ms p95=3691ms p99=3902ms failures=0 peak=3 scale_down=181.74995017051697
+PASSED
+
+=========== 1 passed, 1 skipped, 29 deselected in 878.29s (0:14:38) ============
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 29 deselected / 2 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] SKIPPED (/home/iiit...)
+tests/test_scaler_runs.py::test_run[bursty-run10] 
+[cpu-hpa bursty run10] precheck
+  waiting for clean start: ['pod CPU 53m is not idle']
+  waiting for clean start: ['pod CPU 53m is not idle']
+  waiting for clean start: ['pod CPU 53m is not idle']
+  waiting for clean start: ['pod CPU 53m is not idle']
+  platform gate OK: 9.1 ms = 1.01x reference
+[cpu-hpa bursty run10] load started
+[cpu-hpa bursty run10] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run10] done: requests=28104 p50=57ms p95=3301ms p99=3824ms failures=0 peak=7 scale_down=235.75871086120605
+PASSED
+
+=========== 1 passed, 1 skipped, 29 deselected in 953.34s (0:15:53) ============
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] SKIPPED (/home/iiit...)
+
+====================== 1 skipped, 30 deselected in 0.87s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] SKIPPED (/home/iiit...)
+
+====================== 1 skipped, 30 deselected in 0.99s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] SKIPPED (/home/iiit...)
+
+====================== 1 skipped, 30 deselected in 0.88s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] SKIPPED (/home/iiit...)
+
+====================== 1 skipped, 30 deselected in 0.98s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run4] SKIPPED (/home/iiit...)
+
+====================== 1 skipped, 30 deselected in 0.92s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run4] SKIPPED (/home/iiit...)
+
+====================== 1 skipped, 30 deselected in 0.96s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run5] SKIPPED (/home/iiit...)
+
+====================== 1 skipped, 30 deselected in 0.87s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run5] SKIPPED (/home/iiit...)
+
+====================== 1 skipped, 30 deselected in 0.96s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run6] 
+[keda bursty run6] precheck
+  platform gate OK: 9.0 ms = 1.00x reference
+[keda bursty run6] load started
+[keda bursty run6] load finished; waiting for replicas to return to 1
+[keda bursty run6] done: requests=21646 p50=306ms p95=3680ms p99=3886ms failures=0 peak=4 scale_down=179.74185633659363
+PASSED
+
+================= 1 passed, 30 deselected in 857.06s (0:14:17) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run6] 
+[cpu-hpa bursty run6] precheck
+  waiting for clean start: ['pod CPU 72m is not idle']
+  waiting for clean start: ['pod CPU 72m is not idle']
+  waiting for clean start: ['pod CPU 72m is not idle']
+  waiting for clean start: ['pod CPU 64m is not idle']
+  waiting for clean start: ['pod CPU 64m is not idle']
+  waiting for clean start: ['pod CPU 64m is not idle']
+  waiting for clean start: ['pod CPU 64m is not idle']
+  waiting for clean start: ['pod CPU 64m is not idle']
+  platform gate OK: 8.8 ms = 0.98x reference
+[cpu-hpa bursty run6] load started
+[cpu-hpa bursty run6] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run6] done: requests=27274 p50=40ms p95=3400ms p99=3975ms failures=0 peak=5 scale_down=237.75456857681274
+PASSED
+
+================= 1 passed, 30 deselected in 997.08s (0:16:37) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run7] 
+[keda bursty run7] precheck
+  platform gate OK: 8.9 ms = 0.99x reference
+[keda bursty run7] load started
+[keda bursty run7] load finished; waiting for replicas to return to 1
+[keda bursty run7] done: requests=23602 p50=44ms p95=3521ms p99=3705ms failures=0 peak=4 scale_down=171.76033854484558
+PASSED
+
+================= 1 passed, 30 deselected in 857.14s (0:14:17) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run7] 
+[cpu-hpa bursty run7] precheck
+  platform gate OK: 8.6 ms = 0.95x reference
+[cpu-hpa bursty run7] load started
+[cpu-hpa bursty run7] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run7] done: requests=30643 p50=39ms p95=3121ms p99=3624ms failures=0 peak=9 scale_down=321.7659752368927
+PASSED
+
+================= 1 passed, 30 deselected in 997.29s (0:16:37) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run8] 
+[keda bursty run8] precheck
+  platform gate OK: 9.0 ms = 1.00x reference
+[keda bursty run8] load started
+[keda bursty run8] load finished; waiting for replicas to return to 1
+[keda bursty run8] done: requests=23169 p50=57ms p95=3552ms p99=3738ms failures=0 peak=3 scale_down=187.74897265434265
+PASSED
+
+================= 1 passed, 30 deselected in 863.13s (0:14:23) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run8] 
+[cpu-hpa bursty run8] precheck
+  platform gate OK: 9.1 ms = 1.01x reference
+[cpu-hpa bursty run8] load started
+[cpu-hpa bursty run8] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run8] done: requests=31298 p50=33ms p95=3055ms p99=3615ms failures=0 peak=9 scale_down=321.7645494937897
+PASSED
+
+================= 1 passed, 30 deselected in 997.45s (0:16:37) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run9] 
+[keda bursty run9] precheck
+  platform gate OK: 8.9 ms = 0.99x reference
+[keda bursty run9] load started
+[keda bursty run9] load finished; waiting for replicas to return to 1
+[keda bursty run9] done: requests=23285 p50=90ms p95=3564ms p99=3722ms failures=0 peak=3 scale_down=171.7371325492859
+PASSED
+
+================= 1 passed, 30 deselected in 857.11s (0:14:17) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run9] 
+[cpu-hpa bursty run9] precheck
+  platform gate OK: 9.1 ms = 1.01x reference
+[cpu-hpa bursty run9] load started
+[cpu-hpa bursty run9] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run9] done: requests=30618 p50=36ms p95=3192ms p99=3584ms failures=0 peak=8 scale_down=217.75770616531372
+PASSED
+
+================= 1 passed, 30 deselected in 893.33s (0:14:53) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run10] SKIPPED (/home/iii...)
+
+====================== 1 skipped, 30 deselected in 0.87s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run10] SKIPPED (/home/iii...)
+
+====================== 1 skipped, 30 deselected in 1.00s =======================

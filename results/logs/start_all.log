@@ -1573,3 +1573,1274 @@ wrote CSVs and fig_amplitude.png in results/amplitude_analysis
 ================================================================
 [04:16:07] PUSHING TO GITHUB
 ================================================================
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+   fad2166..6b089ec  main -> main
+  [ OK ]  pushed to GitHub
+
+DONE. Tell the assistant the results are pushed.
+
+================================================================
+[08:29:42] STARTING. What will happen (about 12 hours in total, almost all unattended)
+================================================================
+   1. check the machine and cluster, and fix what can be fixed        (~5 min)
+   2. close apps that slow the laptop (asks first)                    (~1 min)
+   3. clean up old runs and reset the cluster                         (~2 min)
+   4. calibrate one pod, check the machine is stable, measure cold start (~1 h 30 min)
+   5. run the experiment: 30 runs in the background                    (~10 h)
+   6. analyse the results and push them to GitHub                      (~5 min)
+   You will see a status line every 5 minutes. Keep the laptop plugged in with the lid open.
+
+================================================================
+[08:29:42] STEP 1/6: checking everything
+================================================================
+
+================================================================
+[08:29:42] CHECKING THE MACHINE AND THE CLUSTER
+================================================================
+  [ OK ]  python packages installed
+  [ OK ]  disk space: 89 GB free
+  [ OK ]  memory available: 9711 MB
+  [ OK ]  power: charger connected (or not detectable)
+  [ OK ]  CPU governor: performance
+  [ OK ]  kubectl found
+  [ OK ]  minikube found
+  [ OK ]  curl found
+  [ OK ]  minikube is running
+  [ OK ]  kubectl points at minikube
+  [ OK ]  cluster has 8 CPUs
+  [ OK ]  metrics-server works (kubectl top)
+  [ OK ]  KEDA is installed
+  [ OK ]  Prometheus pod is running
+  [ OK ]  ServiceMonitor present
+  [ OK ]  Prometheus reachable on localhost:9090
+  [ OK ]  deployment ml-inference is ready
+  [ OK ]  service answers at http://192.168.49.2:30080
+  [ OK ]  /predict works
+  [ OK ]  request counter (inference_requests_total) is exported
+  [ OK ]  git remote configured (results can be pushed)
+
+ALL CHECKS PASSED
+[08:29:43] service address: http://192.168.49.2:30080
+
+================================================================
+[08:29:43] STEP 2/6: closing apps that slow the laptop
+================================================================
+  Apps running that can slow the experiment: firefox
+  They will be closed politely. UNSAVED WORK IN THEM IS LOST, and this includes your browser (and any chat open in it).
+  Close them now? [y/N]   [ OK ]  closed: firefox
+
+================================================================
+[08:29:54] STEP 3/6: cleaning up
+================================================================
+horizontalpodautoscaler.autoscaling "ml-inference-cpu" deleted from default namespace
+deployment.apps/ml-inference scaled
+deployment "ml-inference" successfully rolled out
+  [ OK ]  cluster is clean: 1 replica, no autoscaler
+
+================================================================
+[08:29:58] STEP 4/6: calibration and stability (about 1 h 30 min). Output follows; a heartbeat prints every 5 min
+================================================================
+  WARNING: the load generator appears to run on the same host as the cluster
+{
+  "load_generator_host": {
+    "hostname": "nitheeshvemula",
+    "os": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+    "kernel": "7.0.0-28-generic",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz",
+    "logical_cores": 8,
+    "memory_gib": 15.4,
+    "cpu_governor": "performance",
+    "python": "3.12.3",
+    "locust": "locust 2.47.0 from /home/iiitb/ml-inference-autoscaling/.venv/lib/python3.12/site-packages/locust (Python 3.12.3)"
+  },
+  "target_url": "http://192.168.49.2:30080",
+  "load_generator_shares_host_with_cluster": true
+}
+nodes: [('minikube', '8', '16117700Ki')]
+[08:30:00] calibration already done (skipping)
+[08:30:00] reference speed already stored (skipping)
+[08:30:00] stability already confirmed (skipping)
+
+================================================================
+[08:30:00] STEP 5/6: starting the experiment in the background (30 runs, about 10 hours)
+================================================================
+  [ OK ]  experiment started (pid 3328140); it keeps running even if you close this window
+[08:30:03] if you close this window: run   bash scripts/start_all.sh   again to watch it, or   bash scripts/status.sh   for a snapshot
+
+================================================================
+[08:30:03] STEP 6/6: watching the experiment (heartbeat every 5 minutes)
+================================================================
+
+================================================================
+[08:30:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 5/5  keda 5/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 30 of 60 runs finished | about 10 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.97x the reference (OK)
+  load/temp  : load average 0.90 0.34 0.22, free memory 10705 MB 
+
+================================================================
+[08:35:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 5/5  keda 5/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 30 of 60 runs finished | about 10 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 1.93 1.08 0.57, free memory 10572 MB 
+
+================================================================
+[08:40:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 5/5  keda 5/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 30 of 60 runs finished | about 10 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 1.17 1.00 0.67, free memory 10539 MB 
+
+================================================================
+[08:45:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 5/5  keda 6/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 31 of 60 runs finished | about 9 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.56 0.81 0.70, free memory 10861 MB 
+
+================================================================
+[08:50:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 5/5  keda 6/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 31 of 60 runs finished | about 9 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.98x the reference (OK)
+  load/temp  : load average 1.01 0.84 0.72, free memory 10486 MB 
+
+================================================================
+[08:55:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 5/5  keda 6/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 31 of 60 runs finished | about 9 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.98x the reference (OK)
+  load/temp  : load average 0.50 0.66 0.67, free memory 10686 MB 
+
+================================================================
+[09:00:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 5/5  keda 6/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 31 of 60 runs finished | about 9 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.98x the reference (OK)
+  load/temp  : load average 0.24 0.55 0.63, free memory 10728 MB 
+
+================================================================
+[09:05:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 6/5  keda 6/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 32 of 60 runs finished | about 9 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 2.35 1.15 0.81, free memory 10537 MB 
+
+================================================================
+[09:10:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 6/5  keda 6/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 32 of 60 runs finished | about 9 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 1.55 1.22 0.94, free memory 10645 MB 
+
+================================================================
+[09:15:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 6/5  keda 7/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 33 of 60 runs finished | about 9 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.02x the reference (OK)
+  load/temp  : load average 0.63 0.77 0.82, free memory 10817 MB 
+
+================================================================
+[09:20:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 6/5  keda 7/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 33 of 60 runs finished | about 9 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.02x the reference (OK)
+  load/temp  : load average 1.55 1.27 1.03, free memory 10410 MB 
+
+================================================================
+[09:25:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 6/5  keda 7/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 33 of 60 runs finished | about 9 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.02x the reference (OK)
+  load/temp  : load average 1.73 0.99 0.93, free memory 10528 MB 
+
+================================================================
+[09:30:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 7/5  keda 7/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 34 of 60 runs finished | about 8 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.04x the reference (OK)
+  load/temp  : load average 1.42 0.87 0.88, free memory 10798 MB 
+
+================================================================
+[09:35:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 7/5  keda 7/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 34 of 60 runs finished | about 8 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.04x the reference (OK)
+  load/temp  : load average 1.92 1.63 1.23, free memory 10553 MB 
+
+================================================================
+[09:40:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 7/5  keda 7/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 34 of 60 runs finished | about 8 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.04x the reference (OK)
+  load/temp  : load average 1.41 1.41 1.22, free memory 10541 MB 
+
+================================================================
+[09:45:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 7/5  keda 8/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 35 of 60 runs finished | about 8 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.04x the reference (OK)
+  load/temp  : load average 0.17 0.59 0.90, free memory 10826 MB 
+
+================================================================
+[09:50:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 7/5  keda 8/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 35 of 60 runs finished | about 8 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 1.69 0.72 0.83, free memory 10405 MB 
+
+================================================================
+[09:55:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 7/5  keda 8/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 35 of 60 runs finished | about 8 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 0.38 0.58 0.76, free memory 10664 MB 
+
+================================================================
+[10:00:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 7/5  keda 8/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 35 of 60 runs finished | about 8 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 0.04 0.30 0.59, free memory 10672 MB 
+
+================================================================
+[10:05:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 8/5  keda 8/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 36 of 60 runs finished | about 8 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 1.14 0.71 0.66, free memory 10553 MB 
+
+================================================================
+[10:10:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 8/5  keda 8/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 36 of 60 runs finished | about 8 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.31 0.37 0.52, free memory 10616 MB 
+
+================================================================
+[10:15:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 8/5  keda 9/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 37 of 60 runs finished | about 7 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.48 0.36 0.46, free memory 10818 MB 
+
+================================================================
+[10:20:03] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 8/5  keda 9/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 37 of 60 runs finished | about 7 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 1.14 0.86 0.66, free memory 10693 MB 
+
+================================================================
+[10:25:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 8/5  keda 9/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 37 of 60 runs finished | about 7 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 1.03 0.99 0.77, free memory 10632 MB 
+
+================================================================
+[10:30:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 8/5  keda 9/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 37 of 60 runs finished | about 7 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 0.46 0.87 0.80, free memory 10561 MB 
+
+================================================================
+[10:35:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 9/5  keda 9/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 38 of 60 runs finished | about 7 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.97x the reference (OK)
+  load/temp  : load average 0.81 0.76 0.75, free memory 10617 MB 
+
+================================================================
+[10:40:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 9/5  keda 9/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 38 of 60 runs finished | about 7 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.97x the reference (OK)
+  load/temp  : load average 3.39 2.16 1.31, free memory 10754 MB 
+
+================================================================
+[10:45:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 9/5  keda 9/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 38 of 60 runs finished | about 7 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.97x the reference (OK)
+  load/temp  : load average 1.63 2.03 1.52, free memory 10659 MB 
+
+================================================================
+[10:50:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 9/5  keda 10/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 39 of 60 runs finished | about 7 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.98x the reference (OK)
+  load/temp  : load average 2.56 1.99 1.60, free memory 10283 MB 
+
+================================================================
+[10:55:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 9/5  keda 10/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 39 of 60 runs finished | about 7 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.98x the reference (OK)
+  load/temp  : load average 1.45 1.45 1.45, free memory 10786 MB 
+
+================================================================
+[11:00:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 9/5  keda 10/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 39 of 60 runs finished | about 7 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.98x the reference (OK)
+  load/temp  : load average 1.20 1.48 1.49, free memory 10574 MB 
+
+================================================================
+[11:05:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 40 of 60 runs finished | about 6 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.95x the reference (OK)
+  load/temp  : load average 2.80 1.55 1.45, free memory 10651 MB 
+
+================================================================
+[11:10:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 40 of 60 runs finished | about 6 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.95x the reference (OK)
+  load/temp  : load average 1.62 1.18 1.30, free memory 10594 MB 
+
+================================================================
+[11:15:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 5/5  keda 5/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 40 of 60 runs finished | about 6 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.95x the reference (OK)
+  load/temp  : load average 0.50 1.16 1.31, free memory 10631 MB 
+
+================================================================
+[11:20:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 5/5  keda 6/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 41 of 60 runs finished | about 6 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 0.89 0.78 1.08, free memory 10469 MB 
+
+================================================================
+[11:25:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 5/5  keda 6/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 41 of 60 runs finished | about 6 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 1.12 1.02 1.11, free memory 10358 MB 
+
+================================================================
+[11:30:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 5/5  keda 6/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 41 of 60 runs finished | about 6 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 0.31 0.72 0.96, free memory 10274 MB 
+
+================================================================
+[11:35:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 6/5  keda 6/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 42 of 60 runs finished | about 6 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 1.54 1.34 1.15, free memory 10604 MB 
+
+================================================================
+[11:40:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 6/5  keda 6/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 42 of 60 runs finished | about 6 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 1.88 1.49 1.25, free memory 10751 MB 
+
+================================================================
+[11:45:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 6/5  keda 6/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 42 of 60 runs finished | about 6 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.68 1.38 1.32, free memory 10617 MB 
+
+================================================================
+[11:50:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 6/5  keda 7/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 43 of 60 runs finished | about 5 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.98x the reference (OK)
+  load/temp  : load average 1.93 1.36 1.28, free memory 10619 MB 
+
+================================================================
+[11:55:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 6/5  keda 7/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 43 of 60 runs finished | about 5 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.98x the reference (OK)
+  load/temp  : load average 0.25 1.02 1.19, free memory 10278 MB 
+
+================================================================
+[12:00:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 6/5  keda 7/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 43 of 60 runs finished | about 5 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.98x the reference (OK)
+  load/temp  : load average 1.07 1.58 1.45, free memory 10264 MB 
+
+================================================================
+[12:05:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 7/5  keda 7/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 44 of 60 runs finished | about 5 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 0.99 1.12 1.28, free memory 10712 MB 
+
+================================================================
+[12:10:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 7/5  keda 7/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 44 of 60 runs finished | about 5 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 1.14 1.09 1.22, free memory 10600 MB 
+
+================================================================
+[12:15:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 7/5  keda 7/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 44 of 60 runs finished | about 5 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 0.94 1.53 1.42, free memory 10362 MB 
+
+================================================================
+[12:20:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 7/5  keda 8/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 45 of 60 runs finished | about 5 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.95x the reference (OK)
+  load/temp  : load average 3.64 1.97 1.56, free memory 10591 MB 
+
+================================================================
+[12:25:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 7/5  keda 8/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 45 of 60 runs finished | about 5 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.95x the reference (OK)
+  load/temp  : load average 2.05 2.35 1.91, free memory 9774 MB 
+
+================================================================
+[12:30:04] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 7/5  keda 8/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 45 of 60 runs finished | about 5 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.95x the reference (OK)
+  load/temp  : load average 6.25 4.26 2.81, free memory 9795 MB 
+
+================================================================
+[12:35:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 8/5  keda 8/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 46 of 60 runs finished | about 4 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 1.42 2.88 2.67, free memory 10746 MB 
+
+================================================================
+[12:40:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 8/5  keda 8/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 46 of 60 runs finished | about 4 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 1.76 2.71 2.71, free memory 10533 MB 
+
+================================================================
+[12:45:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 8/5  keda 8/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 46 of 60 runs finished | about 4 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 2.19 2.21 2.46, free memory 10533 MB 
+
+================================================================
+[12:50:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 8/5  keda 9/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 47 of 60 runs finished | about 4 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 1.55 1.74 2.17, free memory 10640 MB 
+
+================================================================
+[12:55:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 8/5  keda 9/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 47 of 60 runs finished | about 4 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 1.30 1.72 2.06, free memory 9850 MB 
+
+================================================================
+[13:00:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 8/5  keda 9/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 47 of 60 runs finished | about 4 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 1.71 1.94 2.05, free memory 9811 MB 
+
+================================================================
+[13:05:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 9/5  keda 9/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 48 of 60 runs finished | about 4 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 1.82 1.81 1.95, free memory 10707 MB 
+
+================================================================
+[13:10:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 9/5  keda 9/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 48 of 60 runs finished | about 4 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 2.25 1.83 1.89, free memory 10488 MB 
+
+================================================================
+[13:15:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 9/5  keda 9/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 48 of 60 runs finished | about 4 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 1.70 1.58 1.75, free memory 10514 MB 
+
+================================================================
+[13:20:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 9/5  keda 10/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 49 of 60 runs finished | about 3 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 0.47 1.11 1.52, free memory 10758 MB 
+
+================================================================
+[13:25:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 9/5  keda 10/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 49 of 60 runs finished | about 3 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 0.74 1.01 1.35, free memory 9977 MB 
+
+================================================================
+[13:30:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 9/5  keda 10/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 49 of 60 runs finished | about 3 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 2.39 1.93 1.61, free memory 10251 MB 
+
+================================================================
+[13:35:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 50 of 60 runs finished | about 3 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.35 0.90 1.24, free memory 10731 MB 
+
+================================================================
+[13:40:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 50 of 60 runs finished | about 3 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.09 0.38 0.91, free memory 10511 MB 
+
+================================================================
+[13:45:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 50 of 60 runs finished | about 3 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 3.70 1.88 1.35, free memory 10515 MB 
+
+================================================================
+[13:50:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 5/5  keda 6/5 
+  progress   : 51 of 60 runs finished | about 3 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.44 1.19 1.22, free memory 10792 MB 
+
+================================================================
+[13:55:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 5/5  keda 6/5 
+  progress   : 51 of 60 runs finished | about 3 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 1.46 1.66 1.44, free memory 10269 MB 
+
+================================================================
+[14:00:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 5/5  keda 6/5 
+  progress   : 51 of 60 runs finished | about 3 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 3.30 1.96 1.56, free memory 10610 MB 
+
+================================================================
+[14:05:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 5/5  keda 6/5 
+  progress   : 51 of 60 runs finished | about 3 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 1.24 1.74 1.64, free memory 10295 MB 
+
+================================================================
+[14:10:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 6/5  keda 6/5 
+  progress   : 52 of 60 runs finished | about 2 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 4.43 2.41 1.85, free memory 10500 MB 
+
+================================================================
+[14:15:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 6/5  keda 6/5 
+  progress   : 52 of 60 runs finished | about 2 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.94 1.56 1.66, free memory 10603 MB 
+
+================================================================
+[14:20:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 6/5  keda 7/5 
+  progress   : 53 of 60 runs finished | about 2 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 1.76 2.08 1.91, free memory 10747 MB 
+
+================================================================
+[14:25:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 6/5  keda 7/5 
+  progress   : 53 of 60 runs finished | about 2 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 2.19 2.12 1.96, free memory 10495 MB 
+
+================================================================
+[14:30:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 6/5  keda 7/5 
+  progress   : 53 of 60 runs finished | about 2 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 0.73 1.51 1.80, free memory 10252 MB 
+
+================================================================
+[14:35:05] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 6/5  keda 7/5 
+  progress   : 53 of 60 runs finished | about 2 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 0.87 1.53 1.79, free memory 9977 MB 
+
+================================================================
+[14:40:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 7/5  keda 7/5 
+  progress   : 54 of 60 runs finished | about 2 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 0.49 0.78 1.37, free memory 10749 MB 
+
+================================================================
+[14:45:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 7/5  keda 7/5 
+  progress   : 54 of 60 runs finished | about 2 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 1.81 2.03 1.79, free memory 10542 MB 
+
+================================================================
+[14:50:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 7/5  keda 7/5 
+  progress   : 54 of 60 runs finished | about 2 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 1.74 1.69 1.69, free memory 10526 MB 
+
+================================================================
+[14:55:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 7/5  keda 8/5 
+  progress   : 55 of 60 runs finished | about 1 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 0.47 1.17 1.50, free memory 10616 MB 
+
+================================================================
+[15:00:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 7/5  keda 8/5 
+  progress   : 55 of 60 runs finished | about 1 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 1.88 1.23 1.40, free memory 9948 MB 
+
+================================================================
+[15:05:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 7/5  keda 8/5 
+  progress   : 55 of 60 runs finished | about 1 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 2.38 1.93 1.68, free memory 9945 MB 
+
+================================================================
+[15:10:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 8/5  keda 8/5 
+  progress   : 56 of 60 runs finished | about 1 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 0.90 1.12 1.38, free memory 10735 MB 
+
+================================================================
+[15:15:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 8/5  keda 8/5 
+  progress   : 56 of 60 runs finished | about 1 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 2.24 1.49 1.42, free memory 10511 MB 
+
+================================================================
+[15:20:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 8/5  keda 8/5 
+  progress   : 56 of 60 runs finished | about 1 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 2.25 1.60 1.46, free memory 10494 MB 
+
+================================================================
+[15:25:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 8/5  keda 9/5 
+  progress   : 57 of 60 runs finished | about 1 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.01x the reference (OK)
+  load/temp  : load average 0.69 1.29 1.39, free memory 10798 MB 
+
+================================================================
+[15:30:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 8/5  keda 9/5 
+  progress   : 57 of 60 runs finished | about 1 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 5.70 2.66 1.84, free memory 10256 MB 
+
+================================================================
+[15:35:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 8/5  keda 9/5 
+  progress   : 57 of 60 runs finished | about 1 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 1.91 2.10 1.80, free memory 10589 MB 
+
+================================================================
+[15:40:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 8/5  keda 9/5 
+  progress   : 57 of 60 runs finished | about 1 h 0 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.89 1.51 1.64, free memory 10305 MB 
+
+================================================================
+[15:45:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 9/5  keda 9/5 
+  progress   : 58 of 60 runs finished | about 0 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 1.02 1.03 1.39, free memory 10741 MB 
+
+================================================================
+[15:50:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 9/5  keda 9/5 
+  progress   : 58 of 60 runs finished | about 0 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 0.77 1.05 1.33, free memory 10507 MB 
+
+================================================================
+[15:55:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 9/5  keda 9/5 
+  progress   : 58 of 60 runs finished | about 0 h 40 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 0.99x the reference (OK)
+  load/temp  : load average 0.72 0.95 1.19, free memory 10497 MB 
+
+================================================================
+[16:00:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 9/5  keda 10/5 
+  progress   : 59 of 60 runs finished | about 0 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 1.36 1.06 1.15, free memory 10599 MB 
+
+================================================================
+[16:05:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 9/5  keda 10/5 
+  progress   : 59 of 60 runs finished | about 0 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 2.38 2.18 1.66, free memory 9656 MB 
+
+================================================================
+[16:10:06] HEARTBEAT
+================================================================
+  experiment : RUNNING
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 9/5  keda 10/5 
+  progress   : 59 of 60 runs finished | about 0 h 20 min left
+  doing now  : ============================= test session starts ==============================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.52 1.54 1.59, free memory 9820 MB 
+
+================================================================
+[16:15:06] HEARTBEAT
+================================================================
+  experiment : NOT running
+  amplitude 2C: cpu-hpa 10/5  keda 10/5 
+  amplitude 4C: cpu-hpa 10/5  keda 10/5 
+  amplitude 6C: cpu-hpa 10/5  keda 10/5 
+  progress   : 60 of 60 runs finished | about 0 h 0 min left
+  doing now  : ======================= 1 passed, 30 deselected in 0.37s =======================
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.45 0.99 1.34, free memory 10820 MB 
+
+================================================================
+[16:15:06] THE EXPERIMENT FINISHED
+================================================================
+
+================================================================
+[16:15:06] ANALYSING THE RESULTS
+================================================================
+runs per amplitude and scaler:
+ scaler       cpu-hpa  keda
+amplitude_C               
+2.0               10    10
+4.0               10    10
+6.0               10    10
+
+                       n  replicas_needed  peak_median  overshoot_median  undershoot_median  scale_up_latency_median_s  share_spikes_scaled  slo_duration_median_s  slo_rate_median  replica_minutes_median  cold_start_median_s
+amplitude_C scaler                                                                                                                                                                                                             
+2.0         cpu-hpa  10                3          4.0               1.0                0.0                      78.73                 0.95                  122.5             0.12                   38.84                 6.00
+            keda     10                3          3.0               0.0                0.0                      37.72                 1.00                  110.0             0.13                   31.14                 6.00
+4.0         cpu-hpa  10                5          8.0               3.0                0.0                     112.73                 0.75                  345.0             0.25                   74.50                 6.06
+            keda     10                5          3.0               0.0                2.0                      37.71                 1.00                  367.5             0.36                   31.92                 6.00
+6.0         cpu-hpa  10                8          7.0               0.0                1.0                      96.71                 0.65                  365.0             0.30                   69.65                 6.25
+            keda     10                8          3.0               0.0                5.0                      36.73                 1.00                  370.0             0.36                   31.83                 6.00
+
+18 tests; significant after Holm (alpha 0.05): 14
+                  metric  amplitude_C  median_A  median_B  p_holm
+      scale_up_latency_s          2.0    78.729    37.725   0.002
+      scale_up_latency_s          4.0   112.725    37.712   0.001
+      scale_up_latency_s          6.0    96.715    36.728   0.001
+               overshoot          2.0     1.000     0.000   0.000
+               overshoot          4.0     3.000     0.000   0.001
+              undershoot          4.0     0.000     2.000   0.000
+              undershoot          6.0     1.000     5.000   0.000
+slo_violation_duration_s          4.0   345.000   367.500   0.001
+slo_violation_duration_s          6.0   365.000   370.000   0.012
+         replica_minutes          2.0    38.836    31.135   0.001
+         replica_minutes          4.0    74.504    31.918   0.001
+         replica_minutes          6.0    69.654    31.835   0.001
+      slo_violation_rate          4.0     0.253     0.364   0.001
+      slo_violation_rate          6.0     0.296     0.362   0.001
+
+wrote CSVs and fig_amplitude.png in results/amplitude_analysis
+
+================================================================
+[16:15:08] PUSHING TO GITHUB
+================================================================
