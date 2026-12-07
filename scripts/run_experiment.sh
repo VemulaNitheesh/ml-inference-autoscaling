@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 
 MODE="${1:-exp3}"
 export PROM_URL="${PROM_URL:-http://localhost:9090}"
-read -ra SCALERS <<< "${SCALERS:-cpu-hpa keda}"
+read -ra SCALERS <<< "${SCALERS:-cpu-hpa hpa-inflight keda}"
 
 case "$MODE" in
   exp3)  export LOAD_MODEL=controlled EXPERIMENT="${EXPERIMENT:-exp3_calibrated}"; LOADS=(normal bursty heavy); export RUNS="${RUNS:-10}" ;;
@@ -21,7 +21,9 @@ case "$MODE" in
          LOADS=(normal); SCALERS=(static); export RUNS="${RUNS:-10}"; export SKIP_WARMUP=1 ;;
   *) echo "usage: $0 exp3|exp1|noise"; exit 2 ;;
 esac
+[ -n "${LOADS_OVERRIDE:-}" ] && read -ra LOADS <<< "$LOADS_OVERRIDE"   # e.g. LOADS_OVERRIDE=bursty
 mkdir -p "results/$EXPERIMENT"
+rm -f "results/$EXPERIMENT/GATE_FAILED"
 
 # --- Prometheus must be reachable (the in-flight gauge is read from it)
 if ! curl -sf "$PROM_URL/-/ready" >/dev/null 2>&1; then
@@ -44,7 +46,7 @@ python scripts/capture_environment.py "results/$EXPERIMENT/environment.json" >/d
 if [ "${SKIP_WARMUP:-0}" != "1" ]; then
   for s in "${SCALERS[@]}"; do
     echo "=== warm-up: $s"
-    EXPERIMENT=warmup NORMAL_SECONDS=120 SCALER=$s RUNS=1 pytest tests/test_scaler_runs.py -v -s -k "normal-run1" \
+    SKIP_GATE=1 EXPERIMENT=warmup NORMAL_SECONDS=120 SCALER=$s RUNS=1 pytest tests/test_scaler_runs.py -v -s -k "normal-run1" \
       || echo "warm-up failed for $s (continuing)"
   done
 fi
@@ -54,8 +56,12 @@ for run in $(seq 1 "$RUNS"); do
   for load in "${LOADS[@]}"; do
     for s in $(printf "%s\n" "${SCALERS[@]}" | shuf --random-source=<(yes "$MODE-$run-$load")); do
       echo "=== $(date '+%F %T')  [$MODE] $s  $load  run$run/$RUNS"
-      SCALER=$s pytest "tests/test_scaler_runs.py::test_run[${load}-run${run}]" -v -s 2>&1 | tee -a "results/$EXPERIMENT/run.log"
+      SCALER=$s pytest tests/test_scaler_runs.py -v -s -k "${load}-run${run}" 2>&1 | tee -a "results/$EXPERIMENT/run.log"
       [ "${PIPESTATUS[0]}" -eq 0 ] || echo "FAILED $s $load run$run" >> "results/$EXPERIMENT/failures.log"
+      if [ -f "results/$EXPERIMENT/GATE_FAILED" ]; then
+        echo; echo "STOPPED: the platform is no longer in its calibrated state."; cat "results/$EXPERIMENT/GATE_FAILED"
+        echo "Fix the machine, then re-run the same command; finished runs are kept."; exit 3
+      fi
     done
   done
 done

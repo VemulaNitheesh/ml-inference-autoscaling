@@ -1,0 +1,63 @@
+{
+  "requests": 57602,
+  "failures": 24633,
+  "failure_rate": 0.42764140134023126,
+  "avg_ms": 4733.672209298289,
+  "p50_ms": 183.45,
+  "p95_ms": 10885.195,
+  "p99_ms": 10975.4,
+  "max_ms": 11005.6,
+  "throughput_rps": 68.57972860674995,
+  "slo_violation_rate": 0.4753827992083608,
+  "load_duration_s": 839.9275000095367,
+  "scale_response_s_per_step": [
+    47.875285148620605,
+    47.89167284965515
+  ],
+  "scale_response_steps": [
+    {
+      "step_start_s": 120,
+      "window_end_s": 480,
+      "baseline_desired": 1,
+      "scaled_up": true
+    },
+    {
+      "step_start_s": 480,
+      "window_end_s": 840,
+      "baseline_desired": 9,
+      "scaled_up": true
+    }
+  ],
+  "steps_total": 2,
+  "steps_scaled_up": 2,
+  "scale_response_mean_s": 47.88347899913788,
+  "scale_response_definition": "seconds from the start of a load step (spike onset) to the first rise of the HPA desired replica count above its value at that moment, counted only if it occurs before the next step; mean over the steps in which it occurred",
+  "peak_replicas": 10,
+  "peak_pods": 10,
+  "time_to_peak_s_per_step": [
+    241.88395762443542,
+    61.89234733581543
+  ],
+  "time_to_peak_s": 151.88815248012543,
+  "time_to_peak_definition": "seconds from the start of each load step to the first moment the replica count reached its maximum inside that step's window; mean over steps",
+  "scale_down_s": 287.9203236103058,
+  "direction_changes": 1,
+  "replica_minutes": 96.47242804765702,
+  "cpu_ms_per_request": 15.536660889884525,
+  "failures_near_pod_removal": 1152,
+  "inflight_server_over_client": 0.01439921613734637,
+  "cpu_util_pct_mean": 64.07655026455026,
+  "cpu_util_pct_max": 196.13333333333333,
+  "mem_mi_per_pod_mean": 141.0938888888889,
+  "mem_mi_per_pod_max": 258.5,
+  "inflight_mean": 5.076190476190476,
+  "inflight_max": 263.0,
+  "inflight_p95": 20.0,
+  "users_peak": 144,
+  "pod_startup_mean_s": 6.222222222222222,
+  "pod_startup_max_s": 7.0,
+  "per_spike_peak_pods": [
+    9,
+    10
+  ]
+}

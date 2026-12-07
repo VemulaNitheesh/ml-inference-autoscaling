@@ -1,0 +1,63 @@
+{
+  "requests": 57602,
+  "failures": 37813,
+  "failure_rate": 0.6564529009409396,
+  "avg_ms": 8078.992394361307,
+  "p50_ms": 10249.150000000001,
+  "p95_ms": 10924.7,
+  "p99_ms": 10984.999,
+  "max_ms": 11051.1,
+  "throughput_rps": 68.57981026997727,
+  "slo_violation_rate": 0.877799381965904,
+  "load_duration_s": 839.9264998435974,
+  "scale_response_s_per_step": [
+    47.864102602005005,
+    107.88406491279602
+  ],
+  "scale_response_steps": [
+    {
+      "step_start_s": 120,
+      "window_end_s": 480,
+      "baseline_desired": 1,
+      "scaled_up": true
+    },
+    {
+      "step_start_s": 480,
+      "window_end_s": 840,
+      "baseline_desired": 6,
+      "scaled_up": true
+    }
+  ],
+  "steps_total": 2,
+  "steps_scaled_up": 2,
+  "scale_response_mean_s": 77.87408375740051,
+  "scale_response_definition": "seconds from the start of a load step (spike onset) to the first rise of the HPA desired replica count above its value at that moment, counted only if it occurs before the next step; mean over the steps in which it occurred",
+  "peak_replicas": 10,
+  "peak_pods": 10,
+  "time_to_peak_s_per_step": [
+    243.8730628490448,
+    183.8886923789978
+  ],
+  "time_to_peak_s": 213.8808776140213,
+  "time_to_peak_definition": "seconds from the start of each load step to the first moment the replica count reached its maximum inside that step's window; mean over steps",
+  "scale_down_s": 347.91094851493835,
+  "direction_changes": 1,
+  "replica_minutes": 91.77206091880798,
+  "cpu_ms_per_request": 20.775805552056845,
+  "failures_near_pod_removal": 6025,
+  "inflight_server_over_client": 0.036665568425421576,
+  "cpu_util_pct_mean": 96.03253968253969,
+  "cpu_util_pct_max": 200.26666666666668,
+  "mem_mi_per_pod_mean": 198.69759259259257,
+  "mem_mi_per_pod_max": 345.0,
+  "inflight_mean": 20.521428571428572,
+  "inflight_max": 268.0,
+  "inflight_p95": 114.15000000000003,
+  "users_peak": 144,
+  "pod_startup_mean_s": 7.0,
+  "pod_startup_max_s": 11.0,
+  "per_spike_peak_pods": [
+    6,
+    10
+  ]
+}

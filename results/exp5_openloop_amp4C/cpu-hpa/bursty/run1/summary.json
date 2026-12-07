@@ -1,0 +1,63 @@
+{
+  "requests": 40324,
+  "failures": 15865,
+  "failure_rate": 0.3934381509770856,
+  "avg_ms": 4906.995697351454,
+  "p50_ms": 2756.7,
+  "p95_ms": 10871.585000000001,
+  "p99_ms": 10975.7,
+  "max_ms": 11013.3,
+  "throughput_rps": 48.008939817114886,
+  "slo_violation_rate": 0.5307013193135601,
+  "load_duration_s": 839.9269001483917,
+  "scale_response_s_per_step": [
+    31.86465287208557,
+    91.88341617584229
+  ],
+  "scale_response_steps": [
+    {
+      "step_start_s": 120,
+      "window_end_s": 480,
+      "baseline_desired": 1,
+      "scaled_up": true
+    },
+    {
+      "step_start_s": 480,
+      "window_end_s": 840,
+      "baseline_desired": 8,
+      "scaled_up": true
+    }
+  ],
+  "steps_total": 2,
+  "steps_scaled_up": 2,
+  "scale_response_mean_s": 61.87403452396393,
+  "scale_response_definition": "seconds from the start of a load step (spike onset) to the first rise of the HPA desired replica count above its value at that moment, counted only if it occurs before the next step; mean over the steps in which it occurred",
+  "peak_replicas": 10,
+  "peak_pods": 10,
+  "time_to_peak_s_per_step": [
+    227.87322759628296,
+    107.88420510292053
+  ],
+  "time_to_peak_s": 167.87871634960175,
+  "time_to_peak_definition": "seconds from the start of each load step to the first moment the replica count reached its maximum inside that step's window; mean over steps",
+  "scale_down_s": 331.913334608078,
+  "direction_changes": 3,
+  "replica_minutes": 92.70528472661972,
+  "cpu_ms_per_request": 20.680369444835186,
+  "failures_near_pod_removal": 660,
+  "inflight_server_over_client": 0.04104239641283765,
+  "cpu_util_pct_mean": 63.65706878306878,
+  "cpu_util_pct_max": 128.8,
+  "mem_mi_per_pod_mean": 118.44041005291004,
+  "mem_mi_per_pod_max": 218.4,
+  "inflight_mean": 10.057142857142857,
+  "inflight_max": 260.0,
+  "inflight_p95": 76.10000000000002,
+  "users_peak": 96,
+  "pod_startup_mean_s": 6.666666666666667,
+  "pod_startup_max_s": 8.0,
+  "per_spike_peak_pods": [
+    8,
+    10
+  ]
+}

@@ -1,0 +1,994 @@
+
+================================================================
+[17:56:51] OPEN-LOOP EXPERIMENT. What will happen (about 8 hours, almost all unattended)
+================================================================
+   Your 60 closed-loop runs stay as they are. This adds a second experiment in which requests are sent at a
+   FIXED rate (whatever the replies do), to test whether KEDA still stops at 3 replicas.
+   1. patch the harness and check the tools                          (~1 min)
+   2. check the machine and cluster                                  (~5 min)
+   3. close apps that slow the laptop (asks first)                   (~1 min)
+   4. clean up and reset the cluster                                 (~2 min)
+   5. confirm targets, machine speed and stability                   (~15 min)
+   6. run 20 runs in the background                                  (~8 h)
+   7. compare with the closed-loop results and push                  (~5 min)
+   You will see a status line every 5 minutes. Keep the laptop plugged in with the lid open.
+
+================================================================
+[17:56:51] STEP 1/7: preparing the tools
+================================================================
+patched OK: LOADGEN=openloop is now available (backup: tests/test_scaler_runs.py.bak_before_openloop)
+  [ OK ]  tools ready
+
+================================================================
+[17:56:52] STEP 2/7: checking everything
+================================================================
+
+================================================================
+[17:56:52] CHECKING THE MACHINE AND THE CLUSTER
+================================================================
+  [ OK ]  python packages installed
+  [ OK ]  disk space: 88 GB free
+  [ OK ]  memory available: 9408 MB
+  [ OK ]  power: charger connected (or not detectable)
+  [ OK ]  CPU governor: performance
+  [ OK ]  kubectl found
+  [ OK ]  minikube found
+  [ OK ]  curl found
+  [ OK ]  minikube is running
+  [ OK ]  kubectl points at minikube
+  [ OK ]  cluster has 8 CPUs
+  [ OK ]  metrics-server works (kubectl top)
+  [ OK ]  KEDA is installed
+  [ OK ]  Prometheus pod is running
+  [ OK ]  ServiceMonitor present
+  [ OK ]  Prometheus reachable on localhost:9090
+  [ OK ]  deployment ml-inference is ready
+  [ OK ]  service answers at http://192.168.49.2:30080
+  [ OK ]  /predict works
+  [ OK ]  request counter (inference_requests_total) is exported
+  [ OK ]  git remote configured (results can be pushed)
+
+ALL CHECKS PASSED
+[17:56:54] service address: http://192.168.49.2:30080
+
+================================================================
+[17:56:54] STEP 3/7: closing apps that slow the laptop
+================================================================
+  Apps running that can slow the experiment: firefox
+  They will be closed politely. UNSAVED WORK IN THEM IS LOST, and this includes your browser (and any chat open in it).
+  Close them now? [y/N]   [ OK ]  closed: firefox
+
+================================================================
+[17:57:03] STEP 4/7: cleaning up
+================================================================
+horizontalpodautoscaler.autoscaling "ml-inference-cpu" deleted from default namespace
+deployment.apps/ml-inference scaled
+deployment "ml-inference" successfully rolled out
+  [ OK ]  cluster is clean: 1 replica, no autoscaler
+
+================================================================
+[17:57:07] STEP 5/7: targets, machine speed and stability
+================================================================
+  [ OK ]  scaler manifests match the calibrated targets
+probe 8.9 ms vs reference 9.0 ms -> 0.99x  OK (allowed 0.67x to 1.50x)
+reference 9.0 ms | burn 19 req/s for 180 s, then probe; 10 min
+warm-up: 60 s of load before measuring (a cold pod right after the reset is slower; not counted)
+  warm-up probe 9.2 ms = 1.02x the reference (not counted)
+  t=  3.1 min  probe    8.9 ms  ratio 0.98x  burn errors 0
+[18:02:09] ... still running: stability check (5 min so far). Last output:   t=  3.1 min  probe    8.9 ms  ratio 0.98x  burn errors 0
+  t=  6.2 min  probe    8.7 ms  ratio 0.97x  burn errors 0
+[18:07:10] ... still running: stability check (10 min so far). Last output:   t=  6.2 min  probe    8.7 ms  ratio 0.97x  burn errors 0
+  t=  9.3 min  probe    8.8 ms  ratio 0.98x  burn errors 0
+  t= 12.4 min  probe    9.0 ms  ratio 1.00x  burn errors 0
+
+probes: 4  worst ratio 1.00x  trend (last third / first third) 1.02
+VERDICT: STABLE - safe to start the experiment
+
+================================================================
+[18:11:12] STEP 6/7: starting the experiment in the background (20 runs)
+================================================================
+  [ OK ]  experiment started (pid 1283690); it keeps running even if you close this window
+[18:11:15] if you close this window: run   bash scripts/start_openloop.sh   again to watch it, or   bash scripts/status_openloop.sh   for a snapshot
+
+================================================================
+[18:11:15] STEP 7/7: watching the experiment (heartbeat every 5 minutes)
+================================================================
+
+================================================================
+[18:11:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 0/5  keda 0/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 0 of 20 runs finished | about 8 h 0 min left
+  doing now  : === warm-up: keda
+  load/temp  : load average 1.69 1.47 0.87, free memory 10453 MB 
+
+================================================================
+[18:16:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 0/5  keda 0/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 0 of 20 runs finished | about 8 h 0 min left
+  doing now  : === 2026-12-07 18:11:16  [exp3] keda  bursty  run1/5
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 2.10 1.52 1.01, free memory 10157 MB 
+
+================================================================
+[18:21:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 0/5  keda 0/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 0 of 20 runs finished | about 8 h 0 min left
+  doing now  : === 2026-12-07 18:11:16  [exp3] keda  bursty  run1/5
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 0.75 1.13 0.99, free memory 10350 MB 
+
+================================================================
+[18:26:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 0/5  keda 0/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 0 of 20 runs finished | about 8 h 0 min left
+  doing now  : === 2026-12-07 18:11:16  [exp3] keda  bursty  run1/5
+  machine    : speed check 1.00x the reference (OK)
+  load/temp  : load average 2.05 1.46 1.15, free memory 10118 MB 
+
+================================================================
+[18:31:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 0/5  keda 1/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 1 of 20 runs finished | about 7 h 36 min left
+  doing now  : === 2026-12-07 18:26:36  [exp3] cpu-hpa  bursty  run1/5
+  machine    : speed check 1.00x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1057
+  load/temp  : load average 0.20 1.03 1.09, free memory 10321 MB 
+
+================================================================
+[18:36:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 0/5  keda 1/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 1 of 20 runs finished | about 7 h 36 min left
+  doing now  : === 2026-12-07 18:26:36  [exp3] cpu-hpa  bursty  run1/5
+  machine    : speed check 1.11x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1057
+  load/temp  : load average 2.16 1.21 1.11, free memory 10092 MB 
+
+================================================================
+[18:41:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 0/5  keda 1/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 1 of 20 runs finished | about 7 h 36 min left
+  doing now  : === 2026-12-07 18:26:36  [exp3] cpu-hpa  bursty  run1/5
+  machine    : speed check 1.11x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1057
+  load/temp  : load average 2.62 2.54 1.77, free memory 9759 MB 
+
+================================================================
+[18:46:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 0/5  keda 1/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 1 of 20 runs finished | about 7 h 36 min left
+  doing now  : === 2026-12-07 18:26:36  [exp3] cpu-hpa  bursty  run1/5
+  machine    : speed check 1.11x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1057
+  load/temp  : load average 1.38 2.05 1.80, free memory 9313 MB 
+
+================================================================
+[18:51:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 1/5  keda 1/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 2 of 20 runs finished | about 7 h 12 min left
+  doing now  : === 2026-12-07 18:49:16  [exp3] keda  bursty  run2/5
+  machine    : speed check 1.01x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1056
+  load/temp  : load average 0.23 1.03 1.43, free memory 10319 MB 
+
+================================================================
+[18:56:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 1/5  keda 1/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 2 of 20 runs finished | about 7 h 12 min left
+  doing now  : === 2026-12-07 18:49:16  [exp3] keda  bursty  run2/5
+  machine    : speed check 1.01x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1056
+  load/temp  : load average 0.69 0.90 1.27, free memory 10436 MB 
+
+================================================================
+[19:01:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 1/5  keda 1/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 2 of 20 runs finished | about 7 h 12 min left
+  doing now  : === 2026-12-07 18:49:16  [exp3] keda  bursty  run2/5
+  machine    : speed check 1.01x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1056
+  load/temp  : load average 0.88 0.82 1.12, free memory 10203 MB 
+
+================================================================
+[19:06:15] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 1/5  keda 2/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 3 of 20 runs finished | about 6 h 48 min left
+  doing now  : === 2026-12-07 19:03:44  [exp3] cpu-hpa  bursty  run2/5
+  machine    : speed check 1.01x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1056
+  load/temp  : load average 0.57 0.92 1.09, free memory 10018 MB 
+
+================================================================
+[19:11:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 1/5  keda 2/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 3 of 20 runs finished | about 6 h 48 min left
+  doing now  : === 2026-12-07 19:03:44  [exp3] cpu-hpa  bursty  run2/5
+  machine    : speed check 0.73x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1056
+  load/temp  : load average 0.37 0.46 0.82, free memory 10067 MB 
+
+================================================================
+[19:16:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 1/5  keda 2/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 3 of 20 runs finished | about 6 h 48 min left
+  doing now  : === 2026-12-07 19:03:44  [exp3] cpu-hpa  bursty  run2/5
+  machine    : speed check 0.73x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1056
+  load/temp  : load average 1.56 1.25 1.09, free memory 10116 MB 
+
+================================================================
+[19:21:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 1/5  keda 2/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 3 of 20 runs finished | about 6 h 48 min left
+  doing now  : === 2026-12-07 19:03:44  [exp3] cpu-hpa  bursty  run2/5
+  machine    : speed check 0.73x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1056
+  load/temp  : load average 1.49 1.45 1.22, free memory 9423 MB 
+
+================================================================
+[19:26:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 2/5  keda 2/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 4 of 20 runs finished | about 6 h 24 min left
+  doing now  : === 2026-12-07 19:24:25  [exp3] keda  bursty  run3/5
+  machine    : speed check 0.73x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1057
+  load/temp  : load average 1.78 1.40 1.25, free memory 10271 MB 
+
+================================================================
+[19:31:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 2/5  keda 2/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 4 of 20 runs finished | about 6 h 24 min left
+  doing now  : === 2026-12-07 19:24:25  [exp3] keda  bursty  run3/5
+  machine    : speed check 0.73x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1057
+  load/temp  : load average 4.54 3.57 2.21, free memory 10247 MB 
+
+================================================================
+[19:36:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 2/5  keda 2/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 4 of 20 runs finished | about 6 h 24 min left
+  doing now  : === 2026-12-07 19:24:25  [exp3] keda  bursty  run3/5
+  machine    : speed check 0.73x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1057
+  load/temp  : load average 1.97 2.31 2.01, free memory 10392 MB 
+
+================================================================
+[19:41:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 2/5  keda 3/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 5 of 20 runs finished | about 6 h 0 min left
+  doing now  : === 2026-12-07 19:38:42  [exp3] cpu-hpa  bursty  run3/5
+  machine    : speed check 0.85x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1056
+  load/temp  : load average 1.49 1.68 1.81, free memory 10389 MB 
+
+================================================================
+[19:46:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 2/5  keda 3/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 5 of 20 runs finished | about 6 h 0 min left
+  doing now  : === 2026-12-07 19:38:42  [exp3] cpu-hpa  bursty  run3/5
+  machine    : speed check 0.85x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1056
+  load/temp  : load average 4.48 2.99 2.28, free memory 9543 MB 
+
+================================================================
+[19:51:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 2/5  keda 3/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 5 of 20 runs finished | about 6 h 0 min left
+  doing now  : === 2026-12-07 19:38:42  [exp3] cpu-hpa  bursty  run3/5
+  machine    : speed check 0.85x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1056
+  load/temp  : load average 3.65 3.29 2.59, free memory 9317 MB 
+
+================================================================
+[19:56:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 2/5  keda 3/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 5 of 20 runs finished | about 6 h 0 min left
+  doing now  : === 2026-12-07 19:38:42  [exp3] cpu-hpa  bursty  run3/5
+  machine    : speed check 0.85x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1058
+  load/temp  : load average 1.79 2.55 2.48, free memory 10252 MB 
+
+================================================================
+[20:01:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 3/5  keda 3/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 6 of 20 runs finished | about 5 h 36 min left
+  doing now  : === 2026-12-07 19:56:21  [exp3] keda  bursty  run4/5
+  machine    : speed check 0.96x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1058
+  load/temp  : load average 3.14 2.81 2.59, free memory 10399 MB 
+
+================================================================
+[20:06:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 3/5  keda 3/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 6 of 20 runs finished | about 5 h 36 min left
+  doing now  : === 2026-12-07 19:56:21  [exp3] keda  bursty  run4/5
+  machine    : speed check 0.96x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1058
+  load/temp  : load average 0.88 2.00 2.35, free memory 10170 MB 
+
+================================================================
+[20:11:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 3/5  keda 4/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 7 of 20 runs finished | about 5 h 12 min left
+  doing now  : === 2026-12-07 20:10:38  [exp3] cpu-hpa  bursty  run4/5
+  machine    : speed check 0.96x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1056
+  load/temp  : load average 1.21 1.63 2.08, free memory 10499 MB 
+
+================================================================
+[20:16:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 3/5  keda 4/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 7 of 20 runs finished | about 5 h 12 min left
+  doing now  : === 2026-12-07 20:10:38  [exp3] cpu-hpa  bursty  run4/5
+  machine    : speed check 1.13x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1056
+  load/temp  : load average 1.05 1.18 1.74, free memory 10014 MB 
+
+================================================================
+[20:21:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 3/5  keda 4/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 7 of 20 runs finished | about 5 h 12 min left
+  doing now  : === 2026-12-07 20:10:38  [exp3] cpu-hpa  bursty  run4/5
+  machine    : speed check 1.13x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1056
+  load/temp  : load average 3.42 2.05 1.94, free memory 9589 MB 
+
+================================================================
+[20:26:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 3/5  keda 4/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 7 of 20 runs finished | about 5 h 12 min left
+  doing now  : === 2026-12-07 20:10:38  [exp3] cpu-hpa  bursty  run4/5
+  machine    : speed check 1.13x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1056
+  load/temp  : load average 2.75 2.61 2.26, free memory 9564 MB 
+
+================================================================
+[20:31:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 4/5  keda 4/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 8 of 20 runs finished | about 4 h 48 min left
+  doing now  : === 2026-12-07 20:28:18  [exp3] keda  bursty  run5/5
+  machine    : speed check 0.99x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1056
+  load/temp  : load average 1.08 1.72 1.98, free memory 10298 MB 
+
+================================================================
+[20:36:16] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 4/5  keda 4/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 8 of 20 runs finished | about 4 h 48 min left
+  doing now  : === 2026-12-07 20:28:18  [exp3] keda  bursty  run5/5
+  machine    : speed check 0.99x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1056
+  load/temp  : load average 1.13 1.43 1.78, free memory 10443 MB 
+
+================================================================
+[20:41:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 4/5  keda 4/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 8 of 20 runs finished | about 4 h 48 min left
+  doing now  : === 2026-12-07 20:28:18  [exp3] keda  bursty  run5/5
+  machine    : speed check 0.99x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1056
+  load/temp  : load average 0.71 1.04 1.51, free memory 10456 MB 
+
+================================================================
+[20:46:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 4/5  keda 5/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 9 of 20 runs finished | about 4 h 24 min left
+  doing now  : === 2026-12-07 20:42:36  [exp3] cpu-hpa  bursty  run5/5
+  machine    : speed check 1.11x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1056
+  load/temp  : load average 0.62 0.71 1.23, free memory 10487 MB 
+
+================================================================
+[20:51:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 4/5  keda 5/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 9 of 20 runs finished | about 4 h 24 min left
+  doing now  : === 2026-12-07 20:42:36  [exp3] cpu-hpa  bursty  run5/5
+  machine    : speed check 1.11x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1056
+  load/temp  : load average 3.71 2.19 1.68, free memory 9272 MB 
+
+================================================================
+[20:56:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 4/5  keda 5/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 9 of 20 runs finished | about 4 h 24 min left
+  doing now  : === 2026-12-07 20:42:36  [exp3] cpu-hpa  bursty  run5/5
+  machine    : speed check 1.11x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1056
+  load/temp  : load average 2.57 2.61 1.99, free memory 9140 MB 
+
+================================================================
+[21:01:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 10 of 20 runs finished | about 4 h 0 min left
+  doing now  : === 2026-12-07 21:00:59  [exp3] keda  bursty  run1/5
+  machine    : speed check 1.00x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1058
+  load/temp  : load average 1.06 1.55 1.70, free memory 10268 MB 
+
+================================================================
+[21:06:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 10 of 20 runs finished | about 4 h 0 min left
+  doing now  : === 2026-12-07 21:00:59  [exp3] keda  bursty  run1/5
+  machine    : speed check 1.00x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1058
+  load/temp  : load average 1.57 1.61 1.67, free memory 10158 MB 
+
+================================================================
+[21:11:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 0/5  keda 0/5 
+  progress   : 10 of 20 runs finished | about 4 h 0 min left
+  doing now  : === 2026-12-07 21:00:59  [exp3] keda  bursty  run1/5
+  machine    : speed check 1.00x the reference (OK)
+  generator  : last run sent 40324 of 40324 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1058
+  load/temp  : load average 0.95 1.30 1.53, free memory 10387 MB 
+
+================================================================
+[21:16:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 0/5  keda 1/5 
+  progress   : 11 of 20 runs finished | about 3 h 36 min left
+  doing now  : === 2026-12-07 21:15:26  [exp3] cpu-hpa  bursty  run1/5
+  machine    : speed check 1.00x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.8 ms, max in flight 1586
+  load/temp  : load average 0.67 1.00 1.34, free memory 10003 MB 
+
+================================================================
+[21:21:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 0/5  keda 1/5 
+  progress   : 11 of 20 runs finished | about 3 h 36 min left
+  doing now  : === 2026-12-07 21:15:26  [exp3] cpu-hpa  bursty  run1/5
+  machine    : speed check 0.98x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.8 ms, max in flight 1586
+  load/temp  : load average 0.40 0.64 1.08, free memory 10235 MB 
+
+================================================================
+[21:26:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 0/5  keda 1/5 
+  progress   : 11 of 20 runs finished | about 3 h 36 min left
+  doing now  : === 2026-12-07 21:15:26  [exp3] cpu-hpa  bursty  run1/5
+  machine    : speed check 0.98x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.8 ms, max in flight 1586
+  load/temp  : load average 4.74 3.11 1.99, free memory 8930 MB 
+
+================================================================
+[21:31:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 0/5  keda 1/5 
+  progress   : 11 of 20 runs finished | about 3 h 36 min left
+  doing now  : === 2026-12-07 21:15:26  [exp3] cpu-hpa  bursty  run1/5
+  machine    : speed check 0.98x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.8 ms, max in flight 1586
+  load/temp  : load average 5.62 6.87 4.08, free memory 8731 MB 
+
+================================================================
+[21:36:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 0/5  keda 1/5 
+  progress   : 11 of 20 runs finished | about 3 h 36 min left
+  doing now  : === 2026-12-07 21:15:26  [exp3] cpu-hpa  bursty  run1/5
+  machine    : speed check 0.98x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 5.4 ms, max in flight 1585
+  load/temp  : load average 0.91 3.30 3.31, free memory 10265 MB 
+
+================================================================
+[21:41:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 1/5  keda 1/5 
+  progress   : 12 of 20 runs finished | about 3 h 12 min left
+  doing now  : === 2026-12-07 21:37:20  [exp3] keda  bursty  run2/5
+  machine    : speed check 1.02x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 5.4 ms, max in flight 1585
+  load/temp  : load average 1.87 2.24 2.82, free memory 10349 MB 
+
+================================================================
+[21:46:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 1/5  keda 1/5 
+  progress   : 12 of 20 runs finished | about 3 h 12 min left
+  doing now  : === 2026-12-07 21:37:20  [exp3] keda  bursty  run2/5
+  machine    : speed check 1.02x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 5.4 ms, max in flight 1585
+  load/temp  : load average 0.69 1.47 2.34, free memory 10029 MB 
+
+================================================================
+[21:51:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 1/5  keda 1/5 
+  progress   : 12 of 20 runs finished | about 3 h 12 min left
+  doing now  : === 2026-12-07 21:37:20  [exp3] keda  bursty  run2/5
+  machine    : speed check 1.02x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 5.4 ms, max in flight 1585
+  load/temp  : load average 1.66 1.41 2.06, free memory 10412 MB 
+
+================================================================
+[21:56:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 1/5  keda 2/5 
+  progress   : 13 of 20 runs finished | about 2 h 48 min left
+  doing now  : === 2026-12-07 21:51:37  [exp3] cpu-hpa  bursty  run2/5
+  machine    : speed check 1.10x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1586
+  load/temp  : load average 0.70 0.89 1.65, free memory 10095 MB 
+
+================================================================
+[22:01:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 1/5  keda 2/5 
+  progress   : 13 of 20 runs finished | about 2 h 48 min left
+  doing now  : === 2026-12-07 21:51:37  [exp3] cpu-hpa  bursty  run2/5
+  machine    : speed check 1.10x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1586
+  load/temp  : load average 1.79 1.68 1.79, free memory 9061 MB 
+
+================================================================
+[22:06:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 1/5  keda 2/5 
+  progress   : 13 of 20 runs finished | about 2 h 48 min left
+  doing now  : === 2026-12-07 21:51:37  [exp3] cpu-hpa  bursty  run2/5
+  machine    : speed check 1.10x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 2.2 ms, max in flight 1586
+  load/temp  : load average 1.33 1.94 1.93, free memory 8955 MB 
+
+================================================================
+[22:11:17] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 2/5  keda 2/5 
+  progress   : 14 of 20 runs finished | about 2 h 24 min left
+  doing now  : === 2026-12-07 22:09:17  [exp3] keda  bursty  run3/5
+  machine    : speed check 0.73x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 2.0 ms, max in flight 1585
+  load/temp  : load average 0.83 1.10 1.54, free memory 10173 MB 
+
+================================================================
+[22:16:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 2/5  keda 2/5 
+  progress   : 14 of 20 runs finished | about 2 h 24 min left
+  doing now  : === 2026-12-07 22:09:17  [exp3] keda  bursty  run3/5
+  machine    : speed check 0.73x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 2.0 ms, max in flight 1585
+  load/temp  : load average 3.14 1.80 1.68, free memory 10058 MB 
+
+================================================================
+[22:21:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 2/5  keda 2/5 
+  progress   : 14 of 20 runs finished | about 2 h 24 min left
+  doing now  : === 2026-12-07 22:09:17  [exp3] keda  bursty  run3/5
+  machine    : speed check 0.73x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 2.0 ms, max in flight 1585
+  load/temp  : load average 0.95 1.60 1.66, free memory 10157 MB 
+
+================================================================
+[22:26:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 2/5  keda 3/5 
+  progress   : 15 of 20 runs finished | about 2 h 0 min left
+  doing now  : === 2026-12-07 22:23:44  [exp3] cpu-hpa  bursty  run3/5
+  machine    : speed check 0.73x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.8 ms, max in flight 1586
+  load/temp  : load average 0.52 0.99 1.38, free memory 9984 MB 
+
+================================================================
+[22:31:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 2/5  keda 3/5 
+  progress   : 15 of 20 runs finished | about 2 h 0 min left
+  doing now  : === 2026-12-07 22:23:44  [exp3] cpu-hpa  bursty  run3/5
+  machine    : speed check 1.01x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.8 ms, max in flight 1586
+  load/temp  : load average 0.80 0.98 1.26, free memory 10127 MB 
+
+================================================================
+[22:36:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 2/5  keda 3/5 
+  progress   : 15 of 20 runs finished | about 2 h 0 min left
+  doing now  : === 2026-12-07 22:23:44  [exp3] cpu-hpa  bursty  run3/5
+  machine    : speed check 1.01x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.8 ms, max in flight 1586
+  load/temp  : load average 3.05 2.21 1.72, free memory 9883 MB 
+
+================================================================
+[22:41:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 2/5  keda 3/5 
+  progress   : 15 of 20 runs finished | about 2 h 0 min left
+  doing now  : === 2026-12-07 22:23:44  [exp3] cpu-hpa  bursty  run3/5
+  machine    : speed check 1.01x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.8 ms, max in flight 1586
+  load/temp  : load average 1.28 3.36 2.54, free memory 9352 MB 
+
+================================================================
+[22:46:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 3/5  keda 3/5 
+  progress   : 16 of 20 runs finished | about 1 h 36 min left
+  doing now  : === 2026-12-07 22:44:24  [exp3] keda  bursty  run4/5
+  machine    : speed check 1.00x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 4.8 ms, max in flight 1586
+  load/temp  : load average 1.82 1.98 2.12, free memory 10584 MB 
+
+================================================================
+[22:51:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 3/5  keda 3/5 
+  progress   : 16 of 20 runs finished | about 1 h 36 min left
+  doing now  : === 2026-12-07 22:44:24  [exp3] keda  bursty  run4/5
+  machine    : speed check 1.00x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 4.8 ms, max in flight 1586
+  load/temp  : load average 1.81 1.66 1.91, free memory 10439 MB 
+
+================================================================
+[22:56:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 3/5  keda 3/5 
+  progress   : 16 of 20 runs finished | about 1 h 36 min left
+  doing now  : === 2026-12-07 22:44:24  [exp3] keda  bursty  run4/5
+  machine    : speed check 1.00x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 4.8 ms, max in flight 1586
+  load/temp  : load average 1.11 1.43 1.76, free memory 10662 MB 
+
+================================================================
+[23:01:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 3/5  keda 4/5 
+  progress   : 17 of 20 runs finished | about 1 h 12 min left
+  doing now  : === 2026-12-07 22:58:41  [exp3] cpu-hpa  bursty  run4/5
+  machine    : speed check 1.09x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1586
+  load/temp  : load average 0.64 1.22 1.61, free memory 10733 MB 
+
+================================================================
+[23:06:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 3/5  keda 4/5 
+  progress   : 17 of 20 runs finished | about 1 h 12 min left
+  doing now  : === 2026-12-07 22:58:41  [exp3] cpu-hpa  bursty  run4/5
+  machine    : speed check 1.09x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1586
+  load/temp  : load average 1.27 1.31 1.53, free memory 9366 MB 
+
+================================================================
+[23:11:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 3/5  keda 4/5 
+  progress   : 17 of 20 runs finished | about 1 h 12 min left
+  doing now  : === 2026-12-07 22:58:41  [exp3] cpu-hpa  bursty  run4/5
+  machine    : speed check 1.09x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 2.1 ms, max in flight 1586
+  load/temp  : load average 30.05 16.85 7.67, free memory 9117 MB 
+
+================================================================
+[23:16:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 3/5  keda 4/5 
+  progress   : 17 of 20 runs finished | about 1 h 12 min left
+  doing now  : === 2026-12-07 22:58:41  [exp3] cpu-hpa  bursty  run4/5
+  machine    : speed check 1.09x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 5.4 ms, max in flight 1584
+  load/temp  : load average 1.01 7.31 6.14, free memory 9748 MB 
+
+================================================================
+[23:21:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 4/5  keda 4/5 
+  progress   : 18 of 20 runs finished | about 0 h 48 min left
+  doing now  : === 2026-12-07 23:19:21  [exp3] keda  bursty  run5/5
+  machine    : speed check 0.98x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 5.4 ms, max in flight 1584
+  load/temp  : load average 0.32 2.81 4.49, free memory 10414 MB 
+
+================================================================
+[23:26:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 4/5  keda 4/5 
+  progress   : 18 of 20 runs finished | about 0 h 48 min left
+  doing now  : === 2026-12-07 23:19:21  [exp3] keda  bursty  run5/5
+  machine    : speed check 0.98x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 5.4 ms, max in flight 1584
+  load/temp  : load average 0.27 1.26 3.34, free memory 10412 MB 
+
+================================================================
+[23:31:18] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 4/5  keda 4/5 
+  progress   : 18 of 20 runs finished | about 0 h 48 min left
+  doing now  : === 2026-12-07 23:19:21  [exp3] keda  bursty  run5/5
+  machine    : speed check 0.98x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 5.4 ms, max in flight 1584
+  load/temp  : load average 0.19 0.86 2.62, free memory 10345 MB 
+
+================================================================
+[23:36:19] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 4/5  keda 5/5 
+  progress   : 19 of 20 runs finished | about 0 h 24 min left
+  doing now  : === 2026-12-07 23:33:49  [exp3] cpu-hpa  bursty  run5/5
+  machine    : speed check 0.98x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.5 ms, max in flight 1586
+  load/temp  : load average 0.56 0.91 2.16, free memory 10158 MB 
+
+================================================================
+[23:41:19] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 4/5  keda 5/5 
+  progress   : 19 of 20 runs finished | about 0 h 24 min left
+  doing now  : === 2026-12-07 23:33:49  [exp3] cpu-hpa  bursty  run5/5
+  machine    : speed check 0.84x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.5 ms, max in flight 1586
+  load/temp  : load average 1.83 1.07 1.84, free memory 10414 MB 
+
+================================================================
+[23:46:19] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 4/5  keda 5/5 
+  progress   : 19 of 20 runs finished | about 0 h 24 min left
+  doing now  : === 2026-12-07 23:33:49  [exp3] cpu-hpa  bursty  run5/5
+  machine    : speed check 0.84x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.5 ms, max in flight 1586
+  load/temp  : load average 2.14 2.15 2.12, free memory 9348 MB 
+
+================================================================
+[23:51:19] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 4/5  keda 5/5 
+  progress   : 19 of 20 runs finished | about 0 h 24 min left
+  doing now  : === 2026-12-07 23:33:49  [exp3] cpu-hpa  bursty  run5/5
+  machine    : speed check 0.84x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 1.5 ms, max in flight 1586
+  load/temp  : load average 5.93 6.98 4.49, free memory 9133 MB 
+
+================================================================
+[23:56:19] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : RUNNING
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 4/5  keda 5/5 
+  progress   : 19 of 20 runs finished | about 0 h 24 min left
+  doing now  : === 2026-12-07 23:33:49  [exp3] cpu-hpa  bursty  run5/5
+  machine    : speed check 0.84x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 7.3 ms, max in flight 1585
+  load/temp  : load average 0.78 3.34 3.63, free memory 10401 MB 
+
+================================================================
+[00:01:19] HEARTBEAT (open-loop experiment)
+================================================================
+  experiment : NOT running
+  open-loop 4C: cpu-hpa 5/5  keda 5/5 
+  open-loop 6C: cpu-hpa 5/5  keda 5/5 
+  progress   : 20 of 20 runs finished | about 0 h 0 min left
+  doing now  : === 2026-12-07 23:33:49  [exp3] cpu-hpa  bursty  run5/5
+  machine    : speed check 0.84x the reference (OK)
+  generator  : last run sent 57602 of 57602 planned requests, 0 dropped, schedule lag p99 7.3 ms, max in flight 1585
+  load/temp  : load average 0.18 1.39 2.70, free memory 10526 MB 
+
+================================================================
+[00:01:19] THE OPEN-LOOP EXPERIMENT FINISHED
+================================================================
+
+================================================================
+[00:01:19] COMPARING OPEN-LOOP WITH CLOSED-LOOP
+================================================================
+                                  n  policy_replicas  peak_median  undershoot_median  first_decision_s  slo_or_failed_median  failed_share_median  replica_min_median  ready_pods_spike2  started_per_pod  completed_per_pod
+amplitude_C scaler  arm                                                                                                                                                                                                     
+4.0         cpu-hpa closed-loop  10                5          8.0                0.0             88.72                  0.25                 0.00               74.50                5.0            15.99              16.08
+                    open-loop     5                5          8.0                0.0             47.87                  0.51                 0.41               79.44                8.0            12.00              10.25
+            keda    closed-loop  10                5          3.0                2.0             37.71                  0.36                 0.00               31.92                3.0            19.00              19.09
+                    open-loop     5                5          1.0                4.0            122.88                  0.92                 0.86               14.23                1.0            96.00               0.00
+6.0         cpu-hpa closed-loop  10                8          7.0                1.0             71.72                  0.30                 0.00               69.65                3.5            18.59              18.82
+                    open-loop     5                8         10.0                0.0             47.88                  0.72                 0.58              113.84               10.0            14.40              10.09
+            keda    closed-loop  10                8          3.0                5.0             35.72                  0.36                 0.00               31.83                3.0            18.94              19.15
+                    open-loop     5                8          1.0                7.0            127.88                  0.96                 0.93               14.23                1.0           144.00               2.21
+
+closed-loop vs open-loop (Mann-Whitney, Holm over all tests); * = p < 0.05
+ amplitude_C  scaler             metric  median_closed  median_open  p_holm sig
+         4.0 cpu-hpa      peak_replicas          8.000        8.000   0.744    
+         4.0 cpu-hpa         undershoot          0.000        0.000   1.000    
+         4.0 cpu-hpa slo_violation_rate          0.253        0.511   0.012   *
+         4.0 cpu-hpa    replica_minutes         74.504       79.438   0.298    
+         4.0 cpu-hpa    started_per_pod         15.987       12.000   0.101    
+         4.0    keda      peak_replicas          3.000        1.000   0.018   *
+         4.0    keda         undershoot          2.000        4.000   0.018   *
+         4.0    keda slo_violation_rate          0.364        0.921   0.012   *
+         4.0    keda    replica_minutes         31.918       14.234   0.012   *
+         4.0    keda    started_per_pod         19.001       96.000   0.020   *
+         6.0 cpu-hpa      peak_replicas          7.000       10.000   0.036   *
+         6.0 cpu-hpa         undershoot          1.000        0.000   0.216    
+         6.0 cpu-hpa slo_violation_rate          0.296        0.721   0.012   *
+         6.0 cpu-hpa    replica_minutes         69.654      113.841   0.012   *
+         6.0 cpu-hpa    started_per_pod         18.591       14.403   0.216    
+         6.0    keda      peak_replicas          3.000        1.000   0.012   *
+         6.0    keda         undershoot          5.000        7.000   0.012   *
+         6.0    keda slo_violation_rate          0.362        0.956   0.012   *
+         6.0    keda    replica_minutes         31.835       14.234   0.012   *
+         6.0    keda    started_per_pod         18.936      144.000   0.020   *
+
+wrote /home/iiitb/ml-inference-autoscaling/results/openloop_analysis/per_run_openloop.csv, openloop_summary.csv, openloop_tests.csv, fig_openloop.png
+KEDA at 4C: peak replicas closed-loop median 3.0, open-loop median 1.0 (policy-implied 5)
+KEDA at 6C: peak replicas closed-loop median 3.0, open-loop median 1.0 (policy-implied 8)
+
+How to read it: if KEDA's open-loop peak is clearly higher than its closed-loop peak and approaches the policy-implied number,
+the explanation (closed-loop clients flatten the request-rate signal) is supported. If the two are similar, it is not.
+
+================================================================
+[00:01:20] PUSHING TO GITHUB
+================================================================

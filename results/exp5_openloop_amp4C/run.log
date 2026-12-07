@@ -1,0 +1,241 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[keda bursty run1] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'pod CPU 301m is not idle']
+  waiting for clean start: ['pod CPU 301m is not idle']
+  waiting for clean start: ['pod CPU 301m is not idle']
+  waiting for clean start: ['pod CPU 301m is not idle']
+  waiting for clean start: ['pod CPU 301m is not idle']
+  platform gate OK: 9.0 ms = 1.00x reference
+[keda bursty run1] load started
+[keda bursty run1] load finished; waiting for replicas to return to 1
+[keda bursty run1] done: requests=40324 p50=10420ms p95=10949ms p99=10992ms failures=35807 peak=2 scale_down=1.8995733261108398
+PASSED
+
+================= 1 passed, 15 deselected in 920.46s (0:15:20) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[cpu-hpa bursty run1] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'pod CPU 500m is not idle', 'HPA current/desired = 1/3', 'HTTP check failed: timed out']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 500m is not idle', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 684m is not idle', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 684m is not idle', 'HPA current/desired = 3/3', 'HTTP check failed: timed out']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 684m is not idle', 'HPA current/desired = 3/3', 'HTTP check failed: timed out']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 684m is not idle', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 684m is not idle', 'HPA current/desired = 3/3', 'HTTP check failed: timed out']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 525m is not idle', 'HPA current/desired = 3/3', 'HTTP check failed: timed out']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 525m is not idle', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 525m is not idle', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'deployment readyReplicas != 1', 'HPA current/desired = 2/2']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 2', 'HPA current/desired = 2/1']
+  platform gate OK: 10.0 ms = 1.11x reference
+[cpu-hpa bursty run1] load started
+[cpu-hpa bursty run1] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run1] done: requests=40324 p50=2757ms p95=10872ms p99=10976ms failures=15865 peak=10 scale_down=331.913334608078
+PASSED
+
+================ 1 passed, 15 deselected in 1359.61s (0:22:39) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] 
+[keda bursty run2] precheck
+  platform gate OK: 9.1 ms = 1.01x reference
+[keda bursty run2] load started
+[keda bursty run2] load finished; waiting for replicas to return to 1
+[keda bursty run2] done: requests=40324 p50=10424ms p95=10945ms p99=10987ms failures=36004 peak=1 scale_down=1.8981988430023193
+PASSED
+
+================= 1 passed, 15 deselected in 867.57s (0:14:27) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run2] 
+[cpu-hpa bursty run2] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'pod CPU 501m is not idle', 'HPA current/desired = 1/3', 'HTTP check failed: timed out']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 501m is not idle', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 660m is not idle', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 660m is not idle', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 660m is not idle', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 660m is not idle', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'pod CPU 660m is not idle', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'HPA current/desired = 3/1']
+  waiting for clean start: ['HPA current/desired = 3/1']
+  platform gate OK: 6.6 ms = 0.73x reference
+[cpu-hpa bursty run2] load started
+[cpu-hpa bursty run2] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run2] done: requests=40324 p50=7191ms p95=10880ms p99=10974ms failures=17575 peak=8 scale_down=343.9280707836151
+PASSED
+
+================ 1 passed, 15 deselected in 1240.69s (0:20:40) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[keda bursty run3] precheck
+  platform gate OK: 6.6 ms = 0.73x reference
+[keda bursty run3] load started
+[keda bursty run3] load finished; waiting for replicas to return to 1
+[keda bursty run3] done: requests=40324 p50=10407ms p95=10947ms p99=10997ms failures=34686 peak=2 scale_down=1.8978159427642822
+PASSED
+
+================= 1 passed, 15 deselected in 856.51s (0:14:16) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[cpu-hpa bursty run3] precheck
+  waiting for clean start: ['pod CPU 112m is not idle']
+  waiting for clean start: ['pod CPU 112m is not idle']
+  waiting for clean start: ['pod CPU 112m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  waiting for clean start: ['pod CPU 78m is not idle']
+  platform gate OK: 7.7 ms = 0.85x reference
+[cpu-hpa bursty run3] load started
+[cpu-hpa bursty run3] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run3] done: requests=40324 p50=1332ms p95=10877ms p99=10973ms failures=16432 peak=8 scale_down=287.91918563842773
+PASSED
+
+================ 1 passed, 15 deselected in 1059.30s (0:17:39) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run4] 
+[keda bursty run4] precheck
+  platform gate OK: 8.7 ms = 0.96x reference
+[keda bursty run4] load started
+[keda bursty run4] load finished; waiting for replicas to return to 1
+[keda bursty run4] done: requests=40324 p50=10356ms p95=10939ms p99=10992ms failures=34212 peak=1 scale_down=1.9007272720336914
+PASSED
+
+================= 1 passed, 15 deselected in 857.05s (0:14:17) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run4] 
+[cpu-hpa bursty run4] precheck
+  waiting for clean start: ['pod CPU 135m is not idle']
+  waiting for clean start: ['pod CPU 135m is not idle']
+  waiting for clean start: ['pod CPU 135m is not idle']
+  waiting for clean start: ['pod CPU 82m is not idle']
+  waiting for clean start: ['pod CPU 82m is not idle']
+  waiting for clean start: ['pod CPU 82m is not idle']
+  waiting for clean start: ['pod CPU 82m is not idle']
+  waiting for clean start: ['pod CPU 82m is not idle']
+  waiting for clean start: ['pod CPU 82m is not idle']
+  platform gate OK: 10.1 ms = 1.13x reference
+[cpu-hpa bursty run4] load started
+[cpu-hpa bursty run4] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run4] done: requests=40324 p50=678ms p95=10879ms p99=10974ms failures=17052 peak=8 scale_down=287.9140889644623
+PASSED
+
+================ 1 passed, 15 deselected in 1059.74s (0:17:39) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run5] 
+[keda bursty run5] precheck
+  platform gate OK: 8.9 ms = 0.99x reference
+[keda bursty run5] load started
+[keda bursty run5] load finished; waiting for replicas to return to 1
+[keda bursty run5] done: requests=40324 p50=10343ms p95=10936ms p99=10989ms failures=33965 peak=1 scale_down=3.8986291885375977
+PASSED
+
+================= 1 passed, 15 deselected in 857.24s (0:14:17) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run5] 
+[cpu-hpa bursty run5] precheck
+  waiting for clean start: ['pod CPU 135m is not idle']
+  waiting for clean start: ['pod CPU 135m is not idle']
+  waiting for clean start: ['pod CPU 135m is not idle']
+  waiting for clean start: ['pod CPU 76m is not idle']
+  waiting for clean start: ['pod CPU 76m is not idle']
+  waiting for clean start: ['pod CPU 76m is not idle']
+  waiting for clean start: ['pod CPU 76m is not idle']
+  waiting for clean start: ['pod CPU 76m is not idle']
+  waiting for clean start: ['pod CPU 76m is not idle']
+  platform gate OK: 10.0 ms = 1.11x reference
+[cpu-hpa bursty run5] load started
+[cpu-hpa bursty run5] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run5] done: requests=40324 p50=137ms p95=10870ms p99=10974ms failures=15630 peak=10 scale_down=303.9143850803375
+PASSED
+
+================ 1 passed, 15 deselected in 1075.79s (0:17:55) =================

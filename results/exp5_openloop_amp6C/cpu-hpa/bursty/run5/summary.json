@@ -1,0 +1,63 @@
+{
+  "requests": 57602,
+  "failures": 34748,
+  "failure_rate": 0.6032429429533697,
+  "avg_ms": 7236.976344571369,
+  "p50_ms": 10182.349999999999,
+  "p95_ms": 10921.095,
+  "p99_ms": 10987.7,
+  "max_ms": 11041.2,
+  "throughput_rps": 68.57967962837367,
+  "slo_violation_rate": 0.7886878927815006,
+  "load_duration_s": 839.9280998706818,
+  "scale_response_s_per_step": [
+    49.87538456916809,
+    109.89924812316895
+  ],
+  "scale_response_steps": [
+    {
+      "step_start_s": 120,
+      "window_end_s": 480,
+      "baseline_desired": 1,
+      "scaled_up": true
+    },
+    {
+      "step_start_s": 480,
+      "window_end_s": 840,
+      "baseline_desired": 9,
+      "scaled_up": true
+    }
+  ],
+  "steps_total": 2,
+  "steps_scaled_up": 2,
+  "scale_response_mean_s": 79.88731634616852,
+  "scale_response_definition": "seconds from the start of a load step (spike onset) to the first rise of the HPA desired replica count above its value at that moment, counted only if it occurs before the next step; mean over the steps in which it occurred",
+  "peak_replicas": 10,
+  "peak_pods": 10,
+  "time_to_peak_s_per_step": [
+    245.88488721847534,
+    125.90008687973022
+  ],
+  "time_to_peak_s": 185.89248704910278,
+  "time_to_peak_definition": "seconds from the start of each load step to the first moment the replica count reached its maximum inside that step's window; mean over steps",
+  "scale_down_s": 411.93273162841797,
+  "direction_changes": 1,
+  "replica_minutes": 113.84078298012416,
+  "cpu_ms_per_request": 24.9739855409873,
+  "failures_near_pod_removal": 2014,
+  "inflight_server_over_client": 0.05152054542278292,
+  "cpu_util_pct_mean": 91.9552380952381,
+  "cpu_util_pct_max": 195.33333333333334,
+  "mem_mi_per_pod_mean": 227.0925396825397,
+  "mem_mi_per_pod_max": 487.0,
+  "inflight_mean": 26.07857142857143,
+  "inflight_max": 597.0,
+  "inflight_p95": 172.0,
+  "users_peak": 144,
+  "pod_startup_mean_s": 6.777777777777778,
+  "pod_startup_max_s": 11.0,
+  "per_spike_peak_pods": [
+    9,
+    10
+  ]
+}

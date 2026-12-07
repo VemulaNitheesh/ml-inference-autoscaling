@@ -102,8 +102,11 @@ if LOAD_MODEL == "controlled":
     NORMAL = {"users": users_for(MULT["normal"]), "spawn": max(1, users_for(MULT["normal"]) // 10),
               "seconds": int(os.environ.get("NORMAL_SECONDS", "480"))}
     BURST = {"base": users_for(MULT["bursty_base"]), "spike": users_for(MULT["bursty_spike"]),
-             "lead": 180, "spike_s": int(os.environ.get("SPIKE_SECONDS", "180")), "gap": 240,
-             "spikes": 3, "tail": 240, "spawn": 50}
+             "lead": int(os.environ.get("BURST_LEAD_S", "180")),
+             "spike_s": int(os.environ.get("SPIKE_SECONDS", "180")),
+             "gap": int(os.environ.get("BURST_GAP_S", "240")),
+             "spikes": int(os.environ.get("BURST_SPIKES", "3")),
+             "tail": int(os.environ.get("BURST_TAIL_S", "240")), "spawn": 50}
     HEAVY = {"users": users_for(MULT["heavy"]), "ramp_s": 180, "hold_s": 420, "step_s": 10, "spawn": 50}
 else:  # saturation: absolute user counts, no think time (see load/locustfile.py, USER_RPS=0)
     SAT = int(os.environ.get("SAT_USERS", "40"))
@@ -586,7 +589,26 @@ def heavy_stages():
     return stages
 
 
+def run_openloop(load, run_dir):
+    """Open-loop alternative to Locust: the same stages, but requests are sent at a fixed rate (1 user = 1 req/s)."""
+    if load == "normal":
+        stages = [(NORMAL["seconds"], NORMAL["users"])]
+    else:
+        stages = burst_stages() if load == "bursty" else heavy_stages()
+    cmd = [sys.executable, str(ROOT / "load" / "openloop.py"), "--url", service_url(),
+           "--payload", str(ROOT / "load" / "payload.json"), "--stages", json.dumps(stages),
+           "--out", str(run_dir / "requests.csv"), "--stats", str(run_dir / "openloop_stats.json"),
+           "--timeout", os.environ.get("OPENLOOP_TIMEOUT_S", "10"),
+           "--max-inflight", os.environ.get("OPENLOOP_MAX_INFLIGHT", "2000")]
+    with open(run_dir / "openloop.stdout", "w") as out:
+        proc = subprocess.run(cmd, stdout=out, stderr=subprocess.STDOUT, timeout=stages[-1][0] + 300)
+    assert proc.returncode == 0, f"open-loop generator exited with {proc.returncode}; see {run_dir / 'openloop.stdout'}"
+    return cmd
+
+
 def run_locust(load, run_dir):
+    if os.environ.get("LOADGEN", "locust") == "openloop":
+        return run_openloop(load, run_dir)
     (run_dir / "request_logger.py").write_text(REQUEST_LOGGER)
     files = [ROOT / "load" / "locustfile.py", run_dir / "request_logger.py"]
     extra = []
@@ -771,6 +793,43 @@ def activate_scaler():
 CASES = [(load, run) for load in LOADS for run in range(1, RUNS + 1)]
  
  
+GATE_FACTOR = float(os.environ.get("GATE_FACTOR", "1.5"))
+GATE_WAIT_S = int(os.environ.get("GATE_WAIT_S", "1200"))   # how long to wait for the platform to recover
+GATE_POLL_S = int(os.environ.get("GATE_POLL_S", "60"))
+
+
+def gate_check(run_dir):
+    """Do not start a run unless the platform is still in the state the targets were calibrated for.
+
+    Probes the idle single replica (scripts/platform_probe.py) and compares it with the reference stored right
+    after calibration. While out of range it waits; after GATE_WAIT_S it writes results/<exp>/GATE_FAILED (which
+    makes scripts/run_experiment.sh stop) and fails, so no hours are spent on runs that cannot be compared.
+    """
+    if os.environ.get("SKIP_GATE") == "1":
+        return None
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import platform_probe as P
+    ref = P.load_reference(ROOT / "results" / "probe_reference.json")
+    if not ref:
+        pytest.fail("no platform reference: run `python scripts/platform_probe.py --set-reference` right after "
+                    "calibration (or SKIP_GATE=1 to disable the gate)")
+    attempts, deadline = [], time.time() + GATE_WAIT_S
+    while True:
+        res = P.gate(service_url(), ref, GATE_FACTOR)
+        attempts.append(res)
+        (run_dir / "platform_gate.json").write_text(json.dumps({"attempts": attempts, "passed": res["ok"]}, indent=2))
+        if res["ok"]:
+            print(f"  platform gate OK: {res['probe_ms']:.1f} ms = {res['ratio']:.2f}x reference")
+            return res
+        msg = (f"platform not in calibrated state: probe {res['probe_ms']:.1f} ms = {res['ratio']:.2f}x the reference "
+               f"{res['reference_ms']:.1f} ms (allowed {1 / GATE_FACTOR:.2f}x-{GATE_FACTOR:.2f}x)")
+        if time.time() >= deadline:
+            (RESULTS.parent / "GATE_FAILED").write_text(msg + f"\nwaited {GATE_WAIT_S} s\n")
+            pytest.fail(msg)
+        print(f"  platform gate: {msg}; waiting {GATE_POLL_S} s")
+        time.sleep(GATE_POLL_S)
+
+
 @pytest.mark.usefixtures("activate_scaler")
 @pytest.mark.parametrize("load,run", CASES, ids=[f"{l}-run{r}" for l, r in CASES])
 def test_run(load, run):
@@ -783,6 +842,7 @@ def test_run(load, run):
  
     print(f"\n[{SCALER} {load} run{run}] precheck")
     precheck()
+    gate_result = gate_check(run_dir)
     (run_dir / "deployment.yaml").write_text(sh("kubectl", "get", "deployment", DEPLOYMENT, "-o", "yaml"))
     if HPA_NAME:
         (run_dir / "hpa.yaml").write_text(sh("kubectl", "get", "hpa", HPA_NAME, "-o", "yaml"))
@@ -807,8 +867,8 @@ def test_run(load, run):
         "scaler": SCALER, "hpa_name": HPA_NAME, "load": load, "run": run, "slo_ms": SLO_MS,
         "experiment": EXPERIMENT, "C_RPS": C_RPS, "multiples_of_C": MULT, "load_model": LOAD_MODEL,
         "targets": TARGETS, "max_replicas": MAX_REPLICAS, "static_replicas": STATIC_REPLICAS,
-        "target_url": service_url(), "generator_host": platform.node(),
-        "user_rps": os.environ.get("USER_RPS", "1"),
+        "platform_gate": gate_result, "target_url": service_url(), "generator_host": platform.node(),
+        "user_rps": os.environ.get("USER_RPS", "1"), "load_generator": os.environ.get("LOADGEN", "locust"),
         "normal": NORMAL, "bursty": BURST, "heavy": HEAVY, "sample_interval_s": SAMPLE_S,
         "locust_started_epoch": started, "locust_finished_epoch": finished,
         "settled_epoch": settled, "locust_cmd": cmd, "expected": EXPECTED,
