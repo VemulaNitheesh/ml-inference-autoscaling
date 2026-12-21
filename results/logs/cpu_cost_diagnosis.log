@@ -1,0 +1,11 @@
+
+=== variant A: current (exec probe)
+    idle 15 m per pod | CPU per request: 5.4 ms with 1 pod, 5.3 ms with 4 pods | p95 12 / 12 ms | success 1.000 / 1.000
+
+=== variant B: httpGet probe
+    idle 25 m per pod | CPU per request: 3.1 ms with 1 pod, 3.5 ms with 4 pods | p95 11 / 12 ms | success 1.000 / 1.000
+
+=== variant C: httpGet probe + 1 BLAS thread
+    idle 38 m per pod | CPU per request: 0.1 ms with 1 pod, 9.3 ms with 4 pods | p95 12 / 11 ms | success 1.000 / 1.000
+
+RESULT: adopted variant B (httpGet probe). CPU per request with 4 pods: 5.3 ms -> 3.5 ms; idle CPU per pod: 15 m -> 25 m.

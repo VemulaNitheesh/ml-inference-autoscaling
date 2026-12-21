@@ -1,0 +1,535 @@
+
+================================================================
+[18:33:23] v3 EXPERIMENT. What will happen (about 1.5 to 2 days, almost all unattended)
+================================================================
+   Answers the reviewer's points: recalibrated targets, a measured capacity, a lower baseline, a KEDA-CPU arm, measured
+   "replicas needed", and open-loop load. Your earlier results stay in their folders (calibration saved in results/archive_v2).
+   1. patch the harness and check the tools                                   (~2 min)
+   2. check the machine and cluster, close apps, clean up                     (~10 min)
+   3. find why CPU per request rose (probe / threads) and fix it              (~25 min)
+   4. recalibrate one pod until the SLO really breaks; derive targets         (~1 h 15 min)
+   5. machine speed reference, stability check, cold start                    (~30 min)
+   6. measure the replicas each spike needs (static replicas)                 (~40 min)
+   7. closed-loop runs:  2 4 x C, 3 scalers, 10 runs per case     (~24 h)
+   8. open-loop runs:    2 4 x C, 3 scalers, 5 runs per case       (~12 h)   [skipped if STAGES=closed]
+   9. analysis and push to GitHub                                              (~5 min)
+   Stages selected: closed open. You see a status line every 5 minutes. Keep the laptop plugged in with the lid open.
+
+================================================================
+[18:33:23] STEP 1/9: preparing the tools
+================================================================
+harness already supports LOADGEN=openloop: nothing to do
+patched tests/test_scaler_runs.py
+patched scripts/derive_targets.py
+patched scripts/analyze_stats.py
+patched scripts/make_figures.py
+ok: v3 patch complete
+  [ OK ]  tools ready
+
+================================================================
+[18:33:25] STEP 2/9: checking the machine, closing apps, cleaning up
+================================================================
+
+================================================================
+[18:33:25] CHECKING THE MACHINE AND THE CLUSTER
+================================================================
+  [ OK ]  python packages installed
+  [ OK ]  disk space: 88 GB free
+  [ OK ]  memory available: 13340 MB
+  [ OK ]  power: charger connected (or not detectable)
+  [FAIL]  CPU is in power-save mode
+          FIX: sudo cpupower frequency-set -g performance   (then run this again)
+  [ OK ]  kubectl found
+  [ OK ]  minikube found
+  [ OK ]  curl found
+  [WARN]  minikube is not running - starting it (a few minutes)
+  [ OK ]  minikube started
+  [ OK ]  kubectl points at minikube
+  [ OK ]  cluster has 8 CPUs
+  [WARN]  metrics-server not answering - enabling it
+  [FAIL]  metrics-server still not working
+          FIX: minikube addons enable metrics-server; wait 2 minutes; kubectl top nodes
+  [ OK ]  KEDA is installed
+  [ OK ]  Prometheus pod is running
+  [ OK ]  ServiceMonitor present
+[18:34:31] starting the Prometheus port-forward (localhost:9090)
+  [ OK ]  Prometheus reachable on localhost:9090
+  [ OK ]  deployment ml-inference is ready
+  [ OK ]  service answers at http://192.168.49.2:30080
+  [ OK ]  /predict works
+  [ OK ]  request counter (inference_requests_total) is exported
+  [ OK ]  git remote configured (results can be pushed)
+
+2 check(s) FAILED. Run the FIX command shown under each [FAIL] line, then run this again.
+
+STOP: fix the [FAIL] items above (the FIX line shows the command), then run this again
+
+================================================================
+[18:35:38] v3 EXPERIMENT. What will happen (about 1.5 to 2 days, almost all unattended)
+================================================================
+   Answers the reviewer's points: recalibrated targets, a measured capacity, a lower baseline, a KEDA-CPU arm, measured
+   "replicas needed", and open-loop load. Your earlier results stay in their folders (calibration saved in results/archive_v2).
+   1. patch the harness and check the tools                                   (~2 min)
+   2. check the machine and cluster, close apps, clean up                     (~10 min)
+   3. find why CPU per request rose (probe / threads) and fix it              (~25 min)
+   4. recalibrate one pod until the SLO really breaks; derive targets         (~1 h 15 min)
+   5. machine speed reference, stability check, cold start                    (~30 min)
+   6. measure the replicas each spike needs (static replicas)                 (~40 min)
+   7. closed-loop runs:  2 4 x C, 3 scalers, 10 runs per case     (~24 h)
+   8. open-loop runs:    2 4 x C, 3 scalers, 5 runs per case       (~12 h)   [skipped if STAGES=closed]
+   9. analysis and push to GitHub                                              (~5 min)
+   Stages selected: closed open. You see a status line every 5 minutes. Keep the laptop plugged in with the lid open.
+
+================================================================
+[18:35:38] STEP 1/9: preparing the tools
+================================================================
+harness already supports LOADGEN=openloop: nothing to do
+harness: already supports keda-cpu
+derive_targets: already updated
+ok: v3 patch complete
+  [ OK ]  tools ready
+
+================================================================
+[18:35:40] STEP 2/9: checking the machine, closing apps, cleaning up
+================================================================
+
+================================================================
+[18:35:40] CHECKING THE MACHINE AND THE CLUSTER
+================================================================
+  [ OK ]  python packages installed
+  [ OK ]  disk space: 90 GB free
+  [ OK ]  memory available: 11904 MB
+  [ OK ]  power: charger connected (or not detectable)
+  [ OK ]  CPU governor: performance
+  [ OK ]  kubectl found
+  [ OK ]  minikube found
+  [ OK ]  curl found
+  [ OK ]  minikube is running
+  [ OK ]  kubectl points at minikube
+  [ OK ]  cluster has 8 CPUs
+  [ OK ]  metrics-server works (kubectl top)
+  [ OK ]  KEDA is installed
+  [ OK ]  Prometheus pod is running
+  [ OK ]  ServiceMonitor present
+  [ OK ]  Prometheus reachable on localhost:9090
+  [ OK ]  deployment ml-inference is ready
+  [ OK ]  service answers at http://192.168.49.2:30080
+  [ OK ]  /predict works
+  [ OK ]  request counter (inference_requests_total) is exported
+  [ OK ]  git remote configured (results can be pushed)
+
+ALL CHECKS PASSED
+[18:35:42] service address: http://192.168.49.2:30080
+  [ OK ]  no heavy desktop apps are running
+horizontalpodautoscaler.autoscaling "ml-inference-cpu" deleted from default namespace
+deployment.apps/ml-inference scaled
+deployment "ml-inference" successfully rolled out
+  [ OK ]  cluster is clean; earlier calibration archived in results/archive_v2
+
+================================================================
+[18:35:55] STEP 3/9: why does CPU per request rise? (about 25 min)
+================================================================
+
+=== variant A: current (exec probe)
+Traceback (most recent call last):
+  File "/home/iiitb/ml-inference-autoscaling/scripts/diagnose_cpu_cost.py", line 175, in <module>
+    main()
+  File "/home/iiitb/ml-inference-autoscaling/scripts/diagnose_cpu_cost.py", line 145, in main
+    one = drive(RATE, 1)
+          ^^^^^^^^^^^^^^
+  File "/home/iiitb/ml-inference-autoscaling/scripts/diagnose_cpu_cost.py", line 132, in drive
+    ts, lat, ok = H.read_requests(out.parent)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/iiitb/ml-inference-autoscaling/tests/test_scaler_runs.py", line 334, in read_requests
+    with open(Path(run_dir) / "requests.csv") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpzazmb4tx/requests.csv'
+
+STOP: the diagnosis failed (see results/logs/cpu_cost_diagnosis.log). Check that metrics-server works: kubectl top pods
+
+================================================================
+[18:51:21] v3 EXPERIMENT. What will happen (about 1.5 to 2 days, almost all unattended)
+================================================================
+   Answers the reviewer's points: recalibrated targets, a measured capacity, a lower baseline, a KEDA-CPU arm, measured
+   "replicas needed", and open-loop load. Your earlier results stay in their folders (calibration saved in results/archive_v2).
+   1. patch the harness and check the tools                                   (~2 min)
+   2. check the machine and cluster, close apps, clean up                     (~10 min)
+   3. find why CPU per request rose (probe / threads) and fix it              (~25 min)
+   4. recalibrate one pod until the SLO really breaks; derive targets         (~1 h 15 min)
+   5. machine speed reference, stability check, cold start                    (~30 min)
+   6. measure the replicas each spike needs (static replicas)                 (~40 min)
+   7. closed-loop runs:  2 4 x C, 3 scalers, 10 runs per case     (~24 h)
+   8. open-loop runs:    2 4 x C, 3 scalers, 5 runs per case       (~12 h)   [skipped if STAGES=closed]
+   9. analysis and push to GitHub                                              (~5 min)
+   Stages selected: closed open. You see a status line every 5 minutes. Keep the laptop plugged in with the lid open.
+
+================================================================
+[18:51:21] STEP 1/9: preparing the tools
+================================================================
+harness already supports LOADGEN=openloop: nothing to do
+harness: already supports keda-cpu
+derive_targets: already updated
+ok: v3 patch complete
+  [ OK ]  tools ready
+
+================================================================
+[18:51:23] STEP 2/9: checking the machine, closing apps, cleaning up
+================================================================
+
+================================================================
+[18:51:23] CHECKING THE MACHINE AND THE CLUSTER
+================================================================
+  [ OK ]  python packages installed
+  [ OK ]  disk space: 90 GB free
+  [ OK ]  memory available: 9782 MB
+  [ OK ]  power: charger connected (or not detectable)
+  [ OK ]  CPU governor: performance
+  [ OK ]  kubectl found
+  [ OK ]  minikube found
+  [ OK ]  curl found
+  [ OK ]  minikube is running
+  [ OK ]  kubectl points at minikube
+  [ OK ]  cluster has 8 CPUs
+  [ OK ]  metrics-server works (kubectl top)
+  [ OK ]  KEDA is installed
+  [ OK ]  Prometheus pod is running
+  [ OK ]  ServiceMonitor present
+  [ OK ]  Prometheus reachable on localhost:9090
+  [ OK ]  deployment ml-inference is ready
+  [ OK ]  service answers at http://192.168.49.2:30080
+  [ OK ]  /predict works
+  [ OK ]  request counter (inference_requests_total) is exported
+  [ OK ]  git remote configured (results can be pushed)
+
+ALL CHECKS PASSED
+[18:51:25] service address: http://192.168.49.2:30080
+  Apps running that can slow the experiment: firefox
+  They will be closed politely. UNSAVED WORK IN THEM IS LOST, and this includes your browser (and any chat open in it).
+  Close them now? [y/N]   [ OK ]  closed: firefox
+deployment.apps/ml-inference scaled
+deployment "ml-inference" successfully rolled out
+  [ OK ]  cluster is clean; earlier calibration archived in results/archive_v2
+
+================================================================
+[18:52:55] STEP 3/9: why does CPU per request rise? (about 25 min)
+================================================================
+
+=== variant A: current (exec probe)
+[18:57:55] ... still running: cpu cost diagnosis (5 min so far). Last output: === variant A: current (exec probe)
+    idle 15 m per pod | CPU per request: 5.4 ms with 1 pod, 5.3 ms with 4 pods | p95 12 / 12 ms | success 1.000 / 1.000
+
+=== variant B: httpGet probe
+[19:02:56] ... still running: cpu cost diagnosis (10 min so far). Last output: === variant B: httpGet probe
+    idle 25 m per pod | CPU per request: 3.1 ms with 1 pod, 3.5 ms with 4 pods | p95 11 / 12 ms | success 1.000 / 1.000
+
+=== variant C: httpGet probe + 1 BLAS thread
+[19:07:56] ... still running: cpu cost diagnosis (15 min so far). Last output: === variant C: httpGet probe + 1 BLAS thread
+    idle 38 m per pod | CPU per request: 0.1 ms with 1 pod, 9.3 ms with 4 pods | p95 12 / 11 ms | success 1.000 / 1.000
+
+RESULT: adopted variant B (httpGet probe). CPU per request with 4 pods: 5.3 ms -> 3.5 ms; idle CPU per pod: 15 m -> 25 m.
+
+================================================================
+[19:09:51] STEP 4/9: recalibration until the SLO really breaks, then targets (about 1 h 15 min)
+================================================================
+  WARNING: the load generator appears to run on the same host as the cluster
+{
+  "load_generator_host": {
+    "hostname": "nitheeshvemula",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "kernel": "7.0.0-44-generic",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz",
+    "logical_cores": 8,
+    "memory_gib": 15.4,
+    "cpu_governor": "performance",
+    "python": "3.12.3",
+    "locust": "locust 2.47.0 from /home/iiitb/ml-inference-autoscaling/.venv/lib/python3.12/site-packages/locust (Python 3.12.3)"
+  },
+  "target_url": "http://192.168.49.2:30080",
+  "load_generator_shares_host_with_cluster": true
+}
+nodes: [('minikube', '8', '16117624Ki')]
+
+=== calibration pass 1/3 (45 steps x 30s)
+[19:14:53] ... still running: calibration (5 min so far). Last output: === calibration pass 1/3 (45 steps x 30s)
+[19:19:54] ... still running: calibration (10 min so far). Last output: === calibration pass 1/3 (45 steps x 30s)
+[19:24:54] ... still running: calibration (15 min so far). Last output: === calibration pass 1/3 (45 steps x 30s)
+[19:29:54] ... still running: calibration (20 min so far). Last output: === calibration pass 1/3 (45 steps x 30s)
+ users     rps    p50     p95   fail  cpu%req   gauge
+     2     2.0     22      23    0.0     10.8     0.0
+     4     4.0     25      31    0.0     11.8     0.0
+     6     6.0     31      79    0.0     13.2     2.0
+     8     8.0     70     104    0.0     20.4     4.0
+    10    10.0    105     158    0.0     30.0   5.857
+    12    12.0    151     196    0.0     37.9   7.429
+    14    14.0    195     248    0.0     48.4     9.0
+    16    16.0    229     289    0.0     57.5   8.857
+    18    18.0    261     347    0.0     69.6   9.571
+    20    20.0    273     379    0.0     80.4   7.286
+    22    22.0    307     394    0.0     94.8   7.571
+    24    24.0    200     299    0.0    101.0   6.571
+    26    26.0    216     342    0.0    109.2   5.429
+    28    28.0    241     368    0.0    109.7   5.714
+    30    30.0    273     414    0.0    110.4   5.143
+    32    32.0    242     399    0.0    117.4   4.286
+    34    34.0    241     373    0.0    126.8   4.714
+    36    36.0    269     401    0.0    127.7   5.429
+    38    38.0    276     418    0.0    128.8   5.143
+    40    40.0    277     456    0.0    135.3     6.0
+    42    42.0    300     474    0.0    144.0   2.857  <-- C
+    44    44.0    315     518    0.0    150.2   4.857
+    46    46.0    361     557    0.0    158.4   5.429
+    48    48.0    385     614    0.0    166.8   4.857
+    50    50.0    655     874    0.0    178.0  16.286
+    52   48.55   1049    1198    0.0    186.2  26.857
+    54    49.5   1095    1261    0.0    197.2  30.857
+    56    48.1   1142    1337    0.0    198.6    27.0
+    58    48.0   1197    1403    0.0    200.4    36.0
+    60    49.7   1243    1444    0.0    200.4    18.0
+    62   48.45   1270    1494    0.0    200.4  25.857
+    64    48.3   1304    1517    0.0    200.2  26.286
+    66   49.95   1347    1597    0.0    200.0  35.571
+    68    49.2   1394    1629    0.0    200.0  32.571
+    70    49.5   1444    1684    0.0    200.0  40.429
+    72   48.95   1486    1748    0.0    200.2  30.286
+    74    49.4   1500    1742    0.0    200.4  28.571
+    76   48.95   1538    1751    0.0    200.2  24.571
+    78    48.7   1605    1917    0.0    200.0  32.286
+    80   48.95   1614    1890    0.0    200.2  41.857
+    82    48.7   1656    1904    0.0    200.4  31.571
+    84    49.9   1706    1941    0.0    200.2  34.714
+    86   30.45   3002    3250    0.0    200.0  70.571
+    88   28.35   3099    3299    0.0    200.2    88.0
+    90    24.9   3196    3379    0.0    200.4  89.714
+  pass 1: C=42.0 req/s, CPU at C=140% of request, gauge at C=4.4285
+
+=== calibration pass 2/3 (45 steps x 30s)
+[19:34:55] ... still running: calibration (25 min so far). Last output: === calibration pass 2/3 (45 steps x 30s)
+[19:39:55] ... still running: calibration (30 min so far). Last output: === calibration pass 2/3 (45 steps x 30s)
+[19:44:55] ... still running: calibration (35 min so far). Last output: === calibration pass 2/3 (45 steps x 30s)
+[19:49:56] ... still running: calibration (40 min so far). Last output: === calibration pass 2/3 (45 steps x 30s)
+[19:54:56] ... still running: calibration (45 min so far). Last output: === calibration pass 2/3 (45 steps x 30s)
+ users     rps    p50     p95   fail  cpu%req   gauge
+     2     2.0     21      23    0.0      0.8     0.0
+     4     4.0     23      30    0.0      4.7     0.0
+     6     6.0     29      87    0.0     14.4     0.0
+     8     8.0     84     126    0.0     19.4     0.0
+    10    10.0    123     190    0.0     32.0     0.0
+    12    12.0    177     247    0.0     38.9     0.0
+    14    14.0    235     281    0.0     56.0     0.0
+    16    16.0    303     363    0.0     63.7     0.0
+    18    18.0    361     481    0.0     82.8     3.0
+    20    20.0    399     459    0.0     92.3  11.286  <-- C
+    22    22.0    463     535    0.0    116.0  15.286
+    24    24.0    511     575    0.0    121.8  17.571
+    26    26.0    551     632    0.0    136.4  19.429
+    28    28.0    613     683    0.0    143.6  21.571
+    30    30.0    657     750    0.0    161.6  24.286
+    32   28.45   1113    1233    0.0    169.4    32.0
+    34   28.65   1194    1309    0.0    188.8  33.857
+    36   28.35   1276    1432    0.0    192.0    36.0
+    38   26.65   1403    1752    0.0    200.0  37.571
+    40    28.7   1404    1572    0.0    200.1  39.429
+    42    28.3   1493    1662    0.0    200.4  41.429
+    44   28.25   1550    1758    0.0    200.3    44.0
+    46    28.6   1611    1804    0.0    200.0  45.429
+    48   28.15   1700    1901    0.0    200.1  47.857
+    50   28.35   1774    1978    0.0    200.4    50.0
+    52    28.3   1823    2044    0.0    200.4  51.714
+    54   28.35   1903    2178    0.0    200.4  53.714
+    56   28.05   1972    2259    0.0    200.3  55.429
+    58   28.25   2065    2292    0.0    200.0    58.0
+    60   28.35   2109    2308    0.0    200.0    60.0
+    62    28.3   2196    2396    0.0    200.0    62.0
+    64   28.35   2281    2488    0.0    200.1  63.571
+    66    28.1   2320    2552    0.0    200.4  65.714
+    68    28.2   2412    2611    0.0    200.3    68.0
+    70    28.3   2483    2681    0.0    200.0  69.429
+    72    27.9   2571    2792    0.0    200.1  71.714
+    74   28.35   2606    2823    0.0    200.4    74.0
+    76   28.05   2700    2903    0.0    200.3    76.0
+    78   28.05   2791    2982    0.0    200.0    78.0
+    80   28.15   2852    3051    0.0    200.1    80.0
+    82   28.35   2905    3104    0.0    200.4    82.0
+    84    28.1   2996    3189    0.0    200.4  83.143
+    86    28.0   3056    3273    0.0    200.4  85.714
+    88    28.1   3116    3328    0.0    200.3    88.0
+    90    24.9   3185    3383    0.0    200.0  89.429
+  pass 2: C=20.0 req/s, CPU at C=88% of request, gauge at C=7.143
+
+=== calibration pass 3/3 (45 steps x 30s)
+[19:59:56] ... still running: calibration (50 min so far). Last output: === calibration pass 3/3 (45 steps x 30s)
+[20:04:57] ... still running: calibration (55 min so far). Last output: === calibration pass 3/3 (45 steps x 30s)
+[20:09:57] ... still running: calibration (60 min so far). Last output: === calibration pass 3/3 (45 steps x 30s)
+[20:14:57] ... still running: calibration (65 min so far). Last output: === calibration pass 3/3 (45 steps x 30s)
+[20:19:58] ... still running: calibration (70 min so far). Last output: === calibration pass 3/3 (45 steps x 30s)
+ users     rps    p50     p95   fail  cpu%req   gauge
+     2     2.0     21      22    0.0      0.8     0.0
+     4     4.0     22      30    0.0      5.8     0.0
+     6     6.0     25      83    0.0     12.4     0.0
+     8     8.0     81     155    0.0     20.5     0.0
+    10    10.0    143     179    0.0     31.2     0.0
+    12    12.0    201     263    0.0     40.6     0.0
+    14    14.0    243     331    0.0     53.2     0.0
+    16    16.0    301     367    0.0     65.0     0.0
+    18    18.0    359     435    0.0     80.8     0.0
+    20    20.0    394     464    0.0     91.9     0.0  <-- C
+    22    22.0    447     513    0.0    106.8   9.286
+    24    24.0    512     572    0.0    117.3  15.857
+    26    26.0    548     632    0.0    131.2  18.714
+    28    28.0    610     683    0.0    143.7  20.857
+    30    30.0    671     761    0.0    160.4  24.286
+    32   28.65   1103    1218    0.0    172.9    32.0
+    34    28.7   1193    1306    0.0    189.6    34.0
+    36   28.65   1278    1393    0.0    194.2    36.0
+    38   28.25   1328    1497    0.0    200.4    38.0
+    40    28.7   1402    1571    0.0    200.2    40.0
+    42    28.2   1490    1676    0.0    200.0    42.0
+    44   28.55   1540    1708    0.0    200.2  43.857
+    46   28.45   1604    1810    0.0    200.4    46.0
+    48    28.4   1696    1893    0.0    200.2    48.0
+    50   27.95   1784    1988    0.0    200.0  49.714
+    52   28.15   1869    2033    0.0    200.0  51.714
+    54    28.4   1894    2111    0.0    200.0    54.0
+    56   28.45   1991    2191    0.0    200.2    56.0
+    58    28.4   2074    2262    0.0    200.4    58.0
+    60   28.25   2113    2317    0.0    200.4  59.714
+    62   28.25   2202    2404    0.0    200.4    62.0
+    64   28.25   2252    2462    0.0    200.4    64.0
+    66    28.5   2316    2573    0.0    200.4    66.0
+    68    28.3   2402    2599    0.0    200.2    68.0
+    70    28.5   2484    2633    0.0    200.0    70.0
+    72   28.25   2521    2749    0.0    200.0    72.0
+    74   28.15   2613    2805    0.0    200.0    74.0
+    76    28.5   2688    2902    0.0    200.2    76.0
+    78    28.2   2781    2973    0.0    200.4  77.429
+    80    28.5   2805    2995    0.0    200.2  79.857
+    82   28.15   2907    3098    0.0    200.0  81.714
+    84    28.2   2989    3169    0.0    200.0  83.714
+    86    28.5   3027    3202    0.0    200.0  85.714
+    88   28.25   3107    3304    0.0    200.2  87.714
+    90    23.3   3308    3894    0.0    200.4    90.0
+  pass 3: C=20.0 req/s, CPU at C=86% of request, gauge at C=0.0
+
+C = 20.0 req/s per pod (passes: [42.0, 20.0, 20.0]), CPU at C = 88% of request, gauge at C = 4.43
+Saved results/calibration.json. Next: python scripts/derive_targets.py
+measured capacity C = 20.0 req/s per pod; the sweep went up to 90 users
+Measured capacity: 20.0 req/s per pod
+CPU target: 65%
+  note: CPU target = measured pod CPU at the request-rate target (16.0 req/s): 66.2% of request
+Request-rate target: 16.0 req/s per pod
+Maximum replicas: 10
+Generated manifests in k8s/generated/
+
+================================================================
+[20:20:48] STEP 5/9: machine speed reference, stability, cold start (about 30 min)
+================================================================
+  reference probe 1/5: 9.2 ms
+  reference probe 2/5: 9.1 ms
+  reference probe 3/5: 9.1 ms
+  reference probe 4/5: 9.1 ms
+  reference probe 5/5: 9.1 ms
+reference = 9.1 ms per request (spread 1%)
+reference 9.1 ms | burn 16 req/s for 180 s, then probe; 20 min
+warm-up: 60 s of load before measuring (a cold pod right after the reset is slower; not counted)
+  warm-up probe 9.0 ms = 0.98x the reference (not counted)
+  t=  3.1 min  probe    9.1 ms  ratio 1.00x  burn errors 0
+[20:27:24] ... still running: stability check (5 min so far). Last output:   t=  3.1 min  probe    9.1 ms  ratio 1.00x  burn errors 0
+  t=  6.2 min  probe    9.1 ms  ratio 0.99x  burn errors 0
+[20:32:24] ... still running: stability check (10 min so far). Last output:   t=  6.2 min  probe    9.1 ms  ratio 0.99x  burn errors 0
+  t=  9.3 min  probe    9.3 ms  ratio 1.02x  burn errors 0
+  t= 12.4 min  probe    9.1 ms  ratio 1.00x  burn errors 0
+[20:37:25] ... still running: stability check (15 min so far). Last output:   t= 12.4 min  probe    9.1 ms  ratio 1.00x  burn errors 0
+  t= 15.5 min  probe    9.1 ms  ratio 1.00x  burn errors 0
+[20:42:25] ... still running: stability check (20 min so far). Last output:   t= 15.5 min  probe    9.1 ms  ratio 1.00x  burn errors 0
+  t= 18.6 min  probe    8.9 ms  ratio 0.98x  burn errors 0
+  t= 21.7 min  probe    9.4 ms  ratio 1.02x  burn errors 0
+
+probes: 7  worst ratio 1.02x  trend (last third / first third) 1.00
+VERDICT: STABLE - safe to start the experiment
+  rep  1: scheduling_s=1.0  total_cold_start_s=6.0  python_boot_s=1.1  model_load_s=1.4  readiness_wait_s=2.5
+  rep  2: scheduling_s=1.0  total_cold_start_s=6.0  python_boot_s=1.1  model_load_s=1.5  readiness_wait_s=2.4
+  rep  3: scheduling_s=1.0  total_cold_start_s=6.0  python_boot_s=1.2  model_load_s=1.3  readiness_wait_s=2.5
+  rep  4: scheduling_s=1.0  total_cold_start_s=6.0  python_boot_s=1.2  model_load_s=1.4  readiness_wait_s=2.4
+  rep  5: scheduling_s=1.0  total_cold_start_s=6.0  python_boot_s=1.3  model_load_s=1.3  readiness_wait_s=2.4
+  rep  6: scheduling_s=0.0  total_cold_start_s=5.0  python_boot_s=1.3  model_load_s=1.4  readiness_wait_s=2.3
+  rep  7: scheduling_s=0.0  total_cold_start_s=6.0  python_boot_s=1.4  model_load_s=1.3  readiness_wait_s=3.3
+  rep  8: scheduling_s=0.0  total_cold_start_s=6.0  python_boot_s=1.5  model_load_s=1.4  readiness_wait_s=3.1
+  rep  9: scheduling_s=0.0  total_cold_start_s=6.0  python_boot_s=1.7  model_load_s=1.3  readiness_wait_s=3.0
+  rep 10: scheduling_s=1.0  total_cold_start_s=6.0  python_boot_s=0.8  model_load_s=1.4  readiness_wait_s=2.8
+  rep 11: scheduling_s=1.0  total_cold_start_s=6.0  python_boot_s=1.0  model_load_s=1.4  readiness_wait_s=2.6
+  rep 12: scheduling_s=1.0  total_cold_start_s=6.0  python_boot_s=1.2  model_load_s=1.3  readiness_wait_s=2.4
+  rep 13: scheduling_s=0.0  total_cold_start_s=5.0  python_boot_s=1.4  model_load_s=1.3  readiness_wait_s=2.3
+  rep 14: scheduling_s=1.0  total_cold_start_s=7.0  python_boot_s=1.7  model_load_s=1.3  readiness_wait_s=3.0
+  rep 15: scheduling_s=1.0  total_cold_start_s=6.0  python_boot_s=1.3  model_load_s=1.4  readiness_wait_s=2.3
+
+15 cold starts (seconds): median [min-max]
+  scheduling_s           1.0  [0.0-1.0]
+  python_boot_s          1.3  [0.8-1.7]
+  model_load_s           1.4  [1.3-1.5]
+  readiness_wait_s       2.5  [2.3-3.3]
+  total_cold_start_s     6.0  [5.0-7.0]
+wrote /home/iiitb/ml-inference-autoscaling/results/cold_start/cold_start.csv
+
+================================================================
+[20:49:59] STEP 6/9: how many replicas does each spike really need? (about 40 min)
+================================================================
+
+=== 2C = 40 users (calibrated capacity 20.0 req/s per pod)
+  2C (40 users), 1 replicas: p95 1563 ms, failures 0.0, throughput 28.8/s -> fail
+[20:54:59] ... still running: needed replicas (5 min so far). Last output:   2C (40 users), 1 replicas: p95 1563 ms, failures 0.0, throughput 28.8/s -> fail
+  2C (40 users), 2 replicas: p95 817 ms, failures 0.0, throughput 40.0/s -> fail
+[20:59:59] ... still running: needed replicas (10 min so far). Last output:   2C (40 users), 2 replicas: p95 817 ms, failures 0.0, throughput 40.0/s -> fail
+  2C (40 users), 3 replicas: p95 546 ms, failures 0.0, throughput 40.0/s -> fail
+[21:05:00] ... still running: needed replicas (15 min so far). Last output:   2C (40 users), 3 replicas: p95 546 ms, failures 0.0, throughput 40.0/s -> fail
+  2C (40 users), 4 replicas: p95 437 ms, failures 0.0, throughput 40.0/s -> PASS
+[21:10:00] ... still running: needed replicas (20 min so far). Last output:   2C (40 users), 4 replicas: p95 437 ms, failures 0.0, throughput 40.0/s -> PASS
+  2C (40 users), 4 replicas: p95 440 ms, failures 0.0, throughput 40.0/s -> PASS
+  replicas needed at 2C: 4
+
+=== 4C = 80 users (calibrated capacity 20.0 req/s per pod)
+[21:15:00] ... still running: needed replicas (25 min so far). Last output: === 4C = 80 users (calibrated capacity 20.0 req/s per pod)
+  4C (80 users), 3 replicas: p95 2038 ms, failures 0.0, throughput 61.8/s -> fail
+[21:20:01] ... still running: needed replicas (30 min so far). Last output:   4C (80 users), 3 replicas: p95 2038 ms, failures 0.0, throughput 61.8/s -> fail
+  4C (80 users), 4 replicas: p95 303 ms, failures 0.0, throughput 79.9/s -> PASS
+[21:25:01] ... still running: needed replicas (35 min so far). Last output:   4C (80 users), 4 replicas: p95 303 ms, failures 0.0, throughput 79.9/s -> PASS
+  4C (80 users), 4 replicas: p95 1209 ms, failures 0.0, throughput 77.8/s -> fail
+[21:30:01] ... still running: needed replicas (40 min so far). Last output:   4C (80 users), 4 replicas: p95 1209 ms, failures 0.0, throughput 77.8/s -> fail
+  4C (80 users), 5 replicas: p95 735 ms, failures 0.0, throughput 80.0/s -> fail
+[21:35:02] ... still running: needed replicas (45 min so far). Last output:   4C (80 users), 5 replicas: p95 735 ms, failures 0.0, throughput 80.0/s -> fail
+  4C (80 users), 6 replicas: p95 841 ms, failures 0.0, throughput 80.0/s -> fail
+[21:40:02] ... still running: needed replicas (50 min so far). Last output:   4C (80 users), 6 replicas: p95 841 ms, failures 0.0, throughput 80.0/s -> fail
+  4C (80 users), 7 replicas: p95 775 ms, failures 0.0, throughput 80.1/s -> fail
+  4C (80 users), 8 replicas: p95 757 ms, failures 0.0, throughput 80.1/s -> fail
+[21:45:03] ... still running: needed replicas (55 min so far). Last output:   4C (80 users), 8 replicas: p95 757 ms, failures 0.0, throughput 80.1/s -> fail
+  4C (80 users), 9 replicas: p95 606 ms, failures 0.0, throughput 80.2/s -> fail
+[21:50:03] ... still running: needed replicas (60 min so far). Last output:   4C (80 users), 9 replicas: p95 606 ms, failures 0.0, throughput 80.2/s -> fail
+  4C (80 users), 10 replicas: p95 532 ms, failures 0.0, throughput 80.1/s -> fail
+  replicas needed at 4C: more than 10
+
+Saved results/v3/needed_replicas.json
+  capacity C = 20.0 req/s per pod | request-rate target 16.0 req/s | CPU target 65%
+  2C = 40 users: measured replicas needed = 4
+  4C = 80 users: measured replicas needed = >10
+
+================================================================
+[21:53:11] STEP 7/9: starting the runs in the background
+================================================================
+  [ OK ]  experiment started (pid 145169); it keeps running even if you close this window
+  [ OK ]  progress pushes to GitHub are on (every 60 min when new runs are finished; log: results/logs/push_progress_v3.log)
+[21:53:14] if you close this window: run   bash scripts/start_v3.sh   again to watch it, or   bash scripts/status_v3.sh   for a snapshot
+
+================================================================
+[21:53:14] STEP 8/9 and 9/9: watching; the analysis and the push happen automatically at the end
+================================================================
+
+================================================================
+[21:53:14] HEARTBEAT (v3 experiment)
+================================================================
+  experiment : RUNNING
+  closed 2C: cpu-hpa 0/10  keda 0/10  keda-cpu 0/10 
+  closed 4C: cpu-hpa 0/10  keda 0/10  keda-cpu 0/10 
+  open 2C: cpu-hpa 0/5  keda 0/5  keda-cpu 0/5 
+  open 4C: cpu-hpa 0/5  keda 0/5  keda-cpu 0/5 
+  progress   : 0 of 90 runs finished | about 36 h 0 min left
+  doing now  : === warm-up: keda
+  load/temp  : load average 0.51 0.55 1.15, free memory 11466 MB 

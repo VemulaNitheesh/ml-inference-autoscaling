@@ -1,0 +1,38 @@
+{
+  "rate_per_pod_req_s": 16.0,
+  "variants": {
+    "A": {
+      "name": "current (exec probe)",
+      "idle_m_per_pod": 15.0,
+      "cost1_ms": 5.4375,
+      "cost4_ms": 5.28125,
+      "p95_1_ms": 11.509999999999991,
+      "p95_4_ms": 12.4,
+      "success_1": 1.0,
+      "success_4": 1.0
+    },
+    "B": {
+      "name": "httpGet probe",
+      "idle_m_per_pod": 25.0,
+      "cost1_ms": 3.0625,
+      "cost4_ms": 3.46875,
+      "p95_1_ms": 11.2,
+      "p95_4_ms": 11.6,
+      "success_1": 1.0,
+      "success_4": 1.0
+    },
+    "C": {
+      "name": "httpGet probe + 1 BLAS thread",
+      "idle_m_per_pod": 38.0,
+      "cost1_ms": 0.125,
+      "cost4_ms": 9.34375,
+      "p95_1_ms": 11.7,
+      "p95_4_ms": 11.4,
+      "success_1": 1.0,
+      "success_4": 1.0
+    }
+  },
+  "adopted": "B",
+  "adopt_rule": "lowest 4-pod CPU per request, only if at least 8% below variant A",
+  "measured_at": "2026-12-21T19:09:51"
+}

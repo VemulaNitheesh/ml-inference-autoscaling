@@ -1,11 +1,18 @@
 {
-  "C_RPS": 24.0,
+  "C_RPS": 20.0,
   "target_fraction": 0.8,
   "max_replicas": 10,
   "window": "1m",
-  "cpu_pct_at_C": 86.1,
-  "cpu_target_pct": 70,
-  "request_rate_target": 19.2,
-  "request_rate_threshold_str": "19.2",
-  "notes": []
+  "cpu_pct_at_C": 87.55,
+  "cpu_target_pct": 65,
+  "request_rate_target": 16.0,
+  "request_rate_threshold_str": "16",
+  "notes": [
+    "CPU target = measured pod CPU at the request-rate target (16.0 req/s): 66.2% of request"
+  ],
+  "cpu_model": {
+    "passes": 3,
+    "intercept_pct": -16.96,
+    "slope_pct_per_rps": 5.198181818181818
+  }
 }

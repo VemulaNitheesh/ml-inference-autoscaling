@@ -17,8 +17,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-LABEL = {"cpu-hpa": "HPA (CPU)", "hpa-inflight": "HPA (in-flight)", "keda": "KEDA (in-flight)"}
-COLOR = {"cpu-hpa": "#4C72B0", "hpa-inflight": "#DD8452", "keda": "#55A868"}
+LABEL = {"cpu-hpa": "HPA (CPU)", "hpa-inflight": "HPA (in-flight)", "keda": "KEDA (request rate)", "keda-cpu": "KEDA (CPU)"}
+COLOR = {"cpu-hpa": "#4C72B0", "hpa-inflight": "#DD8452", "keda": "#55A868", "keda-cpu": "#8172B3"}
 LOAD_ORDER = ["normal", "bursty", "heavy"]
 SLO_MS = 500
 METRICS = ["p50_ms", "p95_ms", "p99_ms", "slo_violation_rate", "failure_rate", "throughput_rps",

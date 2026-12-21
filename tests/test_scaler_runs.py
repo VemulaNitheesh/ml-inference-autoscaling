@@ -42,12 +42,13 @@ SCALER_SETTINGS = {
     "cpu-hpa": {"hpa": "ml-inference-cpu", "manifest": GENERATED / "hpa-cpu.yaml"},
     "hpa-inflight": {"hpa": "ml-inference-inflight", "manifest": GENERATED / "hpa-inflight.yaml"},
     "keda": {"hpa": "ml-inference-keda", "manifest": GENERATED / "scaledobject-keda.yaml"},
+    "keda-cpu": {"hpa": "ml-inference-keda-cpu", "manifest": GENERATED / "scaledobject-keda-cpu.yaml"},
     "static": {"hpa": None, "manifest": None},   # fixed replica count: noise-floor control
 }
 if SCALER not in SCALER_SETTINGS:
     raise SystemExit(f"SCALER must be one of {list(SCALER_SETTINGS)}, got {SCALER!r}")
 HPA_NAME = os.environ.get("HPA_NAME", SCALER_SETTINGS[SCALER]["hpa"])
-SCALEDOBJECT_NAME = os.environ.get("SCALEDOBJECT_NAME", "ml-inference-keda")
+SCALEDOBJECT_NAME = os.environ.get("SCALEDOBJECT_NAME", "ml-inference-keda-cpu" if SCALER == "keda-cpu" else "ml-inference-keda")
 PROM_URL = os.environ.get("PROM_URL", "http://localhost:9090")  # needed for the in-flight total
 DEPLOYMENT = "ml-inference"
 LABEL = "app=ml-inference"
@@ -353,6 +354,10 @@ def check_targets(spec):
             v = metric_number(m["external"]["target"].get("averageValue"))
             if v is None or abs(v - TARGETS["request_rate_target"]) > 1e-6:
                 out.append(f"KEDA HPA target is {v}, expected {TARGETS['request_rate_target']}")
+        if SCALER == "keda-cpu" and m.get("type") == "Resource":
+            v = m["resource"]["target"].get("averageUtilization")
+            if v != TARGETS["cpu_target_pct"]:
+                out.append(f"KEDA CPU target is {v}%, expected {TARGETS['cpu_target_pct']}%")
     return out
 
 
@@ -386,7 +391,7 @@ def check_cluster():
         else:
             problems += check_targets(spec)
 
-    if SCALER == "keda":
+    if SCALER in ("keda", "keda-cpu"):
         so = kube_json("get", "scaledobject", SCALEDOBJECT_NAME)
         if not so:
             problems.append(f"ScaledObject {SCALEDOBJECT_NAME} not found")
@@ -394,14 +399,18 @@ def check_cluster():
             conditions = {c["type"]: c["status"] for c in so.get("status", {}).get("conditions", [])}
             if conditions.get("Ready") != "True":
                 problems.append(f"ScaledObject is not Ready: {conditions}")
-            trig = next((t for t in so.get("spec", {}).get("triggers", []) if t.get("type") == "prometheus"), None)
+            want = "cpu" if SCALER == "keda-cpu" else "prometheus"
+            trig = next((t for t in so.get("spec", {}).get("triggers", []) if t.get("type") == want), None)
             if not trig:
-                problems.append("ScaledObject has no Prometheus trigger")
-            elif TARGETS and trig.get("metadata", {}).get("threshold") != TARGETS["request_rate_threshold_str"]:
+                problems.append(f"ScaledObject has no {want} trigger")
+            elif SCALER == "keda" and TARGETS and trig.get("metadata", {}).get("threshold") != TARGETS["request_rate_threshold_str"]:
                 problems.append(f"KEDA threshold is {trig.get('metadata', {}).get('threshold')}, "
-                                f"expected {TARGETS["request_rate_threshold_str"]}")
-        if not [m for m in spec.get("metrics", []) if m.get("type") == "External"]:
-            problems.append("KEDA HPA has no External metric")
+                                f"expected {TARGETS['request_rate_threshold_str']}")
+            elif SCALER == "keda-cpu" and TARGETS and str(trig.get("metadata", {}).get("value")) != str(TARGETS["cpu_target_pct"]):
+                problems.append(f"KEDA CPU value is {trig.get('metadata', {}).get('value')}, expected {TARGETS['cpu_target_pct']}")
+        wanted_type = "Resource" if SCALER == "keda-cpu" else "External"
+        if not [m for m in spec.get("metrics", []) if m.get("type") == wanted_type]:
+            problems.append(f"KEDA HPA has no {wanted_type} metric")
 
     if SCALER == "hpa-inflight":
         raw = sh("kubectl", "get", "--raw",
@@ -773,7 +782,8 @@ def activate_scaler():
         return
     for name in ("ml-inference-cpu", "ml-inference-inflight"):
         sh("kubectl", "delete", "hpa", name, "--ignore-not-found")
-    sh("kubectl", "delete", "scaledobject", SCALEDOBJECT_NAME, "--ignore-not-found")  # also removes KEDA's HPA
+    for _so in ("ml-inference-keda", "ml-inference-keda-cpu"):   # also removes KEDA's HPA
+        sh("kubectl", "delete", "scaledobject", _so, "--ignore-not-found")
     sh("kubectl", "scale", "deployment", DEPLOYMENT, f"--replicas={STATIC_REPLICAS if SCALER == 'static' else 1}")
     sh("kubectl", "rollout", "status", f"deployment/{DEPLOYMENT}", "--timeout=300s", timeout=330)
     if SCALER == "static":

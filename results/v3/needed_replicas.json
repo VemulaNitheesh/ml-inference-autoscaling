@@ -1,0 +1,120 @@
+{
+  "C_RPS": 20.0,
+  "slo_ms": 500,
+  "seconds": 180,
+  "rule": "p95 <= 500 ms, no failure, throughput >= 85% of users, passed twice",
+  "amps": {
+    "2": {
+      "users": 40,
+      "needed": 4,
+      "tests": [
+        {
+          "p95_ms": 1563,
+          "fail_rate": 0.0,
+          "rps": 28.8,
+          "passed": false,
+          "k": 1
+        },
+        {
+          "p95_ms": 817,
+          "fail_rate": 0.0,
+          "rps": 40.0,
+          "passed": false,
+          "k": 2
+        },
+        {
+          "p95_ms": 546,
+          "fail_rate": 0.0,
+          "rps": 40.0,
+          "passed": false,
+          "k": 3
+        },
+        {
+          "p95_ms": 437,
+          "fail_rate": 0.0,
+          "rps": 40.0,
+          "passed": true,
+          "k": 4
+        },
+        {
+          "p95_ms": 440,
+          "fail_rate": 0.0,
+          "rps": 40.0,
+          "passed": true,
+          "k": 4,
+          "confirm": true
+        }
+      ]
+    },
+    "4": {
+      "users": 80,
+      "needed": ">10",
+      "tests": [
+        {
+          "p95_ms": 2038,
+          "fail_rate": 0.0,
+          "rps": 61.8,
+          "passed": false,
+          "k": 3
+        },
+        {
+          "p95_ms": 303,
+          "fail_rate": 0.0,
+          "rps": 79.9,
+          "passed": true,
+          "k": 4
+        },
+        {
+          "p95_ms": 1209,
+          "fail_rate": 0.0,
+          "rps": 77.8,
+          "passed": false,
+          "k": 4,
+          "confirm": true
+        },
+        {
+          "p95_ms": 735,
+          "fail_rate": 0.0,
+          "rps": 80.0,
+          "passed": false,
+          "k": 5
+        },
+        {
+          "p95_ms": 841,
+          "fail_rate": 0.0,
+          "rps": 80.0,
+          "passed": false,
+          "k": 6
+        },
+        {
+          "p95_ms": 775,
+          "fail_rate": 0.0,
+          "rps": 80.1,
+          "passed": false,
+          "k": 7
+        },
+        {
+          "p95_ms": 757,
+          "fail_rate": 0.0,
+          "rps": 80.1,
+          "passed": false,
+          "k": 8
+        },
+        {
+          "p95_ms": 606,
+          "fail_rate": 0.0,
+          "rps": 80.2,
+          "passed": false,
+          "k": 9
+        },
+        {
+          "p95_ms": 532,
+          "fail_rate": 0.0,
+          "rps": 80.1,
+          "passed": false,
+          "k": 10
+        }
+      ]
+    }
+  }
+}

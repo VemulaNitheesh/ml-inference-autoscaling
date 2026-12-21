@@ -26,8 +26,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-SCALERS = ["cpu-hpa", "hpa-inflight", "keda"]
-LABEL = {"cpu-hpa": "HPA (CPU)", "hpa-inflight": "HPA (in-flight)", "keda": "KEDA", "static": "static"}
+SCALERS = ["cpu-hpa", "hpa-inflight", "keda", "keda-cpu"]
+LABEL = {"cpu-hpa": "HPA (CPU)", "hpa-inflight": "HPA (in-flight)", "keda": "KEDA", "keda-cpu": "KEDA (CPU)", "static": "static"}
 METRICS = ["p95_ms", "p99_ms", "slo_violation_rate", "failure_rate", "replica_minutes",
            "scale_response_mean_s", "time_to_peak_s", "scale_down_s", "peak_replicas",
            "cpu_ms_per_request", "throughput_rps"]

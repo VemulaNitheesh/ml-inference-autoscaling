@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-inference
+  labels:
+    app: ml-inference
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ml-inference
+  template:
+    metadata:
+      labels:
+        app: ml-inference
+    spec:
+      # Give kube-proxy time to drop the endpoint before the process stops, and let in-flight
+      # requests finish; without this, scale-in under load produces 'connection refused' errors.
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: ml-inference
+          image: ml-inference:v3
+          imagePullPolicy: Never
+          env:
+            # Synthetic CPU work per request (50 x 256x256 matrix-vector products, see inference-app/cpu_workload.py).
+            - name: CPU_WORKLOAD_ITERATIONS
+              value: "50"
+            - name: CPU_WORKLOAD_MATRIX_SIZE
+              value: "256"
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "10"]
+          ports:
+            - name: http
+              containerPort: 8000
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import json,sys,urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)); sys.exit(0 if d.get('status')=='healthy' else 1)"
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3

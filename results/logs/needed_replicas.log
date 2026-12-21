@@ -1,0 +1,22 @@
+
+=== 2C = 40 users (calibrated capacity 20.0 req/s per pod)
+  2C (40 users), 1 replicas: p95 1563 ms, failures 0.0, throughput 28.8/s -> fail
+  2C (40 users), 2 replicas: p95 817 ms, failures 0.0, throughput 40.0/s -> fail
+  2C (40 users), 3 replicas: p95 546 ms, failures 0.0, throughput 40.0/s -> fail
+  2C (40 users), 4 replicas: p95 437 ms, failures 0.0, throughput 40.0/s -> PASS
+  2C (40 users), 4 replicas: p95 440 ms, failures 0.0, throughput 40.0/s -> PASS
+  replicas needed at 2C: 4
+
+=== 4C = 80 users (calibrated capacity 20.0 req/s per pod)
+  4C (80 users), 3 replicas: p95 2038 ms, failures 0.0, throughput 61.8/s -> fail
+  4C (80 users), 4 replicas: p95 303 ms, failures 0.0, throughput 79.9/s -> PASS
+  4C (80 users), 4 replicas: p95 1209 ms, failures 0.0, throughput 77.8/s -> fail
+  4C (80 users), 5 replicas: p95 735 ms, failures 0.0, throughput 80.0/s -> fail
+  4C (80 users), 6 replicas: p95 841 ms, failures 0.0, throughput 80.0/s -> fail
+  4C (80 users), 7 replicas: p95 775 ms, failures 0.0, throughput 80.1/s -> fail
+  4C (80 users), 8 replicas: p95 757 ms, failures 0.0, throughput 80.1/s -> fail
+  4C (80 users), 9 replicas: p95 606 ms, failures 0.0, throughput 80.2/s -> fail
+  4C (80 users), 10 replicas: p95 532 ms, failures 0.0, throughput 80.1/s -> fail
+  replicas needed at 4C: more than 10
+
+Saved results/v3/needed_replicas.json

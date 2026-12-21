@@ -39,4 +39,4 @@ spec:
         serverAddress: http://prom-kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
         metricName: inference_requests_per_second
         query: 'sum(rate(inference_requests_total{job="ml-inference"}[1m]))'
-        threshold: "19.2"
+        threshold: "16"
