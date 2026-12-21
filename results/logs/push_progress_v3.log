@@ -1,1 +1,194 @@
 [2026-12-21 21:53:14] push round
+[main 47a7161] v3 progress: progress   : 0 of 90 runs finished | about 36 h 0 min left
+ 217 files changed, 336706 insertions(+), 29900 deletions(-)
+ create mode 100644 k8s/generated/scaledobject-keda-cpu.yaml
+ create mode 100644 k8s/templates/scaledobject-keda-cpu.yaml.tpl
+ create mode 100644 results/.state/v3_archived
+ create mode 100644 results/.state/v3_calibrated
+ create mode 100644 results/.state/v3_coldstart
+ create mode 100644 results/.state/v3_diagnosed
+ create mode 100644 results/.state/v3_needed
+ create mode 100644 results/.state/v3_reference
+ create mode 100644 results/.state/v3_stable
+ create mode 100644 results/.v3.pid
+ create mode 100644 results/.v3_config
+ create mode 100644 results/.v3_push.pid
+ create mode 100644 results/archive_v2/calibration.json
+ create mode 100644 results/archive_v2/calibration/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/archive_v2/calibration/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/archive_v2/calibration/locust.log
+ create mode 100644 results/archive_v2/calibration/locust.stdout
+ create mode 100644 results/archive_v2/calibration/pass1/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/archive_v2/calibration/pass1/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/archive_v2/calibration/pass1/locust.log
+ create mode 100644 results/archive_v2/calibration/pass1/locust.stdout
+ create mode 100644 results/archive_v2/calibration/pass1/request_logger.py
+ create mode 100644 results/archive_v2/calibration/pass1/requests.csv
+ create mode 100644 results/archive_v2/calibration/pass1/shape.py
+ create mode 100644 results/archive_v2/calibration/pass1/table.json
+ create mode 100644 results/archive_v2/calibration/pass2/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/archive_v2/calibration/pass2/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/archive_v2/calibration/pass2/locust.log
+ create mode 100644 results/archive_v2/calibration/pass2/locust.stdout
+ create mode 100644 results/archive_v2/calibration/pass2/request_logger.py
+ create mode 100644 results/archive_v2/calibration/pass2/requests.csv
+ create mode 100644 results/archive_v2/calibration/pass2/shape.py
+ create mode 100644 results/archive_v2/calibration/pass2/table.json
+ create mode 100644 results/archive_v2/calibration/pass3/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/archive_v2/calibration/pass3/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/archive_v2/calibration/pass3/locust.log
+ create mode 100644 results/archive_v2/calibration/pass3/locust.stdout
+ create mode 100644 results/archive_v2/calibration/pass3/request_logger.py
+ create mode 100644 results/archive_v2/calibration/pass3/requests.csv
+ create mode 100644 results/archive_v2/calibration/pass3/shape.py
+ create mode 100644 results/archive_v2/calibration/pass3/table.json
+ create mode 100644 results/archive_v2/calibration/request_logger.py
+ create mode 100644 results/archive_v2/calibration/requests.csv
+ create mode 100644 results/archive_v2/calibration/shape.py
+ create mode 100644 results/archive_v2/cold_start/cold_start.csv
+ create mode 100644 results/archive_v2/deployment.yaml
+ create mode 100644 results/archive_v2/environment.json
+ create mode 100644 results/archive_v2/k8s_generated/.gitkeep
+ create mode 100644 results/archive_v2/k8s_generated/hpa-cpu.yaml
+ create mode 100644 results/archive_v2/k8s_generated/hpa-inflight.yaml
+ create mode 100644 results/archive_v2/k8s_generated/prometheus-adapter-values.yaml
+ create mode 100644 results/archive_v2/k8s_generated/scaledobject-keda.yaml
+ create mode 100644 results/archive_v2/probe_reference.json
+ create mode 100644 results/archive_v2/targets.json
+ create mode 100644 results/calibration_before_v3.json
+ create mode 100644 results/exp6_v3_closed_amp2C/environment.json
+ create mode 100644 results/logs/cpu_cost_diagnosis.log
+ create mode 100644 results/logs/needed_replicas.log
+ create mode 100644 results/logs/push_progress_v3.log
+ create mode 100644 results/logs/start_v3.log
+ create mode 100644 results/v3.log
+ create mode 100644 results/v3/cpu_cost_diagnosis.json
+ create mode 100644 results/v3/needed/amp2C_k1_t1/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp2C_k1_t1/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp2C_k1_t1/locust.log
+ create mode 100644 results/v3/needed/amp2C_k1_t1/locust.stdout
+ create mode 100644 results/v3/needed/amp2C_k1_t1/request_logger.py
+ create mode 100644 results/v3/needed/amp2C_k1_t1/requests.csv
+ create mode 100644 results/v3/needed/amp2C_k1_t1/shape.py
+ create mode 100644 results/v3/needed/amp2C_k2_t2/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp2C_k2_t2/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp2C_k2_t2/locust.log
+ create mode 100644 results/v3/needed/amp2C_k2_t2/locust.stdout
+ create mode 100644 results/v3/needed/amp2C_k2_t2/request_logger.py
+ create mode 100644 results/v3/needed/amp2C_k2_t2/requests.csv
+ create mode 100644 results/v3/needed/amp2C_k2_t2/shape.py
+ create mode 100644 results/v3/needed/amp2C_k3_t3/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp2C_k3_t3/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp2C_k3_t3/locust.log
+ create mode 100644 results/v3/needed/amp2C_k3_t3/locust.stdout
+ create mode 100644 results/v3/needed/amp2C_k3_t3/request_logger.py
+ create mode 100644 results/v3/needed/amp2C_k3_t3/requests.csv
+ create mode 100644 results/v3/needed/amp2C_k3_t3/shape.py
+ create mode 100644 results/v3/needed/amp2C_k4_t4/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp2C_k4_t4/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp2C_k4_t4/locust.log
+ create mode 100644 results/v3/needed/amp2C_k4_t4/locust.stdout
+ create mode 100644 results/v3/needed/amp2C_k4_t4/request_logger.py
+ create mode 100644 results/v3/needed/amp2C_k4_t4/requests.csv
+ create mode 100644 results/v3/needed/amp2C_k4_t4/shape.py
+ create mode 100644 results/v3/needed/amp2C_k4_t5/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp2C_k4_t5/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp2C_k4_t5/locust.log
+ create mode 100644 results/v3/needed/amp2C_k4_t5/locust.stdout
+ create mode 100644 results/v3/needed/amp2C_k4_t5/request_logger.py
+ create mode 100644 results/v3/needed/amp2C_k4_t5/requests.csv
+ create mode 100644 results/v3/needed/amp2C_k4_t5/shape.py
+ create mode 100644 results/v3/needed/amp4C_k10_t9/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k10_t9/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k10_t9/locust.log
+ create mode 100644 results/v3/needed/amp4C_k10_t9/locust.stdout
+ create mode 100644 results/v3/needed/amp4C_k10_t9/request_logger.py
+ create mode 100644 results/v3/needed/amp4C_k10_t9/requests.csv
+ create mode 100644 results/v3/needed/amp4C_k10_t9/shape.py
+ create mode 100644 results/v3/needed/amp4C_k3_t1/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k3_t1/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k3_t1/locust.log
+ create mode 100644 results/v3/needed/amp4C_k3_t1/locust.stdout
+ create mode 100644 results/v3/needed/amp4C_k3_t1/request_logger.py
+ create mode 100644 results/v3/needed/amp4C_k3_t1/requests.csv
+ create mode 100644 results/v3/needed/amp4C_k3_t1/shape.py
+ create mode 100644 results/v3/needed/amp4C_k4_t2/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k4_t2/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k4_t2/locust.log
+ create mode 100644 results/v3/needed/amp4C_k4_t2/locust.stdout
+ create mode 100644 results/v3/needed/amp4C_k4_t2/request_logger.py
+ create mode 100644 results/v3/needed/amp4C_k4_t2/requests.csv
+ create mode 100644 results/v3/needed/amp4C_k4_t2/shape.py
+ create mode 100644 results/v3/needed/amp4C_k4_t3/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k4_t3/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k4_t3/locust.log
+ create mode 100644 results/v3/needed/amp4C_k4_t3/locust.stdout
+ create mode 100644 results/v3/needed/amp4C_k4_t3/request_logger.py
+ create mode 100644 results/v3/needed/amp4C_k4_t3/requests.csv
+ create mode 100644 results/v3/needed/amp4C_k4_t3/shape.py
+ create mode 100644 results/v3/needed/amp4C_k5_t4/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k5_t4/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k5_t4/locust.log
+ create mode 100644 results/v3/needed/amp4C_k5_t4/locust.stdout
+ create mode 100644 results/v3/needed/amp4C_k5_t4/request_logger.py
+ create mode 100644 results/v3/needed/amp4C_k5_t4/requests.csv
+ create mode 100644 results/v3/needed/amp4C_k5_t4/shape.py
+ create mode 100644 results/v3/needed/amp4C_k6_t5/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k6_t5/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k6_t5/locust.log
+ create mode 100644 results/v3/needed/amp4C_k6_t5/locust.stdout
+ create mode 100644 results/v3/needed/amp4C_k6_t5/request_logger.py
+ create mode 100644 results/v3/needed/amp4C_k6_t5/requests.csv
+ create mode 100644 results/v3/needed/amp4C_k6_t5/shape.py
+ create mode 100644 results/v3/needed/amp4C_k7_t6/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k7_t6/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k7_t6/locust.log
+ create mode 100644 results/v3/needed/amp4C_k7_t6/locust.stdout
+ create mode 100644 results/v3/needed/amp4C_k7_t6/request_logger.py
+ create mode 100644 results/v3/needed/amp4C_k7_t6/requests.csv
+ create mode 100644 results/v3/needed/amp4C_k7_t6/shape.py
+ create mode 100644 results/v3/needed/amp4C_k8_t7/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k8_t7/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k8_t7/locust.log
+ create mode 100644 results/v3/needed/amp4C_k8_t7/locust.stdout
+ create mode 100644 results/v3/needed/amp4C_k8_t7/request_logger.py
+ create mode 100644 results/v3/needed/amp4C_k8_t7/requests.csv
+ create mode 100644 results/v3/needed/amp4C_k8_t7/shape.py
+ create mode 100644 results/v3/needed/amp4C_k9_t8/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k9_t8/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v3/needed/amp4C_k9_t8/locust.log
+ create mode 100644 results/v3/needed/amp4C_k9_t8/locust.stdout
+ create mode 100644 results/v3/needed/amp4C_k9_t8/request_logger.py
+ create mode 100644 results/v3/needed/amp4C_k9_t8/requests.csv
+ create mode 100644 results/v3/needed/amp4C_k9_t8/shape.py
+ create mode 100644 results/v3/needed_replicas.json
+ create mode 100644 scripts/__pycache__/diagnose_cpu_cost.cpython-313.pyc
+ create mode 100644 scripts/analyze_v3.py
+ create mode 100644 scripts/apply_v3_patch.py
+ create mode 100644 scripts/diagnose_cpu_cost.py
+ create mode 100755 scripts/finish_v3.sh
+ create mode 100755 scripts/lib_v3.sh
+ create mode 100644 scripts/needed_replicas.py
+ create mode 100755 scripts/push_progress_v3.sh
+ create mode 100755 scripts/run_v3_all.sh
+ create mode 100755 scripts/start_v3.sh
+ create mode 100755 scripts/status_v3.sh
+ create mode 100755 scripts/watch_v3.sh
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+   2bcdd90..47a7161  main -> main
+  pushed
+[2026-12-21 22:53:19] push round
+MEDIANS PER CASE
+                              runs  decision1  needed_emp1  ready_onset2  peak_replicas  under_emp  over_emp  slow1  slow2  slo_violation_duration_s  slo_violation_rate  failed_share  replica_minutes  rmin_per_1k_ok  cpu_ms_per_request
+stage  amplitude_C scaler                                                                                                                                                                                                                 
+closed 2.0         cpu-hpa      1      37.72          NaN           2.0            4.0        0.0       0.0  18.02  42.50                     150.0                0.25           0.0            36.37            3.17               14.07
+                   keda-cpu     2      44.72          NaN           2.0            3.5        0.5       0.0  21.48  46.79                     165.0                0.28           0.0            34.15            3.13               14.38
+
+TARGET EQUIVALENCE (CPU target 65% of request = 162 m; request-rate target 16.0 req/s per pod).
+  ratio 1.0 = both scalers trigger at the same per-pod load; below 0.8 = the CPU target is effectively stricter.
+ stage  amplitude_C   scaler  cpu_ms_per_request  cpu_equivalent_req_s  ratio_to_request_rate_target  pod_cpu_pct_at_rate_target  cpu_target_pct
+closed          2.0  cpu-hpa               14.07                 11.55                          0.72                       90.02              65
+closed          2.0 keda-cpu               14.38                 11.30                          0.71                       92.06              65
+
+wrote /home/iiitb/ml-inference-autoscaling/results/v3_analysis/ per_run_v3.csv, medians_v3.csv, tests_v3.csv, target_equivalence_v3.csv and figures
+machine-speed gate ratios before the runs: 0.96 to 0.98
