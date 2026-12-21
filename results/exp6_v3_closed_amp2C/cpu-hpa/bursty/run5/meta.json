@@ -1,0 +1,105 @@
+{
+  "scaler": "cpu-hpa",
+  "hpa_name": "ml-inference-cpu",
+  "load": "bursty",
+  "run": 5,
+  "slo_ms": 500,
+  "experiment": "exp6_v3_closed_amp2C",
+  "C_RPS": 20.0,
+  "multiples_of_C": {
+    "normal": 2.0,
+    "bursty_base": 0.25,
+    "bursty_spike": 2.0,
+    "heavy": 8.0
+  },
+  "load_model": "controlled",
+  "targets": {
+    "C_RPS": 20.0,
+    "target_fraction": 0.8,
+    "max_replicas": 10,
+    "window": "1m",
+    "cpu_pct_at_C": 87.55,
+    "cpu_target_pct": 65,
+    "request_rate_target": 16.0,
+    "request_rate_threshold_str": "16",
+    "notes": [
+      "CPU target = measured pod CPU at the request-rate target (16.0 req/s): 66.2% of request"
+    ],
+    "cpu_model": {
+      "passes": 3,
+      "intercept_pct": -16.96,
+      "slope_pct_per_rps": 5.198181818181818
+    }
+  },
+  "max_replicas": 10,
+  "static_replicas": 1,
+  "platform_gate": {
+    "ok": true,
+    "ratio": 0.9833274222472141,
+    "probe_ms": 8.981899998616427,
+    "reference_ms": 9.134190499935357,
+    "factor": 1.5,
+    "checked_at": "2026-12-21T20:24:29+00:00"
+  },
+  "target_url": "http://192.168.49.2:30080",
+  "generator_host": "nitheeshvemula",
+  "user_rps": "1",
+  "load_generator": "locust",
+  "normal": {
+    "users": 40,
+    "spawn": 4,
+    "seconds": 480
+  },
+  "bursty": {
+    "base": 5,
+    "spike": 40,
+    "lead": 120,
+    "spike_s": 180,
+    "gap": 180,
+    "spikes": 2,
+    "tail": 180,
+    "spawn": 50
+  },
+  "heavy": {
+    "users": 160,
+    "ramp_s": 180,
+    "hold_s": 420,
+    "step_s": 10,
+    "spawn": 50
+  },
+  "sample_interval_s": 2.0,
+  "locust_started_epoch": 1797884676.0545545,
+  "locust_finished_epoch": 1797885516.5636082,
+  "settled_epoch": 1797885554.1085844,
+  "locust_cmd": [
+    "/home/iiitb/ml-inference-autoscaling/.venv/bin/python3",
+    "-m",
+    "locust",
+    "-f",
+    "/home/iiitb/ml-inference-autoscaling/load/locustfile.py,/home/iiitb/ml-inference-autoscaling/results/exp6_v3_closed_amp2C/cpu-hpa/bursty/run5/request_logger.py,/home/iiitb/ml-inference-autoscaling/results/exp6_v3_closed_amp2C/cpu-hpa/bursty/run5/shape.py",
+    "--headless",
+    "-H",
+    "http://192.168.49.2:30080",
+    "--csv",
+    "/home/iiitb/ml-inference-autoscaling/results/exp6_v3_closed_amp2C/cpu-hpa/bursty/run5/locust",
+    "--csv-full-history",
+    "--html",
+    "/home/iiitb/ml-inference-autoscaling/results/exp6_v3_closed_amp2C/cpu-hpa/bursty/run5/locust_report.html",
+    "--logfile",
+    "/home/iiitb/ml-inference-autoscaling/results/exp6_v3_closed_amp2C/cpu-hpa/bursty/run5/locust.log",
+    "--exit-code-on-error",
+    "0"
+  ],
+  "expected": {
+    "min": 1,
+    "max": 10,
+    "iterations": "50",
+    "matrix_size": "256"
+  },
+  "versions": {
+    "locust": "locust 2.47.0 from /home/iiitb/ml-inference-autoscaling/.venv/lib/python3.12/site-packages/locust (Python 3.12.3)",
+    "kubectl": "Client Version: v1.35.11\nKustomize Version: v5.7.1",
+    "minikube": "minikube version: v1.39.0\ncommit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10",
+    "helm": "v3.22.1+gd6c1a0e"
+  }
+}
