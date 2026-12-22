@@ -1840,3 +1840,217 @@ tests/test_scaler_runs.py::test_run[bursty-run9]
 [cpu-hpa bursty run9] precheck
   platform gate OK: 9.0 ms = 0.98x reference
 [cpu-hpa bursty run9] load started
+[cpu-hpa bursty run9] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run9] done: requests=22734 p50=45ms p95=2928ms p99=3199ms failures=0 peak=5 scale_down=217.7699658870697
+PASSED
+
+================= 1 passed, 30 deselected in 893.23s (0:14:53) =================
+=== 2026-12-22 13:07:16  [exp3] keda  bursty  run9/10
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run9] 
+[keda bursty run9] precheck
+  platform gate OK: 8.7 ms = 0.95x reference
+[keda bursty run9] load started
+[keda bursty run9] load finished; waiting for replicas to return to 1
+[keda bursty run9] done: requests=23391 p50=26ms p95=2873ms p99=3013ms failures=0 peak=5 scale_down=173.76242113113403
+PASSED
+
+================= 1 passed, 30 deselected in 857.22s (0:14:17) =================
+=== 2026-12-22 13:21:34  [exp3] keda-cpu  bursty  run10/10
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run10] SKIPPED (/home/iii...)
+
+====================== 1 skipped, 30 deselected in 1.10s =======================
+=== 2026-12-22 13:21:35  [exp3] cpu-hpa  bursty  run10/10
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run10] SKIPPED (/home/iii...)
+
+====================== 1 skipped, 30 deselected in 1.11s =======================
+=== 2026-12-22 13:21:36  [exp3] keda  bursty  run10/10
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run10] SKIPPED (/home/iii...)
+
+====================== 1 skipped, 30 deselected in 0.99s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_aggregate 
+cpu-hpa / bursty (10 runs): mean +- std (CV %)
+  p50_ms                       115.28 +-    73.37  (CV 63.6%)
+  p95_ms                      2999.02 +-   101.42  (CV 3.4%)
+  p99_ms                      3337.13 +-   188.50  (CV 5.6%)
+  throughput_rps                25.69 +-     1.47  (CV 5.7%)
+  failure_rate                   0.00 +-     0.00
+  peak_replicas                  5.50 +-     0.85  (CV 15.5%)
+  scale_response_mean_s         61.31 +-    20.43  (CV 33.3%)
+  time_to_peak_s               104.12 +-    21.06  (CV 20.2%)
+  scale_down_s                 229.55 +-    12.58  (CV 5.5%)
+  replica_minutes               50.71 +-     3.39  (CV 6.7%)
+  pooled p50/p95/p99 (ms): 96 / 3003 / 3330
+PASSED
+
+======================= 1 passed, 30 deselected in 0.34s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_aggregate 
+keda / bursty (10 runs): mean +- std (CV %)
+  p50_ms                        45.11 +-    19.70  (CV 43.7%)
+  p95_ms                      2875.32 +-    17.91  (CV 0.6%)
+  p99_ms                      3041.04 +-    28.58  (CV 0.9%)
+  throughput_rps                26.97 +-     0.81  (CV 3.0%)
+  failure_rate                   0.00 +-     0.00
+  peak_replicas                  5.00 +-     0.00  (CV 0.0%)
+  scale_response_mean_s         37.03 +-     1.89  (CV 5.1%)
+  time_to_peak_s               175.43 +-     9.88  (CV 5.6%)
+  scale_down_s                 181.56 +-     6.96  (CV 3.8%)
+  replica_minutes               44.48 +-     1.24  (CV 2.8%)
+  pooled p50/p95/p99 (ms): 39 / 2880 / 3032
+PASSED
+
+======================= 1 passed, 30 deselected in 0.36s =======================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 31 items / 30 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_aggregate 
+keda-cpu / bursty (10 runs): mean +- std (CV %)
+  p50_ms                        70.37 +-    42.38  (CV 60.2%)
+  p95_ms                      2989.42 +-    64.97  (CV 2.2%)
+  p99_ms                      3364.44 +-   162.86  (CV 4.8%)
+  throughput_rps                25.51 +-     1.58  (CV 6.2%)
+  failure_rate                   0.00 +-     0.00
+  peak_replicas                  6.40 +-     1.07  (CV 16.8%)
+  scale_response_mean_s        102.34 +-    30.59  (CV 29.9%)
+  time_to_peak_s               157.15 +-    51.82  (CV 33.0%)
+  scale_down_s                 210.39 +-    18.44  (CV 8.8%)
+  replica_minutes               54.08 +-     4.52  (CV 8.3%)
+  pooled p50/p95/p99 (ms): 51 / 2997 / 3326
+PASSED
+
+======================= 1 passed, 30 deselected in 0.34s =======================
+== 1. CPU-ms per request (flag: >1.5x or <1/1.5 of the median of the same load)
+Empty DataFrame
+Columns: [scaler, load, run, cpu_ms_per_request, cpu_ratio_to_load_median]
+Index: []
+   overall median 18.1 CPU-ms/request; range 15.4-20.5
+
+== 2. Failed requests vs pod removal
+   no failed requests
+
+== 3. Server in-flight gauge over client outstanding requests (runs with >=5 outstanding)
+          count  mean   min   max
+scaler                           
+cpu-hpa    10.0  0.91  0.84  0.98
+keda       10.0  0.98  0.94  1.01
+keda-cpu   10.0  0.95  0.91  0.99
+
+Wrote results/exp6_v3_closed_amp4C/anomalies.csv
+runs per cell:
+ load      bursty
+scaler          
+cpu-hpa       10
+keda          10
+keda-cpu      10
+
+Pooled latency (cluster-bootstrap 95% CI over runs):
+  scaler   load  runs  p50_ms  p95_ms  p99_ms  p50_ci_low  p50_ci_high  p95_ci_low  p95_ci_high  p99_ci_low  p99_ci_high
+ cpu-hpa bursty    10    96.0  3003.0  3330.0        69.0        124.0      2945.0       3081.0      3235.0       3435.0
+    keda bursty    10    39.0  2880.0  3032.0        33.0         50.0      2870.0       2888.0      3015.0       3057.0
+keda-cpu bursty    10    51.0  2997.0  3326.0        35.0         84.0      2970.0       3026.0      3278.0       3415.0
+
+33 pairwise tests, 18 significant after Holm correction (alpha 0.05):
+               metric   load       A        B  median_A  median_B  A12_A_gt_B  p_holm
+               p95_ms bursty cpu-hpa     keda  2972.130  2879.980        0.96   0.001
+               p95_ms bursty    keda keda-cpu  2879.980  2984.780        0.00   0.001
+               p99_ms bursty cpu-hpa     keda  3315.102  3042.162        1.00   0.001
+               p99_ms bursty    keda keda-cpu  3042.162  3314.910        0.00   0.001
+      replica_minutes bursty cpu-hpa     keda    50.286    44.686        1.00   0.001
+      replica_minutes bursty cpu-hpa keda-cpu    50.286    54.753        0.22   0.038
+      replica_minutes bursty    keda keda-cpu    44.686    54.753        0.09   0.004
+scale_response_mean_s bursty cpu-hpa     keda    51.720    37.725        0.94   0.002
+scale_response_mean_s bursty cpu-hpa keda-cpu    51.720    93.793        0.11   0.004
+scale_response_mean_s bursty    keda keda-cpu    37.725    93.793        0.00   0.001
+       time_to_peak_s bursty cpu-hpa     keda    94.732   171.737        0.00   0.001
+       time_to_peak_s bursty cpu-hpa keda-cpu    94.732   153.797        0.11   0.007
+         scale_down_s bursty cpu-hpa     keda   231.752   184.758        1.00   0.001
+         scale_down_s bursty cpu-hpa keda-cpu   231.752   201.759        0.79   0.031
+         scale_down_s bursty    keda keda-cpu   184.758   201.759        0.02   0.001
+        peak_replicas bursty    keda keda-cpu     5.000     7.000        0.15   0.010
+   cpu_ms_per_request bursty cpu-hpa     keda    18.044    19.153        0.12   0.011
+   cpu_ms_per_request bursty    keda keda-cpu    19.153    17.763        0.89   0.011
+
+Wrote run_table.csv, pooled_latency.csv, stats_tests.csv, stats_table.tex in results/exp6_v3_closed_amp4C
+  scaler   load  runs  pooled_p50_ms  pooled_p95_ms  pooled_p99_ms  slo_violation_rate_mean  replica_minutes_mean  scale_response_mean_s_mean
+ cpu-hpa bursty    10           96.4         3003.1        3329.50                     0.36                 50.71                       61.31
+    keda bursty    10           39.0         2880.1        3032.20                     0.32                 44.48                       37.03
+keda-cpu bursty    10           50.8         2997.1        3325.58                     0.34                 54.08                      102.34
+
+Wrote results/exp6_v3_closed_amp4C/comparison.csv and figures in results/exp6_v3_closed_amp4C/figures
+Done. Results in results/exp6_v3_closed_amp4C (failures, if any, in failures.log)
+closed-loop amplitude 4C complete (30 runs)
+===== open-loop amplitude 2C, attempt 1 (Tue Dec 22 01:22:20 PM IST 2026)
+=== 2026-12-22 13:22:22  [exp3] keda-cpu  bursty  run1/5
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[keda-cpu bursty run1] precheck
+  platform gate OK: 8.9 ms = 0.98x reference
+[keda-cpu bursty run1] load started
+[keda-cpu bursty run1] load finished; waiting for replicas to return to 1
+[keda-cpu bursty run1] done: requests=16803 p50=10ms p95=10686ms p99=10936ms failures=2705 peak=3 scale_down=217.92637419700623
+PASSED
+
+================= 1 passed, 15 deselected in 894.75s (0:14:54) =================
+=== 2026-12-22 13:37:17  [exp3] cpu-hpa  bursty  run1/5
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[cpu-hpa bursty run1] precheck
+  platform gate OK: 8.8 ms = 0.96x reference
+[cpu-hpa bursty run1] load started
