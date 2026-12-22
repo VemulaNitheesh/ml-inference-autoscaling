@@ -2648,3 +2648,20 @@ tests/test_scaler_runs.py::test_run[bursty-run4]
   waiting for clean start: ['HPA current/desired = 2/1']
   platform gate OK: 8.7 ms = 0.95x reference
 [keda-cpu bursty run4] load started
+[keda-cpu bursty run4] load finished; waiting for replicas to return to 1
+[keda-cpu bursty run4] done: requests=24002 p50=17ms p95=10855ms p99=10973ms failures=8032 peak=5 scale_down=221.91609120368958
+PASSED
+
+================ 1 passed, 15 deselected in 1164.07s (0:19:24) =================
+=== 2026-12-22 19:51:18  [exp3] cpu-hpa  bursty  run4/5
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run4] 
+[cpu-hpa bursty run4] precheck
+  platform gate OK: 8.8 ms = 0.96x reference
+[cpu-hpa bursty run4] load started
