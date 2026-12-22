@@ -55,6 +55,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--amps", nargs="+", type=float, default=[2, 4])
     ap.add_argument("--seconds", type=int, default=180)
+    ap.add_argument("--merge", action="store_true", help="keep amplitudes already measured in needed_replicas.json and add these")
     a = ap.parse_args()
     sys.path.insert(0, str(ROOT / "tests"))
     import test_scaler_runs as H
@@ -81,6 +82,9 @@ def main():
             H.http_predict()
 
     result = {"C_RPS": capacity, "slo_ms": SLO_MS, "seconds": a.seconds, "rule": "p95 <= 500 ms, no failure, throughput >= 85% of users, passed twice", "amps": {}}
+    prev = ROOT / "results" / "v3" / "needed_replicas.json"
+    if a.merge and prev.exists():
+        result["amps"] = json.loads(prev.read_text()).get("amps", {})
     for amp in a.amps:
         users = max(1, round(amp * capacity))
         n_test = [0]

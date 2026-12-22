@@ -3,13 +3,13 @@
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 V3_LOG=results/v3.log
 [ -f results/.v3_config ] && source results/.v3_config
-STAGES="${STAGES:-closed open}"; RUNS_CLOSED="${RUNS_CLOSED:-10}"; RUNS_OPEN="${RUNS_OPEN:-5}"; AMPS="${AMPS:-2 4}"
+STAGES="${STAGES:-closed open}"; RUNS_CLOSED="${RUNS_CLOSED:-10}"; RUNS_OPEN="${RUNS_OPEN:-5}"; AMPS="${AMPS:-2 4}"; OPEN_AMPS="${OPEN_AMPS:-$AMPS}"
 v3_alive() { [ -f results/.v3.pid ] && kill -0 "$(cat results/.v3.pid)" 2>/dev/null; }
 v3_count() { ls results/$1${2}C/$3/bursty/run*/summary.json 2>/dev/null | wc -l; }   # prefix amp scaler
 v3_expected() {
   local n=0 na; na=$(echo $AMPS | wc -w)
   [[ " $STAGES " == *" closed "* ]] && n=$((n + na * 3 * RUNS_CLOSED))
-  [[ " $STAGES " == *" open "* ]] && n=$((n + na * 3 * RUNS_OPEN))
+  [[ " $STAGES " == *" open "* ]] && n=$((n + $(echo $OPEN_AMPS | wc -w) * 3 * RUNS_OPEN))
   echo $n
 }
 v3_snapshot() {
@@ -18,7 +18,8 @@ v3_snapshot() {
   for stage in closed open; do
     [[ " $STAGES " == *" $stage "* ]] || continue
     pre=exp6_v3_closed_amp; runs=$RUNS_CLOSED; [ "$stage" = open ] && { pre=exp7_v3_open_amp; runs=$RUNS_OPEN; }
-    for A in $AMPS; do
+    amps_here="$AMPS"; [ "$stage" = open ] && amps_here="$OPEN_AMPS"
+    for A in $amps_here; do
       line="  $stage ${A}C:"
       for s in cpu-hpa keda keda-cpu; do n=$(v3_count $pre $A $s); total=$((total + n)); line="$line $s $n/$runs "; done
       echo "$line"

@@ -4,14 +4,14 @@
 # replicas each spike needs, then runs three scalers (CPU HPA, KEDA on request rate, KEDA on CPU) at 2C and 4C with a 0.25C
 # baseline: 10 closed-loop runs per case, then 5 open-loop runs per case. Safe to re-run: finished steps and runs are skipped.
 # Options (environment): STAGES="closed open" (default) or STAGES=closed; AMPS="2 4"; RUNS_CLOSED=10; RUNS_OPEN=5.
-_E_STAGES="${STAGES:-}"; _E_AMPS="${AMPS:-}"; _E_RC="${RUNS_CLOSED:-}"; _E_RO="${RUNS_OPEN:-}"
+_E_STAGES="${STAGES:-}"; _E_AMPS="${AMPS:-}"; _E_RC="${RUNS_CLOSED:-}"; _E_RO="${RUNS_OPEN:-}"; _E_OA="${OPEN_AMPS:-}"
 source "$(dirname "$0")/lib_v3.sh"
 exec > >(tee -a results/logs/start_v3.log) 2>&1
 DRY="${DRY_RUN:-0}"
 done_() { [ -f "results/.state/$1" ]; }
 mark()  { mkdir -p results/.state; touch "results/.state/$1"; }
 rn()    { run_step "$@"; }
-STAGES="${_E_STAGES:-$STAGES}"; AMPS="${_E_AMPS:-$AMPS}"; RUNS_CLOSED="${_E_RC:-$RUNS_CLOSED}"; RUNS_OPEN="${_E_RO:-$RUNS_OPEN}"
+STAGES="${_E_STAGES:-$STAGES}"; AMPS="${_E_AMPS:-$AMPS}"; RUNS_CLOSED="${_E_RC:-$RUNS_CLOSED}"; RUNS_OPEN="${_E_RO:-$RUNS_OPEN}"; OPEN_AMPS="${_E_OA:-$OPEN_AMPS}"
 
 banner "v3 EXPERIMENT. What will happen (about 1.5 to 2 days, almost all unattended)"
 cat <<TXT
@@ -24,7 +24,7 @@ cat <<TXT
    5. machine speed reference, stability check, cold start                    (~30 min)
    6. measure the replicas each spike needs (static replicas)                 (~40 min)
    7. closed-loop runs:  $AMPS x C, 3 scalers, $RUNS_CLOSED runs per case     (~$(( $(echo $AMPS | wc -w) * 3 * RUNS_CLOSED * 24 / 60 )) h)
-   8. open-loop runs:    $AMPS x C, 3 scalers, $RUNS_OPEN runs per case       (~$(( $(echo $AMPS | wc -w) * 3 * RUNS_OPEN * 24 / 60 )) h)   [skipped if STAGES=closed]
+   8. open-loop runs:    $OPEN_AMPS x C, 3 scalers, $RUNS_OPEN runs per case       (~$(( $(echo $OPEN_AMPS | wc -w) * 3 * RUNS_OPEN * 24 / 60 )) h)   [skipped if STAGES=closed]
    9. analysis and push to GitHub                                              (~5 min)
    Stages selected: $STAGES. You see a status line every 5 minutes. Keep the laptop plugged in with the lid open.
 TXT
@@ -104,6 +104,17 @@ if ! done_ v3_needed; then
   rn "needed replicas" python scripts/needed_replicas.py --amps $AMPS || die "the needed-replicas measurement failed (see results/logs/needed_replicas.log)"
   mark v3_needed
 fi
+# amplitudes that only the open-loop stage uses (OPEN_AMPS) get their own replicas-needed measurement
+if [ "$DRY" != 1 ]; then
+  missing=$(AMPS_ALL="$AMPS $OPEN_AMPS" python - <<'PY'
+import json, os
+have = json.load(open("results/v3/needed_replicas.json"))["amps"]
+want = sorted({float(x) for x in os.environ["AMPS_ALL"].split()})
+print(" ".join(f"{x:g}" for x in want if f"{x:g}" not in have))
+PY
+)
+  if [ -n "$missing" ]; then rn "needed replicas (extra amplitudes: $missing)" python scripts/needed_replicas.py --amps $missing --merge || die "the needed-replicas measurement for $missing failed (see results/logs/needed_replicas.log)"; fi
+fi
 [ "$DRY" = 1 ] || python - <<'PY'
 import json
 n = json.load(open("results/v3/needed_replicas.json")); t = json.load(open("results/targets.json"))
@@ -116,7 +127,7 @@ PY
 banner "STEP 7/9: starting the runs in the background"
 if [ "$DRY" = 1 ]; then echo "  (dry run) nohup setsid systemd-inhibit bash scripts/run_v3_all.sh >> $V3_LOG &"
 else
-  printf 'STAGES="%s"\nRUNS_CLOSED=%s\nRUNS_OPEN=%s\nAMPS="%s"\n' "$STAGES" "$RUNS_CLOSED" "$RUNS_OPEN" "$AMPS" > results/.v3_config
+  printf 'STAGES="%s"\nRUNS_CLOSED=%s\nRUNS_OPEN=%s\nAMPS="%s"\nOPEN_AMPS="%s"\n' "$STAGES" "$RUNS_CLOSED" "$RUNS_OPEN" "$AMPS" "$OPEN_AMPS" > results/.v3_config
   INHIBIT=""; command -v systemd-inhibit >/dev/null && INHIBIT="systemd-inhibit --what=sleep:idle --why=v3-experiment"
   nohup setsid $INHIBIT bash scripts/run_v3_all.sh >> $V3_LOG 2>&1 &
   echo $! > results/.v3.pid

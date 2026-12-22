@@ -4,14 +4,14 @@
 # rate, 5 runs per case. Retries an amplitude up to 3 times if runs are missing.
 source "$(dirname "$0")/lib.sh"
 [ -f results/.v3_config ] && source results/.v3_config
-STAGES="${STAGES:-closed open}"; RUNS_CLOSED="${RUNS_CLOSED:-10}"; RUNS_OPEN="${RUNS_OPEN:-5}"; AMPS="${AMPS:-2 4}"
+STAGES="${STAGES:-closed open}"; RUNS_CLOSED="${RUNS_CLOSED:-10}"; RUNS_OPEN="${RUNS_OPEN:-5}"; AMPS="${AMPS:-2 4}"; OPEN_AMPS="${OPEN_AMPS:-$AMPS}"
 get_url
 export BURST_LEAD_S=120 BURST_SPIKES=2 BURST_GAP_S=180 BURST_TAIL_S=180 SPIKE_SECONDS=180 MULT_BURSTY_BASE=0.25
 export SCALERS="cpu-hpa keda keda-cpu" LOADS_OVERRIDE=bursty
 
-run_stage() {   # name prefix runs loadgen
-  local name="$1" prefix="$2" runs="$3" gen="$4" A attempt n code
-  for A in $AMPS; do
+run_stage() {   # name prefix runs loadgen amplitudes
+  local name="$1" prefix="$2" runs="$3" gen="$4" amps="$5" A attempt n code
+  for A in $amps; do
     attempt=0
     while true; do
       echo "===== $name amplitude ${A}C, attempt $((attempt + 1)) ($(date))"
@@ -32,6 +32,6 @@ run_stage() {   # name prefix runs loadgen
     export SKIP_WARMUP=1
   done
 }
-[[ " $STAGES " == *" closed "* ]] && run_stage "closed-loop" exp6_v3_closed_amp "$RUNS_CLOSED" locust
-[[ " $STAGES " == *" open "* ]] && run_stage "open-loop" exp7_v3_open_amp "$RUNS_OPEN" openloop
+[[ " $STAGES " == *" closed "* ]] && run_stage "closed-loop" exp6_v3_closed_amp "$RUNS_CLOSED" locust "$AMPS"
+[[ " $STAGES " == *" open "* ]] && run_stage "open-loop" exp7_v3_open_amp "$RUNS_OPEN" openloop "$OPEN_AMPS"
 echo "ALL DONE ($(date))"

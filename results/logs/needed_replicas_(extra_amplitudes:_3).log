@@ -1,0 +1,13 @@
+
+=== 3C = 60 users (calibrated capacity 20.0 req/s per pod)
+  3C (60 users), 2 replicas: p95 1499 ms, failures 0.0, throughput 51.8/s -> fail
+  3C (60 users), 3 replicas: p95 778 ms, failures 0.0, throughput 60.1/s -> fail
+  3C (60 users), 4 replicas: p95 731 ms, failures 0.0, throughput 60.5/s -> fail
+  3C (60 users), 5 replicas: p95 718 ms, failures 0.0, throughput 60.0/s -> fail
+  3C (60 users), 6 replicas: p95 620 ms, failures 0.0, throughput 60.0/s -> fail
+  3C (60 users), 7 replicas: p95 519 ms, failures 0.0, throughput 60.1/s -> fail
+  3C (60 users), 8 replicas: p95 414 ms, failures 0.0, throughput 60.1/s -> PASS
+  3C (60 users), 8 replicas: p95 431 ms, failures 0.0, throughput 60.1/s -> PASS
+  replicas needed at 3C: 8
+
+Saved results/v3/needed_replicas.json

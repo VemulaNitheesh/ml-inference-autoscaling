@@ -2815,3 +2815,190 @@ Saved results/v3/needed_replicas.json
   last runs  : closed 4C run5: failed 0.0%, SLO-violating 39.5%, peak replicas 7
   last runs  : closed 4C run5: failed 0.0%, SLO-violating 28.6%, peak replicas 5
   load/temp  : load average 0.15 0.78 1.08, free memory 10639 MB 
+
+================================================================
+[09:58:24] HEARTBEAT (v3 experiment)
+================================================================
+  experiment : RUNNING
+  closed 2C: cpu-hpa 10/10  keda 10/10  keda-cpu 10/10 
+  closed 4C: cpu-hpa 6/10  keda 6/10  keda-cpu 6/10 
+  open 2C: cpu-hpa 0/5  keda 0/5  keda-cpu 0/5 
+  open 4C: cpu-hpa 0/5  keda 0/5  keda-cpu 0/5 
+  progress   : 48 of 90 runs finished | about 16 h 48 min left
+  doing now  : === 2026-12-22 09:45:48  [exp3] keda-cpu  bursty  run6/10
+  machine    : speed check 0.97x the reference (OK)
+  last runs  : closed 4C run5: failed 0.0%, SLO-violating 23.9%, peak replicas 6
+  last runs  : closed 4C run5: failed 0.0%, SLO-violating 39.5%, peak replicas 7
+  last runs  : closed 4C run5: failed 0.0%, SLO-violating 28.6%, peak replicas 5
+  load/temp  : load average 0.53 0.72 0.98, free memory 10628 MB 
+
+================================================================
+[10:02:13] v3 EXPERIMENT. What will happen (about 1.5 to 2 days, almost all unattended)
+================================================================
+   Answers the reviewer's points: recalibrated targets, a measured capacity, a lower baseline, a KEDA-CPU arm, measured
+   "replicas needed", and open-loop load. Your earlier results stay in their folders (calibration saved in results/archive_v2).
+   1. patch the harness and check the tools                                   (~2 min)
+   2. check the machine and cluster, close apps, clean up                     (~10 min)
+   3. find why CPU per request rose (probe / threads) and fix it              (~25 min)
+   4. recalibrate one pod until the SLO really breaks; derive targets         (~1 h 15 min)
+   5. machine speed reference, stability check, cold start                    (~30 min)
+   6. measure the replicas each spike needs (static replicas)                 (~40 min)
+   7. closed-loop runs:  2 4 x C, 3 scalers, 10 runs per case     (~24 h)
+   8. open-loop runs:    2 3 x C, 3 scalers, 5 runs per case       (~12 h)   [skipped if STAGES=closed]
+   9. analysis and push to GitHub                                              (~5 min)
+   Stages selected: closed open. You see a status line every 5 minutes. Keep the laptop plugged in with the lid open.
+
+================================================================
+[10:02:13] STEP 1/9: preparing the tools
+================================================================
+harness already supports LOADGEN=openloop: nothing to do
+harness: already supports keda-cpu
+derive_targets: already updated
+ok: v3 patch complete
+  [ OK ]  tools ready
+
+================================================================
+[10:02:16] STEP 2/9: checking the machine, closing apps, cleaning up
+================================================================
+
+================================================================
+[10:02:16] CHECKING THE MACHINE AND THE CLUSTER
+================================================================
+  [ OK ]  python packages installed
+  [ OK ]  disk space: 91 GB free
+  [ OK ]  memory available: 9827 MB
+  [ OK ]  power: charger connected (or not detectable)
+  [ OK ]  CPU governor: performance
+  [ OK ]  kubectl found
+  [ OK ]  minikube found
+  [ OK ]  curl found
+  [ OK ]  minikube is running
+  [ OK ]  kubectl points at minikube
+  [ OK ]  cluster has 8 CPUs
+  [ OK ]  metrics-server works (kubectl top)
+  [ OK ]  KEDA is installed
+  [ OK ]  Prometheus pod is running
+  [ OK ]  ServiceMonitor present
+  [ OK ]  Prometheus reachable on localhost:9090
+  [ OK ]  deployment ml-inference is ready
+  [ OK ]  service answers at http://192.168.49.2:30080
+  [ OK ]  /predict works
+  [ OK ]  request counter (inference_requests_total) is exported
+  [ OK ]  git remote configured (results can be pushed)
+
+ALL CHECKS PASSED
+[10:02:17] service address: http://192.168.49.2:30080
+  Apps running that can slow the experiment: firefox
+  They will be closed politely. UNSAVED WORK IN THEM IS LOST, and this includes your browser (and any chat open in it).
+  Close them now? [y/N]   [ OK ]  closed: firefox
+horizontalpodautoscaler.autoscaling "ml-inference-cpu" deleted from default namespace
+deployment.apps/ml-inference scaled
+deployment "ml-inference" successfully rolled out
+  [ OK ]  cluster is clean; earlier calibration archived in results/archive_v2
+
+================================================================
+[10:02:29] STEP 3/9: why does CPU per request rise? (about 25 min)
+================================================================
+[10:02:29] diagnosis already done (skipping): adopted variant B
+
+================================================================
+[10:02:29] STEP 4/9: recalibration until the SLO really breaks, then targets (about 1 h 15 min)
+================================================================
+[10:02:29] calibration already done (skipping)
+
+================================================================
+[10:02:29] STEP 5/9: machine speed reference, stability, cold start (about 30 min)
+================================================================
+
+================================================================
+[10:02:29] STEP 6/9: how many replicas does each spike really need? (about 40 min)
+================================================================
+
+=== 3C = 60 users (calibrated capacity 20.0 req/s per pod)
+
+================================================================
+[10:03:24] HEARTBEAT (v3 experiment)
+================================================================
+  experiment : NOT running
+  closed 2C: cpu-hpa 10/10  keda 10/10  keda-cpu 10/10 
+  closed 4C: cpu-hpa 6/10  keda 6/10  keda-cpu 7/10 
+  open 2C: cpu-hpa 0/5  keda 0/5  keda-cpu 0/5 
+  open 4C: cpu-hpa 0/5  keda 0/5  keda-cpu 0/5 
+  progress   : 49 of 90 runs finished | about 16 h 24 min left
+  doing now  : === 2026-12-22 10:00:25  [exp3] cpu-hpa  bursty  run6/10
+  machine    : speed check 1.00x the reference (OK)
+  last runs  : closed 4C run5: failed 0.0%, SLO-violating 39.5%, peak replicas 7
+  last runs  : closed 4C run5: failed 0.0%, SLO-violating 28.6%, peak replicas 5
+  last runs  : closed 4C run6: failed 0.0%, SLO-violating 44.4%, peak replicas 7
+  load/temp  : load average 1.37 0.90 0.98, free memory 11161 MB 
+
+================================================================
+[10:03:24] THE EXPERIMENT HAS STOPPED BEFORE FINISHING
+================================================================
+Last lines of the log:
+   PASSED
+   
+   ================= 1 passed, 30 deselected in 877.40s (0:14:37) =================
+   === 2026-12-22 10:00:25  [exp3] cpu-hpa  bursty  run6/10
+   ============================= test session starts ==============================
+   platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+   cachedir: .pytest_cache
+   rootdir: /home/iiitb/ml-inference-autoscaling
+   plugins: anyio-4.16.0, locust-2.47.0
+   collecting ... collected 31 items / 30 deselected / 1 selected
+   
+   tests/test_scaler_runs.py::test_run[bursty-run6] 
+   [cpu-hpa bursty run6] precheck
+     platform gate OK: 9.1 ms = 1.00x reference
+   [cpu-hpa bursty run6] load started
+Finished runs are kept; running 'bash scripts/start_v3.sh' again continues. If the cause is unclear, send these lines to the assistant.
+To analyse what is finished so far: bash scripts/finish_v3.sh
+  3C (60 users), 2 replicas: p95 1499 ms, failures 0.0, throughput 51.8/s -> fail
+[10:07:30] ... still running: needed replicas (extra amplitudes: 3) (5 min so far). Last output:   3C (60 users), 2 replicas: p95 1499 ms, failures 0.0, throughput 51.8/s -> fail
+  3C (60 users), 3 replicas: p95 778 ms, failures 0.0, throughput 60.1/s -> fail
+[10:12:30] ... still running: needed replicas (extra amplitudes: 3) (10 min so far). Last output:   3C (60 users), 3 replicas: p95 778 ms, failures 0.0, throughput 60.1/s -> fail
+  3C (60 users), 4 replicas: p95 731 ms, failures 0.0, throughput 60.5/s -> fail
+[10:17:30] ... still running: needed replicas (extra amplitudes: 3) (15 min so far). Last output:   3C (60 users), 4 replicas: p95 731 ms, failures 0.0, throughput 60.5/s -> fail
+  3C (60 users), 5 replicas: p95 718 ms, failures 0.0, throughput 60.0/s -> fail
+[10:22:31] ... still running: needed replicas (extra amplitudes: 3) (20 min so far). Last output:   3C (60 users), 5 replicas: p95 718 ms, failures 0.0, throughput 60.0/s -> fail
+  3C (60 users), 6 replicas: p95 620 ms, failures 0.0, throughput 60.0/s -> fail
+[10:27:31] ... still running: needed replicas (extra amplitudes: 3) (25 min so far). Last output:   3C (60 users), 6 replicas: p95 620 ms, failures 0.0, throughput 60.0/s -> fail
+  3C (60 users), 7 replicas: p95 519 ms, failures 0.0, throughput 60.1/s -> fail
+[10:32:31] ... still running: needed replicas (extra amplitudes: 3) (30 min so far). Last output:   3C (60 users), 7 replicas: p95 519 ms, failures 0.0, throughput 60.1/s -> fail
+  3C (60 users), 8 replicas: p95 414 ms, failures 0.0, throughput 60.1/s -> PASS
+  3C (60 users), 8 replicas: p95 431 ms, failures 0.0, throughput 60.1/s -> PASS
+  replicas needed at 3C: 8
+[10:37:32] ... still running: needed replicas (extra amplitudes: 3) (35 min so far). Last output:   replicas needed at 3C: 8
+
+Saved results/v3/needed_replicas.json
+  capacity C = 20.0 req/s per pod | request-rate target 16.0 req/s | CPU target 65%
+  2C = 40 users: measured replicas needed = 4
+  4C = 80 users: measured replicas needed = >10
+  3C = 60 users: measured replicas needed = 8  <- more than 6 pods: the 8-thread laptop will be under pressure, read the 4C results with care
+
+================================================================
+[10:38:11] STEP 7/9: starting the runs in the background
+================================================================
+  [ OK ]  experiment started (pid 3066749); it keeps running even if you close this window
+  [ OK ]  progress pushes to GitHub are on (every 60 min when new runs are finished; log: results/logs/push_progress_v3.log)
+[10:38:14] if you close this window: run   bash scripts/start_v3.sh   again to watch it, or   bash scripts/status_v3.sh   for a snapshot
+
+================================================================
+[10:38:14] STEP 8/9 and 9/9: watching; the analysis and the push happen automatically at the end
+================================================================
+
+================================================================
+[10:38:14] HEARTBEAT (v3 experiment)
+================================================================
+  experiment : RUNNING
+  closed 2C: cpu-hpa 10/10  keda 10/10  keda-cpu 10/10 
+  closed 4C: cpu-hpa 6/10  keda 6/10  keda-cpu 7/10 
+  open 2C: cpu-hpa 0/5  keda 0/5  keda-cpu 0/5 
+  open 3C: cpu-hpa 0/5  keda 0/5  keda-cpu 0/5 
+  progress   : 49 of 90 runs finished | about 16 h 24 min left
+  doing now  : === warm-up: keda
+  machine    : speed check 1.00x the reference (OK)
+  last runs  : closed 4C run5: failed 0.0%, SLO-violating 39.5%, peak replicas 7
+  last runs  : closed 4C run5: failed 0.0%, SLO-violating 28.6%, peak replicas 5
+  last runs  : closed 4C run6: failed 0.0%, SLO-violating 44.4%, peak replicas 7
+  load/temp  : load average 0.26 1.24 1.51, free memory 11294 MB 
