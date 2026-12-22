@@ -1,0 +1,255 @@
+LAST SEEN   TYPE      REASON                OBJECT                                          MESSAGE
+14m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda                  PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+58m         Normal    ScaledObjectReady     scaledobject/ml-inference-keda                  ScaledObject is ready for scaling
+44m         Normal    KEDAScalersStarted    scaledobject/ml-inference-keda-cpu              Started scalers watch
+44m         Normal    KEDAScalersStarted    scaledobject/ml-inference-keda-cpu              Scaler cpu is built
+44m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda-cpu              PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+44m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda-cpu              PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+44m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda-cpu              PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+14m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda                  PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+14m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda                  PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+29m         Normal    KEDAScalersStopped    scaledobject/ml-inference-keda-cpu              Stopped scalers watch
+29m         Warning   ScaledObjectDeleted   scaledobject/ml-inference-keda-cpu              ScaledObject was deleted
+58m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda                  PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+44m         Normal    ScaledObjectReady     scaledobject/ml-inference-keda-cpu              ScaledObject is ready for scaling
+14m         Normal    KEDAScalersStarted    scaledobject/ml-inference-keda                  Scaler prometheus is built
+14m         Normal    KEDAScalersStarted    scaledobject/ml-inference-keda                  Started scalers watch
+58m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda                  PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+58m         Normal    KEDAScalersStarted    scaledobject/ml-inference-keda                  Scaler prometheus is built
+58m         Normal    KEDAScalersStarted    scaledobject/ml-inference-keda                  Started scalers watch
+58m         Normal    ScaledObjectReady     scaledobject/ml-inference-keda                  ScaledObject is ready for scaling
+58m         Normal    KEDAScalerInfo        scaledobject/ml-inference-keda                  PollingInterval is configured but is not relevant for scaling. It only affects scaling when minReplicaCount = 0, idleReplicaCount is set, or useCachedMetrics is enabled, but it still controls how often KEDA refreshes the ScaledObject status conditions and events
+44m         Normal    KEDAScalersStopped    scaledobject/ml-inference-keda                  Stopped scalers watch
+44m         Warning   ScaledObjectDeleted   scaledobject/ml-inference-keda                  ScaledObject was deleted
+14m         Normal    ScaledObjectReady     scaledobject/ml-inference-keda                  ScaledObject is ready for scaling
+59m         Normal    Killing               pod/ml-inference-8586798446-g9hf4               Stopping container ml-inference
+59m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu        New size: 4; reason: All metrics below target
+59m         Warning   Unhealthy             pod/ml-inference-8586798446-g9hf4               Readiness probe failed: Get "http://10.244.0.64:8000/health": dial tcp 10.244.0.64:8000: connect: connection refused
+58m         Normal    Killing               pod/ml-inference-8586798446-fg7jh               Stopping container ml-inference
+58m         Normal    Killing               pod/ml-inference-8586798446-gc826               Stopping container ml-inference
+58m         Normal    Killing               pod/ml-inference-8586798446-qm94t               Stopping container ml-inference
+58m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu        New size: 1; reason: All metrics below target
+58m         Warning   Unhealthy             pod/ml-inference-8586798446-gc826               Readiness probe failed: Get "http://10.244.0.65:8000/health": dial tcp 10.244.0.65:8000: connect: connection refused
+58m         Warning   Unhealthy             pod/ml-inference-8586798446-qm94t               Readiness probe failed: Get "http://10.244.0.63:8000/health": dial tcp 10.244.0.63:8000: connect: connection refused
+58m         Warning   Unhealthy             pod/ml-inference-8586798446-fg7jh               Readiness probe failed: Get "http://10.244.0.66:8000/health": dial tcp 10.244.0.66:8000: connect: connection refused
+55m         Normal    Pulled                pod/ml-inference-8586798446-nm5q9               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+55m         Normal    Scheduled             pod/ml-inference-8586798446-nm5q9               Successfully assigned default/ml-inference-8586798446-nm5q9 to minikube
+55m         Normal    Started               pod/ml-inference-8586798446-nm5q9               Container started
+55m         Normal    Created               pod/ml-inference-8586798446-nm5q9               Container created
+54m         Normal    Pulled                pod/ml-inference-8586798446-4474f               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+54m         Normal    Created               pod/ml-inference-8586798446-4474f               Container created
+54m         Normal    Started               pod/ml-inference-8586798446-4474f               Container started
+54m         Normal    Scheduled             pod/ml-inference-8586798446-4474f               Successfully assigned default/ml-inference-8586798446-4474f to minikube
+54m         Normal    Pulled                pod/ml-inference-8586798446-c7lfg               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+54m         Normal    Scheduled             pod/ml-inference-8586798446-c7lfg               Successfully assigned default/ml-inference-8586798446-c7lfg to minikube
+54m         Normal    Created               pod/ml-inference-8586798446-c7lfg               Container created
+54m         Normal    Started               pod/ml-inference-8586798446-c7lfg               Container started
+53m         Normal    Scheduled             pod/ml-inference-8586798446-pmgkh               Successfully assigned default/ml-inference-8586798446-pmgkh to minikube
+53m         Normal    Started               pod/ml-inference-8586798446-pmgkh               Container started
+53m         Normal    Pulled                pod/ml-inference-8586798446-pmgkh               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+53m         Normal    Created               pod/ml-inference-8586798446-pmgkh               Container created
+51m         Normal    Killing               pod/ml-inference-8586798446-pmgkh               Stopping container ml-inference
+50m         Warning   Unhealthy             pod/ml-inference-8586798446-pmgkh               Readiness probe failed: Get "http://10.244.0.70:8000/health": dial tcp 10.244.0.70:8000: connect: connection refused
+50m         Normal    Killing               pod/ml-inference-8586798446-4474f               Stopping container ml-inference
+50m         Warning   Unhealthy             pod/ml-inference-8586798446-4474f               Readiness probe failed: Get "http://10.244.0.68:8000/health": dial tcp 10.244.0.68:8000: connect: connection refused
+50m         Normal    Killing               pod/ml-inference-8586798446-c7lfg               Stopping container ml-inference
+50m         Normal    Killing               pod/ml-inference-8586798446-nm5q9               Stopping container ml-inference
+50m         Warning   Unhealthy             pod/ml-inference-8586798446-c7lfg               Readiness probe failed: Get "http://10.244.0.69:8000/health": dial tcp 10.244.0.69:8000: connect: connection refused
+50m         Warning   Unhealthy             pod/ml-inference-8586798446-nm5q9               Readiness probe failed: Get "http://10.244.0.67:8000/health": dial tcp 10.244.0.67:8000: connect: connection refused
+49m         Normal    Scheduled             pod/ml-inference-8586798446-wnbb2               Successfully assigned default/ml-inference-8586798446-wnbb2 to minikube
+49m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 2; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+49m         Normal    Created               pod/ml-inference-8586798446-wnbb2               Container created
+49m         Normal    Pulled                pod/ml-inference-8586798446-wnbb2               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+49m         Normal    Started               pod/ml-inference-8586798446-wnbb2               Container started
+48m         Normal    Started               pod/ml-inference-8586798446-bk9xw               Container started
+48m         Normal    ScalingReplicaSet     deployment/ml-inference                         Scaled up replica set ml-inference-8586798446 from 2 to 3
+48m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 3; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+48m         Normal    Created               pod/ml-inference-8586798446-bk9xw               Container created
+48m         Normal    Scheduled             pod/ml-inference-8586798446-bk9xw               Successfully assigned default/ml-inference-8586798446-bk9xw to minikube
+48m         Normal    Pulled                pod/ml-inference-8586798446-bk9xw               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+48m         Normal    Started               pod/ml-inference-8586798446-nqcdz               Container started
+48m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 4; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+48m         Normal    Created               pod/ml-inference-8586798446-nqcdz               Container created
+48m         Normal    Pulled                pod/ml-inference-8586798446-nqcdz               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+48m         Normal    Scheduled             pod/ml-inference-8586798446-nqcdz               Successfully assigned default/ml-inference-8586798446-nqcdz to minikube
+47m         Normal    Created               pod/ml-inference-8586798446-9dqc2               Container created
+47m         Normal    Pulled                pod/ml-inference-8586798446-9dqc2               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+47m         Normal    Scheduled             pod/ml-inference-8586798446-9dqc2               Successfully assigned default/ml-inference-8586798446-9dqc2 to minikube
+47m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 5; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+47m         Normal    Started               pod/ml-inference-8586798446-9dqc2               Container started
+45m         Normal    Killing               pod/ml-inference-8586798446-9dqc2               Stopping container ml-inference
+45m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 4; reason: All metrics below target
+44m         Normal    Killing               pod/ml-inference-8586798446-bk9xw               Stopping container ml-inference
+44m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 3; reason: All metrics below target
+44m         Normal    Killing               pod/ml-inference-8586798446-nqcdz               Stopping container ml-inference
+44m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 1; reason: All metrics below target
+44m         Normal    Killing               pod/ml-inference-8586798446-wnbb2               Stopping container ml-inference
+44m         Warning   Unhealthy             pod/ml-inference-8586798446-wnbb2               Readiness probe failed: Get "http://10.244.0.71:8000/health": dial tcp 10.244.0.71:8000: connect: connection refused
+41m         Normal    Scheduled             pod/ml-inference-8586798446-lm264               Successfully assigned default/ml-inference-8586798446-lm264 to minikube
+41m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda-cpu   New size: 2; reason: cpu resource utilization (percentage of request) above target
+41m         Normal    Pulled                pod/ml-inference-8586798446-lm264               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+41m         Normal    Created               pod/ml-inference-8586798446-lm264               Container created
+41m         Normal    Started               pod/ml-inference-8586798446-lm264               Container started
+40m         Normal    Scheduled             pod/ml-inference-8586798446-n8cq8               Successfully assigned default/ml-inference-8586798446-n8cq8 to minikube
+40m         Normal    Scheduled             pod/ml-inference-8586798446-tlcf4               Successfully assigned default/ml-inference-8586798446-tlcf4 to minikube
+40m         Normal    Pulled                pod/ml-inference-8586798446-n8cq8               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+40m         Normal    Created               pod/ml-inference-8586798446-n8cq8               Container created
+40m         Normal    Started               pod/ml-inference-8586798446-n8cq8               Container started
+40m         Normal    Started               pod/ml-inference-8586798446-tlcf4               Container started
+40m         Normal    Created               pod/ml-inference-8586798446-tlcf4               Container created
+40m         Normal    Pulled                pod/ml-inference-8586798446-tlcf4               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+39m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda-cpu   New size: 5; reason: cpu resource utilization (percentage of request) above target
+39m         Normal    Scheduled             pod/ml-inference-8586798446-ktnqs               Successfully assigned default/ml-inference-8586798446-ktnqs to minikube
+39m         Normal    Pulled                pod/ml-inference-8586798446-ktnqs               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+39m         Normal    Created               pod/ml-inference-8586798446-ktnqs               Container created
+39m         Normal    Started               pod/ml-inference-8586798446-ktnqs               Container started
+35m         Normal    Killing               pod/ml-inference-8586798446-ktnqs               Stopping container ml-inference
+35m         Normal    Killing               pod/ml-inference-8586798446-lm264               Stopping container ml-inference
+35m         Normal    Killing               pod/ml-inference-8586798446-n8cq8               Stopping container ml-inference
+35m         Normal    Killing               pod/ml-inference-8586798446-tlcf4               Stopping container ml-inference
+34m         Normal    Pulled                pod/ml-inference-8586798446-cg86d               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+34m         Normal    Scheduled             pod/ml-inference-8586798446-cg86d               Successfully assigned default/ml-inference-8586798446-cg86d to minikube
+34m         Normal    Scheduled             pod/ml-inference-8586798446-m5q47               Successfully assigned default/ml-inference-8586798446-m5q47 to minikube
+34m         Normal    Pulled                pod/ml-inference-8586798446-m5q47               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+34m         Normal    Created               pod/ml-inference-8586798446-m5q47               Container created
+34m         Normal    Scheduled             pod/ml-inference-8586798446-54ptx               Successfully assigned default/ml-inference-8586798446-54ptx to minikube
+34m         Normal    Pulled                pod/ml-inference-8586798446-54ptx               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+34m         Normal    Created               pod/ml-inference-8586798446-54ptx               Container created
+34m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda-cpu   New size: 4; reason: cpu resource utilization (percentage of request) above target
+34m         Normal    Started               pod/ml-inference-8586798446-m5q47               Container started
+34m         Normal    Started               pod/ml-inference-8586798446-54ptx               Container started
+34m         Normal    Started               pod/ml-inference-8586798446-cg86d               Container started
+34m         Normal    Created               pod/ml-inference-8586798446-cg86d               Container created
+32m         Normal    Scheduled             pod/ml-inference-8586798446-7x2mz               Successfully assigned default/ml-inference-8586798446-7x2mz to minikube
+32m         Normal    Scheduled             pod/ml-inference-8586798446-kv7hh               Successfully assigned default/ml-inference-8586798446-kv7hh to minikube
+32m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda-cpu   New size: 6; reason: cpu resource utilization (percentage of request) above target
+32m         Normal    Started               pod/ml-inference-8586798446-7x2mz               Container started
+32m         Normal    Created               pod/ml-inference-8586798446-7x2mz               Container created
+32m         Normal    Pulled                pod/ml-inference-8586798446-7x2mz               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+32m         Normal    Started               pod/ml-inference-8586798446-kv7hh               Container started
+32m         Normal    Created               pod/ml-inference-8586798446-kv7hh               Container created
+32m         Normal    Pulled                pod/ml-inference-8586798446-kv7hh               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+29m         Normal    Killing               pod/ml-inference-8586798446-cg86d               Stopping container ml-inference
+29m         Normal    Killing               pod/ml-inference-8586798446-54ptx               Stopping container ml-inference
+29m         Normal    Killing               pod/ml-inference-8586798446-m5q47               Stopping container ml-inference
+29m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda-cpu   New size: 1; reason: All metrics below target
+29m         Normal    Killing               pod/ml-inference-8586798446-7x2mz               Stopping container ml-inference
+29m         Normal    Killing               pod/ml-inference-8586798446-kv7hh               Stopping container ml-inference
+29m         Warning   Unhealthy             pod/ml-inference-8586798446-cg86d               Readiness probe failed: Get "http://10.244.0.81:8000/health": dial tcp 10.244.0.81:8000: connect: connection refused
+29m         Warning   Unhealthy             pod/ml-inference-8586798446-54ptx               Readiness probe failed: Get "http://10.244.0.79:8000/health": dial tcp 10.244.0.79:8000: connect: connection refused
+29m         Warning   Unhealthy             pod/ml-inference-8586798446-m5q47               Readiness probe failed: Get "http://10.244.0.80:8000/health": dial tcp 10.244.0.80:8000: connect: connection refused
+26m         Normal    Created               pod/ml-inference-8586798446-ctzsk               Container created
+26m         Normal    Scheduled             pod/ml-inference-8586798446-ctzsk               Successfully assigned default/ml-inference-8586798446-ctzsk to minikube
+26m         Normal    Pulled                pod/ml-inference-8586798446-ctzsk               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+26m         Normal    Started               pod/ml-inference-8586798446-ctzsk               Container started
+26m         Normal    Created               pod/ml-inference-8586798446-4j4hp               Container created
+26m         Normal    Scheduled             pod/ml-inference-8586798446-4j4hp               Successfully assigned default/ml-inference-8586798446-4j4hp to minikube
+26m         Normal    Pulled                pod/ml-inference-8586798446-4j4hp               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+26m         Normal    Started               pod/ml-inference-8586798446-4j4hp               Container started
+24m         Normal    ScalingReplicaSet     deployment/ml-inference                         (combined from similar events): Scaled up replica set ml-inference-8586798446 from 3 to 7
+24m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu        New size: 7; reason: cpu resource utilization (percentage of request) above target
+24m         Normal    Scheduled             pod/ml-inference-8586798446-84n66               Successfully assigned default/ml-inference-8586798446-84n66 to minikube
+24m         Normal    Scheduled             pod/ml-inference-8586798446-gl77w               Successfully assigned default/ml-inference-8586798446-gl77w to minikube
+24m         Normal    Scheduled             pod/ml-inference-8586798446-d2z2j               Successfully assigned default/ml-inference-8586798446-d2z2j to minikube
+24m         Normal    Scheduled             pod/ml-inference-8586798446-ddfw7               Successfully assigned default/ml-inference-8586798446-ddfw7 to minikube
+24m         Normal    Started               pod/ml-inference-8586798446-84n66               Container started
+24m         Normal    Created               pod/ml-inference-8586798446-d2z2j               Container created
+24m         Normal    Created               pod/ml-inference-8586798446-ddfw7               Container created
+24m         Normal    Pulled                pod/ml-inference-8586798446-d2z2j               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+24m         Normal    Pulled                pod/ml-inference-8586798446-ddfw7               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+24m         Normal    Pulled                pod/ml-inference-8586798446-84n66               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+24m         Normal    Created               pod/ml-inference-8586798446-84n66               Container created
+24m         Normal    Started               pod/ml-inference-8586798446-d2z2j               Container started
+24m         Normal    Started               pod/ml-inference-8586798446-gl77w               Container started
+24m         Normal    Created               pod/ml-inference-8586798446-gl77w               Container created
+24m         Normal    Pulled                pod/ml-inference-8586798446-gl77w               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+24m         Normal    Started               pod/ml-inference-8586798446-ddfw7               Container started
+20m         Normal    Killing               pod/ml-inference-8586798446-84n66               Stopping container ml-inference
+20m         Normal    Killing               pod/ml-inference-8586798446-ctzsk               Stopping container ml-inference
+20m         Normal    Killing               pod/ml-inference-8586798446-gl77w               Stopping container ml-inference
+20m         Normal    Killing               pod/ml-inference-8586798446-d2z2j               Stopping container ml-inference
+20m         Normal    Killing               pod/ml-inference-8586798446-ddfw7               Stopping container ml-inference
+20m         Normal    Killing               pod/ml-inference-8586798446-4j4hp               Stopping container ml-inference
+20m         Warning   Unhealthy             pod/ml-inference-8586798446-4j4hp               Readiness probe failed: Get "http://10.244.0.85:8000/health": dial tcp 10.244.0.85:8000: connect: connection refused
+20m         Warning   Unhealthy             pod/ml-inference-8586798446-ctzsk               Readiness probe failed: Get "http://10.244.0.84:8000/health": dial tcp 10.244.0.84:8000: connect: connection refused
+20m         Warning   Unhealthy             pod/ml-inference-8586798446-ddfw7               Readiness probe failed: Get "http://10.244.0.86:8000/health": dial tcp 10.244.0.86:8000: connect: connection refused
+20m         Warning   Unhealthy             pod/ml-inference-8586798446-84n66               Readiness probe failed: Get "http://10.244.0.89:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+20m         Warning   Unhealthy             pod/ml-inference-8586798446-d2z2j               Readiness probe failed: Get "http://10.244.0.87:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+20m         Warning   Unhealthy             pod/ml-inference-8586798446-gl77w               Readiness probe failed: Get "http://10.244.0.88:8000/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+19m         Normal    Scheduled             pod/ml-inference-8586798446-9692x               Successfully assigned default/ml-inference-8586798446-9692x to minikube
+19m         Normal    ScalingReplicaSet     deployment/ml-inference                         Scaled up replica set ml-inference-8586798446 from 1 to 3
+19m         Normal    Scheduled             pod/ml-inference-8586798446-7bgs6               Successfully assigned default/ml-inference-8586798446-7bgs6 to minikube
+19m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu        New size: 3; reason: cpu resource utilization (percentage of request) above target
+19m         Normal    Created               pod/ml-inference-8586798446-7bgs6               Container created
+19m         Normal    Started               pod/ml-inference-8586798446-7bgs6               Container started
+19m         Normal    Started               pod/ml-inference-8586798446-9692x               Container started
+19m         Normal    Created               pod/ml-inference-8586798446-9692x               Container created
+19m         Normal    Pulled                pod/ml-inference-8586798446-7bgs6               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+19m         Normal    Pulled                pod/ml-inference-8586798446-9692x               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+17m         Normal    Scheduled             pod/ml-inference-8586798446-97fc2               Successfully assigned default/ml-inference-8586798446-97fc2 to minikube
+17m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu        New size: 4; reason: cpu resource utilization (percentage of request) above target
+17m         Normal    Started               pod/ml-inference-8586798446-97fc2               Container started
+17m         Normal    Pulled                pod/ml-inference-8586798446-97fc2               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+17m         Normal    Created               pod/ml-inference-8586798446-97fc2               Container created
+14m         Normal    Killing               pod/ml-inference-8586798446-97fc2               Stopping container ml-inference
+14m         Normal    Killing               pod/ml-inference-8586798446-9692x               Stopping container ml-inference
+14m         Normal    Killing               pod/ml-inference-8586798446-7bgs6               Stopping container ml-inference
+14m         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-cpu        New size: 1; reason: All metrics below target
+14m         Normal    SuccessfulDelete      replicaset/ml-inference-8586798446              (combined from similar events): Deleted pod: ml-inference-8586798446-7bgs6
+14m         Warning   Unhealthy             pod/ml-inference-8586798446-97fc2               Readiness probe failed: Get "http://10.244.0.92:8000/health": dial tcp 10.244.0.92:8000: connect: connection refused
+11m         Normal    ScalingReplicaSet     deployment/ml-inference                         Scaled up replica set ml-inference-8586798446 from 1 to 2
+11m         Normal    Scheduled             pod/ml-inference-8586798446-77c8p               Successfully assigned default/ml-inference-8586798446-77c8p to minikube
+11m         Normal    Started               pod/ml-inference-8586798446-77c8p               Container started
+11m         Normal    Pulled                pod/ml-inference-8586798446-77c8p               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+11m         Normal    Created               pod/ml-inference-8586798446-77c8p               Container created
+10m         Normal    Created               pod/ml-inference-8586798446-97jp9               Container created
+10m         Normal    Pulled                pod/ml-inference-8586798446-97jp9               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+10m         Normal    Started               pod/ml-inference-8586798446-97jp9               Container started
+10m         Normal    Scheduled             pod/ml-inference-8586798446-97jp9               Successfully assigned default/ml-inference-8586798446-97jp9 to minikube
+10m         Normal    Started               pod/ml-inference-8586798446-gjvnc               Container started
+10m         Normal    Scheduled             pod/ml-inference-8586798446-gjvnc               Successfully assigned default/ml-inference-8586798446-gjvnc to minikube
+10m         Normal    Pulled                pod/ml-inference-8586798446-gjvnc               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+10m         Normal    Created               pod/ml-inference-8586798446-gjvnc               Container created
+9m36s       Normal    Created               pod/ml-inference-8586798446-gxkdr               Container created
+9m36s       Normal    Scheduled             pod/ml-inference-8586798446-gxkdr               Successfully assigned default/ml-inference-8586798446-gxkdr to minikube
+9m36s       Normal    Pulled                pod/ml-inference-8586798446-gxkdr               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+9m36s       Normal    Started               pod/ml-inference-8586798446-gxkdr               Container started
+7m6s        Normal    ScalingReplicaSet     deployment/ml-inference                         Scaled down replica set ml-inference-8586798446 from 5 to 4
+7m6s        Normal    Killing               pod/ml-inference-8586798446-97jp9               Stopping container ml-inference
+6m51s       Normal    Killing               pod/ml-inference-8586798446-gxkdr               Stopping container ml-inference
+6m36s       Normal    Killing               pod/ml-inference-8586798446-77c8p               Stopping container ml-inference
+6m36s       Normal    Killing               pod/ml-inference-8586798446-gjvnc               Stopping container ml-inference
+5m36s       Normal    Pulled                pod/ml-inference-8586798446-vrl6b               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+5m36s       Normal    Scheduled             pod/ml-inference-8586798446-vrl6b               Successfully assigned default/ml-inference-8586798446-vrl6b to minikube
+5m36s       Normal    Created               pod/ml-inference-8586798446-vrl6b               Container created
+5m36s       Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 2; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+5m35s       Normal    Started               pod/ml-inference-8586798446-vrl6b               Container started
+4m51s       Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 3; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+4m51s       Normal    SuccessfulCreate      replicaset/ml-inference-8586798446              (combined from similar events): Created pod: ml-inference-8586798446-59fmb
+4m51s       Normal    Scheduled             pod/ml-inference-8586798446-59fmb               Successfully assigned default/ml-inference-8586798446-59fmb to minikube
+4m50s       Normal    Started               pod/ml-inference-8586798446-59fmb               Container started
+4m50s       Normal    Created               pod/ml-inference-8586798446-59fmb               Container created
+4m50s       Normal    Pulled                pod/ml-inference-8586798446-59fmb               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+4m21s       Normal    Scheduled             pod/ml-inference-8586798446-pwsjl               Successfully assigned default/ml-inference-8586798446-pwsjl to minikube
+4m21s       Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 4; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+4m21s       Normal    ScalingReplicaSet     deployment/ml-inference                         Scaled up replica set ml-inference-8586798446 from 3 to 4
+4m20s       Normal    Created               pod/ml-inference-8586798446-pwsjl               Container created
+4m20s       Normal    Pulled                pod/ml-inference-8586798446-pwsjl               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+4m20s       Normal    Started               pod/ml-inference-8586798446-pwsjl               Container started
+3m36s       Normal    Scheduled             pod/ml-inference-8586798446-dkwkj               Successfully assigned default/ml-inference-8586798446-dkwkj to minikube
+3m36s       Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 5; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: ml-inference-keda,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+3m35s       Normal    Pulled                pod/ml-inference-8586798446-dkwkj               Container image "ml-inference:v3" already present on machine and can be accessed by the pod
+3m35s       Normal    Created               pod/ml-inference-8586798446-dkwkj               Container created
+3m35s       Normal    Started               pod/ml-inference-8586798446-dkwkj               Container started
+66s         Normal    Killing               pod/ml-inference-8586798446-dkwkj               Stopping container ml-inference
+66s         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 4; reason: All metrics below target
+55s         Warning   Unhealthy             pod/ml-inference-8586798446-dkwkj               Readiness probe failed: Get "http://10.244.0.100:8000/health": dial tcp 10.244.0.100:8000: connect: connection refused
+51s         Normal    Killing               pod/ml-inference-8586798446-59fmb               Stopping container ml-inference
+51s         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 3; reason: All metrics below target
+40s         Warning   Unhealthy             pod/ml-inference-8586798446-59fmb               Readiness probe failed: Get "http://10.244.0.98:8000/health": dial tcp 10.244.0.98:8000: connect: connection refused
+36s         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 2; reason: All metrics below target
+35s         Normal    Killing               pod/ml-inference-8586798446-pwsjl               Stopping container ml-inference
+25s         Warning   Unhealthy             pod/ml-inference-8586798446-pwsjl               Readiness probe failed: Get "http://10.244.0.99:8000/health": dial tcp 10.244.0.99:8000: connect: connection refused
+20s         Normal    SuccessfulRescale     horizontalpodautoscaler/ml-inference-keda       New size: 1; reason: All metrics below target
+20s         Normal    Killing               pod/ml-inference-8586798446-vrl6b               Stopping container ml-inference
+10s         Warning   Unhealthy             pod/ml-inference-8586798446-vrl6b               Readiness probe failed: Get "http://10.244.0.97:8000/health": dial tcp 10.244.0.97:8000: connect: connection refused
