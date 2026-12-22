@@ -1,0 +1,104 @@
+{
+  "scaler": "keda",
+  "hpa_name": "ml-inference-keda",
+  "load": "bursty",
+  "run": 2,
+  "slo_ms": 500,
+  "experiment": "exp7_v3_open_amp3C",
+  "C_RPS": 20.0,
+  "multiples_of_C": {
+    "normal": 2.0,
+    "bursty_base": 0.25,
+    "bursty_spike": 3.0,
+    "heavy": 8.0
+  },
+  "load_model": "controlled",
+  "targets": {
+    "C_RPS": 20.0,
+    "target_fraction": 0.8,
+    "max_replicas": 10,
+    "window": "1m",
+    "cpu_pct_at_C": 87.55,
+    "cpu_target_pct": 65,
+    "request_rate_target": 16.0,
+    "request_rate_threshold_str": "16",
+    "notes": [
+      "CPU target = measured pod CPU at the request-rate target (16.0 req/s): 66.2% of request"
+    ],
+    "cpu_model": {
+      "passes": 3,
+      "intercept_pct": -16.96,
+      "slope_pct_per_rps": 5.198181818181818
+    }
+  },
+  "max_replicas": 10,
+  "static_replicas": 1,
+  "platform_gate": {
+    "ok": true,
+    "ratio": 1.0002225699404201,
+    "probe_ms": 9.136223496170714,
+    "reference_ms": 9.134190499935357,
+    "factor": 1.5,
+    "checked_at": "2026-12-22T12:57:28+00:00"
+  },
+  "target_url": "http://192.168.49.2:30080",
+  "generator_host": "nitheeshvemula",
+  "user_rps": "1",
+  "load_generator": "openloop",
+  "normal": {
+    "users": 40,
+    "spawn": 4,
+    "seconds": 480
+  },
+  "bursty": {
+    "base": 5,
+    "spike": 60,
+    "lead": 120,
+    "spike_s": 180,
+    "gap": 180,
+    "spikes": 2,
+    "tail": 180,
+    "spawn": 50
+  },
+  "heavy": {
+    "users": 160,
+    "ramp_s": 180,
+    "hold_s": 420,
+    "step_s": 10,
+    "spawn": 50
+  },
+  "sample_interval_s": 2.0,
+  "locust_started_epoch": 1797944255.1041474,
+  "locust_finished_epoch": 1797945106.0458775,
+  "settled_epoch": 1797945107.1480756,
+  "locust_cmd": [
+    "/home/iiitb/ml-inference-autoscaling/.venv/bin/python3",
+    "/home/iiitb/ml-inference-autoscaling/load/openloop.py",
+    "--url",
+    "http://192.168.49.2:30080",
+    "--payload",
+    "/home/iiitb/ml-inference-autoscaling/load/payload.json",
+    "--stages",
+    "[[120, 5], [300, 60], [480, 5], [660, 60], [840, 5]]",
+    "--out",
+    "/home/iiitb/ml-inference-autoscaling/results/exp7_v3_open_amp3C/keda/bursty/run2/requests.csv",
+    "--stats",
+    "/home/iiitb/ml-inference-autoscaling/results/exp7_v3_open_amp3C/keda/bursty/run2/openloop_stats.json",
+    "--timeout",
+    "10",
+    "--max-inflight",
+    "3000"
+  ],
+  "expected": {
+    "min": 1,
+    "max": 10,
+    "iterations": "50",
+    "matrix_size": "256"
+  },
+  "versions": {
+    "locust": "locust 2.47.0 from /home/iiitb/ml-inference-autoscaling/.venv/lib/python3.12/site-packages/locust (Python 3.12.3)",
+    "kubectl": "Client Version: v1.35.11\nKustomize Version: v5.7.1",
+    "minikube": "minikube version: v1.39.0\ncommit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10",
+    "helm": "v3.22.1+gd6c1a0e"
+  }
+}

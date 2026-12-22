@@ -117,3 +117,47 @@ tests/test_scaler_runs.py::test_run[bursty-run2]
 [keda bursty run2] precheck
   platform gate OK: 9.1 ms = 1.00x reference
 [keda bursty run2] load started
+[keda bursty run2] load finished; waiting for replicas to return to 1
+[keda bursty run2] done: requests=24002 p50=10472ms p95=10953ms p99=10986ms failures=22909 peak=1 scale_down=1.901611566543579
+PASSED
+
+================= 1 passed, 15 deselected in 867.83s (0:14:27) =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 16 items / 15 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[keda-cpu bursty run3] precheck
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'pod CPU 500m is not idle', 'HPA current/desired = 1/4', 'HTTP check failed: timed out']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 906m is not idle', 'HPA current/desired = 4/4', 'HTTP check failed: timed out']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 906m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 906m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 906m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 506m is not idle', 'HPA current/desired = 4/4', 'HTTP check failed: timed out']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 506m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 506m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 506m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 506m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 506m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 342m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 342m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 342m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 342m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'pod CPU 342m is not idle', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'HPA current/desired = 4/4']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'deployment readyReplicas != 1', 'HPA current/desired = 4/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'deployment readyReplicas != 1', 'HPA current/desired = 3/3']
+  waiting for clean start: ['expected exactly 1 ready pod(s), found 3', 'HPA current/desired = 3/1']
+  waiting for clean start: ['HPA current/desired = 3/1']
+  platform gate OK: 8.7 ms = 0.95x reference
+[keda-cpu bursty run3] load started
