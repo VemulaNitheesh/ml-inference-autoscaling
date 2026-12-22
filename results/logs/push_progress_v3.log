@@ -1368,3 +1368,138 @@ closed          4.0 keda-cpu               17.26                  9.41          
 
 wrote /home/iiitb/ml-inference-autoscaling/results/v3_analysis/ per_run_v3.csv, medians_v3.csv, tests_v3.csv, target_equivalence_v3.csv and figures
 machine-speed gate ratios before the runs: 0.94 to 1.21
+[main 8d1ad7a] v3 progress: progress   : 40 of 90 runs finished | about 20 h 0 min left
+ 105 files changed, 117177 insertions(+), 37 deletions(-)
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/deployment.yaml
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/events.log
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/hpa.yaml
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/hpa_describe.log
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/locust.log
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/locust.stdout
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/locust_exceptions.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/locust_failures.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/locust_report.html
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/locust_stats.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/locust_stats_history.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/meta.json
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/platform_gate.json
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/pod_lifecycle.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/pods.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/request_logger.py
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/requests.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/shape.py
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/summary.json
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run2/timeseries.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/deployment.yaml
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/hpa.yaml
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/locust.log
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/locust.stdout
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/locust_exceptions.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/locust_failures.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/locust_stats.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/locust_stats_history.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/platform_gate.json
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/pods.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/request_logger.py
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/requests.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/shape.py
+ create mode 100644 results/exp6_v3_closed_amp4C/cpu-hpa/bursty/run3/timeseries.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run2/events.log
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run2/hpa_describe.log
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run2/locust_report.html
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run2/meta.json
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run2/pod_lifecycle.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run2/summary.json
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/deployment.yaml
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/events.log
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/hpa.yaml
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/hpa_describe.log
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/locust.log
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/locust.stdout
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/locust_exceptions.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/locust_failures.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/locust_report.html
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/locust_stats.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/locust_stats_history.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/meta.json
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/platform_gate.json
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/pod_lifecycle.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/pods.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/request_logger.py
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/requests.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/shape.py
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/summary.json
+ create mode 100644 results/exp6_v3_closed_amp4C/keda-cpu/bursty/run3/timeseries.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/deployment.yaml
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/events.log
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/hpa.yaml
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/hpa_describe.log
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/locust.log
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/locust.stdout
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/locust_exceptions.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/locust_failures.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/locust_report.html
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/locust_stats.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/locust_stats_history.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/meta.json
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/platform_gate.json
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/pod_lifecycle.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/pods.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/request_logger.py
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/requests.csv
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/shape.py
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/summary.json
+ create mode 100644 results/exp6_v3_closed_amp4C/keda/bursty/run2/timeseries.csv
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+   5a439af..8d1ad7a  main -> main
+  pushed
+[2026-12-22 08:54:31] push round
+MEDIANS PER CASE
+                              runs  decision1  needed_emp1  ready_onset2  peak_replicas  under_emp  over_emp  slow1  slow2  slo_violation_duration_s  slo_violation_rate  failed_share  replica_minutes  rmin_per_1k_ok  cpu_ms_per_request
+stage  amplitude_C scaler                                                                                                                                                                                                                 
+closed 2.0         cpu-hpa     10      48.70          NaN           2.0            3.5        0.5       0.0  23.85  43.63                     150.0                0.26           0.0            34.69            3.07               13.65
+                   keda        10      37.72          NaN           1.0            3.0        1.0       0.0  18.51  18.45                      90.0                0.16           0.0            31.39            2.34               13.47
+                   keda-cpu    10      81.72        87.72           3.0            4.0        0.0       0.0  39.35  36.57                     175.0                0.32           0.0            37.34            3.84               14.50
+       4.0         cpu-hpa      5      51.72          NaN           5.0            5.0        NaN       NaN  42.29  37.68                     310.0                0.35           0.0            51.54            3.50               18.06
+                   keda         4      37.71          NaN           1.0            5.0        NaN       NaN  37.30  40.16                     320.0                0.33           0.0            43.95            2.97               19.94
+                   keda-cpu     5      67.71          NaN           3.0            7.0        NaN       NaN  33.71  37.14                     285.0                0.31           0.0            55.24            3.66               17.35
+
+SIGNIFICANT COMPARISONS (Holm over all tests of a stage, p < 0.05)
+ stage  amplitude_C                   metric       a        b  median_a  median_b  A12_a_gt_b  p_holm
+closed          2.0                decision1    keda keda-cpu    37.716    81.723        0.00   0.012
+closed          2.0                    slow1    keda keda-cpu    18.511    39.355        0.00   0.012
+closed          2.0                    slow2    keda keda-cpu    18.455    36.566        0.00   0.012
+closed          2.0                   slow60 cpu-hpa     keda    75.251    64.829        1.00   0.012
+closed          2.0                   slow60    keda keda-cpu    64.829    92.775        0.00   0.012
+closed          2.0             ready_onset2 cpu-hpa     keda     2.000     1.000        1.00   0.001
+closed          2.0             ready_onset2    keda keda-cpu     1.000     3.000        0.05   0.011
+closed          2.0            peak_replicas    keda keda-cpu     3.000     4.000        0.10   0.026
+closed          2.0                under_emp    keda keda-cpu     1.000     0.000        0.90   0.026
+closed          2.0 slo_violation_duration_s cpu-hpa     keda   150.000    90.000        1.00   0.009
+closed          2.0 slo_violation_duration_s    keda keda-cpu    90.000   175.000        0.00   0.009
+closed          2.0       slo_violation_rate cpu-hpa     keda     0.258     0.156        1.00   0.012
+closed          2.0       slo_violation_rate    keda keda-cpu     0.156     0.316        0.00   0.012
+closed          2.0          replica_minutes    keda keda-cpu    31.385    37.336        0.00   0.012
+closed          2.0           rmin_per_1k_ok    keda keda-cpu     2.345     3.837        0.00   0.012
+  15 of 72 tests
+
+TARGET EQUIVALENCE (CPU target 65% of request = 162 m; request-rate target 16.0 req/s per pod).
+  ratio 1.0 = both scalers trigger at the same per-pod load; below 0.8 = the CPU target is effectively stricter.
+ stage  amplitude_C   scaler  cpu_ms_per_request  cpu_equivalent_req_s  ratio_to_request_rate_target  pod_cpu_pct_at_rate_target  cpu_target_pct
+closed          2.0  cpu-hpa               13.65                 11.90                          0.74                       87.39              65
+closed          2.0     keda               13.47                 12.07                          0.75                       86.19              65
+closed          2.0 keda-cpu               14.50                 11.20                          0.70                       92.82              65
+closed          4.0  cpu-hpa               18.06                  9.00                          0.56                      115.59              65
+closed          4.0     keda               19.94                  8.15                          0.51                      127.61              65
+closed          4.0 keda-cpu               17.35                  9.37                          0.59                      111.03              65
+
+wrote /home/iiitb/ml-inference-autoscaling/results/v3_analysis/ per_run_v3.csv, medians_v3.csv, tests_v3.csv, target_equivalence_v3.csv and figures
+machine-speed gate ratios before the runs: 0.94 to 1.21
