@@ -1020,3 +1020,51 @@ tests/test_scaler_runs.py::test_run[bursty-run1]   WARNING: the load generator a
 [keda bursty run1] precheck
   platform gate OK: 8.8 ms = 0.97x reference
 [keda bursty run1] load started
+[keda bursty run1] load finished; waiting for replicas to return to 1
+[keda bursty run1] done: requests=24002 p50=10471ms p95=10952ms p99=10985ms failures=22911 peak=1 scale_down=1.8932268619537354
+PASSED
+
+======================== 1 passed in 869.08s (0:14:29) =========================
+=== warm-up exp9_v4_ingress_amp3C: keda-ingress (discarded) Fri Dec 25 11:11:19 PM IST 2026
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[keda-ingress bursty run1] precheck
+  waiting for clean start: ['pod CPU 500m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 500m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 501m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 501m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 501m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 500m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 323m is not idle']
+  waiting for clean start: ['pod CPU 323m is not idle']
+  waiting for clean start: ['pod CPU 323m is not idle']
+  waiting for clean start: ['pod CPU 323m is not idle']
+  waiting for clean start: ['pod CPU 323m is not idle']
+  platform gate OK: 9.0 ms = 0.99x reference
+[keda-ingress bursty run1] load started
+[keda-ingress bursty run1] load finished; waiting for replicas to return to 1
+[keda-ingress bursty run1] done: requests=24002 p50=15ms p95=10831ms p99=10965ms failures=7151 peak=4 scale_down=173.90334343910217
+PASSED
+
+======================== 1 passed in 1066.93s (0:17:46) ========================
+=== warm-up exp9_v4_ingress_amp3C: cpu-hpa (discarded) Fri Dec 25 11:29:06 PM IST 2026
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[cpu-hpa bursty run1] precheck
+  platform gate OK: 8.9 ms = 0.98x reference
+[cpu-hpa bursty run1] load started

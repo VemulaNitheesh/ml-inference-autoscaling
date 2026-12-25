@@ -40,10 +40,12 @@ block   scaler  failed_pct_run1  failed_pct_median_runs_2plus  runs_with_failure
    d3 keda-cpu            33.52                         33.59                  10                    0.36
 
 DISCARDED WARM-UP RUNS
-             block   scaler  failed_pct  peak_replicas
-exp8_v4_open_amp3C  cpu-hpa       32.89              7
-exp8_v4_open_amp3C     keda       95.49              1
-exp8_v4_open_amp3C keda-cpu       36.03              6
+                block       scaler  failed_pct  peak_replicas
+   exp8_v4_open_amp3C      cpu-hpa       32.89              7
+   exp8_v4_open_amp3C         keda       95.49              1
+   exp8_v4_open_amp3C     keda-cpu       36.03              6
+exp9_v4_ingress_amp3C         keda       95.45              1
+exp9_v4_ingress_amp3C keda-ingress       29.79              4
 
 HOW OFTEN EACH SCALER RAN FIRST IN A REPETITION (random order check)
 block  repetitions  first_cpu-hpa  first_keda  first_keda-cpu
