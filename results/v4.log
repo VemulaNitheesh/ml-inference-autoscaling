@@ -1068,3 +1068,38 @@ tests/test_scaler_runs.py::test_run[bursty-run1]
 [cpu-hpa bursty run1] precheck
   platform gate OK: 8.9 ms = 0.98x reference
 [cpu-hpa bursty run1] load started
+[cpu-hpa bursty run1] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run1] done: requests=24002 p50=14ms p95=10850ms p99=10982ms failures=7514 peak=5 scale_down=217.8983290195465
+PASSED
+
+======================== 1 passed in 894.88s (0:14:54) =========================
+===== exp9_v4_ingress_amp3C: i3, amplitude 3C, arms [cpu-hpa keda keda-ingress], attempt 1 (Fri Dec 25 11:44:01 PM IST 2026)
+=== 2026-12-25 23:44:02  [exp3] cpu-hpa  bursty  run1/10
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[cpu-hpa bursty run1] precheck
+  platform gate OK: 8.7 ms = 0.95x reference
+[cpu-hpa bursty run1] load started
+[cpu-hpa bursty run1] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run1] done: requests=24002 p50=1087ms p95=10861ms p99=10977ms failures=8722 peak=5 scale_down=221.90631484985352
+PASSED
+
+======================== 1 passed in 898.69s (0:14:58) =========================
+=== 2026-12-25 23:59:01  [exp3] keda  bursty  run1/10
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[keda bursty run1] precheck
+  platform gate OK: 8.8 ms = 0.96x reference
+[keda bursty run1] load started

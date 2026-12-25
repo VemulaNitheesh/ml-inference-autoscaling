@@ -4,6 +4,7 @@ block scaler
 d3    cpu-hpa     10                      0            50.87           44.44            54.65          0.34                     370.0            6.5            3.96               15.30        56.87        0.0          0.0                             0.71                                 0.01
       keda        10                     10           180.00           99.92            14.23          0.95                     720.0            1.0           23.09               14.17          NaN        1.0          1.0                              NaN                                 0.01
       keda-cpu    10                      0            42.86           47.43            51.82          0.34                     377.5            5.0            3.80               15.64        48.86        0.0          0.0                             0.70                                 0.01
+i3    cpu-hpa      1                      0            41.87           57.20            49.60          0.36                     415.0            5.0            4.30               15.87        45.87        0.0          0.0                             0.64                                 1.01
 
 PRIMARY TESTS (9 tests; Holm within a block over 9, and over all)
 block          metric       a        b  n_a  n_b  median_a  median_b  A12_a_gt_b      p  p_holm_block  p_holm_all_primary
@@ -38,18 +39,21 @@ block   scaler  failed_pct_run1  failed_pct_median_runs_2plus  runs_with_failure
    d3  cpu-hpa            41.10                         34.03                  10                    0.08
    d3     keda            95.49                         95.46                  10                   -0.09
    d3 keda-cpu            33.52                         33.59                  10                    0.36
+   i3  cpu-hpa            36.34                           NaN                   1                     NaN
 
 DISCARDED WARM-UP RUNS
                 block       scaler  failed_pct  peak_replicas
    exp8_v4_open_amp3C      cpu-hpa       32.89              7
    exp8_v4_open_amp3C         keda       95.49              1
    exp8_v4_open_amp3C     keda-cpu       36.03              6
+exp9_v4_ingress_amp3C      cpu-hpa       31.31              5
 exp9_v4_ingress_amp3C         keda       95.45              1
 exp9_v4_ingress_amp3C keda-ingress       29.79              4
 
 HOW OFTEN EACH SCALER RAN FIRST IN A REPETITION (random order check)
-block  repetitions  first_cpu-hpa  first_keda  first_keda-cpu
-   d3           10              6           2               2
+block  repetitions  first_cpu-hpa  first_keda  first_keda-cpu  first_keda-ingress
+   d3           10              6           2             2.0                 NaN
+   i3            1              1           0             NaN                 0.0
 
 SHARE OF THE OFFERED RATE THAT EACH COUNTER SAW DURING THE SPIKES (median over runs)
                 pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
@@ -57,7 +61,8 @@ block scaler
 d3    cpu-hpa                              0.71                                 0.01
       keda                                  NaN                                 0.01
       keda-cpu                             0.70                                 0.01
+i3    cpu-hpa                              0.64                                 1.01
 
 CENSORING: runs without any scale-up decision are counted as 180 s for decision_time_s (column runs_without_scale_up above).
-machine-speed gate ratios before the runs: 0.96 to 1.09
+machine-speed gate ratios before the runs: 0.95 to 1.09
 open-loop generator: 0 requests dropped by the in-flight cap, schedule lag p99 at most 2.7 ms
