@@ -1338,3 +1338,34 @@ machine-speed gate ratios before the runs: 0.95 to 1.09
 open-loop generator: 0 requests dropped by the in-flight cap, schedule lag p99 at most 2.7 ms
 
 wrote /home/iiitb/ml-inference-autoscaling/results/v4_analysis/per_run_v4.csv, medians_v4.csv, tests_v4.csv, order_effects_v4.csv, report_v4.txt
+[main af6267c] v4 progress: progress   : 35 of 90 runs finished | about 22 h 0 min left (warm-ups not counted)
+ 41 files changed, 45628 insertions(+), 9 deletions(-)
+ create mode 100644 results/exp9_v4_ingress_amp3C/cpu-hpa/bursty/run2/events.log
+ create mode 100644 results/exp9_v4_ingress_amp3C/cpu-hpa/bursty/run2/hpa_describe.log
+ create mode 100644 results/exp9_v4_ingress_amp3C/cpu-hpa/bursty/run2/meta.json
+ create mode 100644 results/exp9_v4_ingress_amp3C/cpu-hpa/bursty/run2/openloop_stats.json
+ create mode 100644 results/exp9_v4_ingress_amp3C/cpu-hpa/bursty/run2/pod_lifecycle.csv
+ create mode 100644 results/exp9_v4_ingress_amp3C/cpu-hpa/bursty/run2/summary.json
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/deployment.yaml
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/events.log
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/hpa.yaml
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/hpa_describe.log
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/meta.json
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/openloop.stdout
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/openloop_stats.json
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/platform_gate.json
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/pod_lifecycle.csv
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/pods.csv
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/requests.csv
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/summary.json
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda-ingress/bursty/run2/timeseries.csv
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda/bursty/run2/deployment.yaml
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda/bursty/run2/hpa.yaml
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda/bursty/run2/openloop.stdout
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda/bursty/run2/platform_gate.json
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda/bursty/run2/pods.csv
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda/bursty/run2/requests.csv
+ create mode 100644 results/exp9_v4_ingress_amp3C/keda/bursty/run2/timeseries.csv
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+   c218992..af6267c  main -> main
+  pushed
