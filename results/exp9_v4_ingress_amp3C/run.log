@@ -424,3 +424,19 @@ tests/test_scaler_runs.py::test_run[bursty-run7]
   waiting for clean start: ['expected exactly 1 ready pod(s), found 4', 'HPA current/desired = 4/1']
   platform gate OK: 8.8 ms = 0.97x reference
 [cpu-hpa bursty run7] load started
+[cpu-hpa bursty run7] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run7] done: requests=24002 p50=2067ms p95=10879ms p99=10978ms failures=10278 peak=6 scale_down=347.9071228504181
+PASSED
+
+======================== 1 passed in 1345.77s (0:22:25) ========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run7] 
+[keda-ingress bursty run7] precheck
+  platform gate OK: 9.2 ms = 1.00x reference
+[keda-ingress bursty run7] load started
