@@ -1313,3 +1313,51 @@ tests/test_scaler_runs.py::test_run[bursty-run4]
 [cpu-hpa bursty run4] precheck
   platform gate OK: 9.0 ms = 0.99x reference
 [cpu-hpa bursty run4] load started
+[cpu-hpa bursty run4] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run4] done: requests=24002 p50=13ms p95=10804ms p99=10954ms failures=6127 peak=7 scale_down=187.91730284690857
+PASSED
+
+======================== 1 passed in 864.86s (0:14:24) =========================
+=== 2026-12-26 02:38:00  [exp3] keda  bursty  run4/10
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run4] 
+[keda bursty run4] precheck
+  platform gate OK: 9.1 ms = 1.00x reference
+[keda bursty run4] load started
+[keda bursty run4] load finished; waiting for replicas to return to 1
+[keda bursty run4] done: requests=24002 p50=10456ms p95=10937ms p99=10986ms failures=22925 peak=1 scale_down=1.8998634815216064
+PASSED
+
+======================== 1 passed in 867.06s (0:14:27) =========================
+=== 2026-12-26 02:52:28  [exp3] keda  bursty  run5/10
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run5] 
+[keda bursty run5] precheck
+  waiting for clean start: ['pod CPU 500m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 501m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 501m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 501m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 500m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 500m is not idle', 'HTTP check failed: timed out']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 500m is not idle']
+  waiting for clean start: ['pod CPU 373m is not idle']
+  waiting for clean start: ['pod CPU 373m is not idle']
+  waiting for clean start: ['pod CPU 373m is not idle']
+  waiting for clean start: ['pod CPU 373m is not idle']
+  waiting for clean start: ['pod CPU 373m is not idle']
+  waiting for clean start: ['pod CPU 373m is not idle']
+  platform gate OK: 8.9 ms = 0.97x reference
+[keda bursty run5] load started
