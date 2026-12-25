@@ -1,0 +1,34 @@
+# Lets Prometheus scrape the ingress-nginx controller (metrics port 10254) every 5 s, like the service itself.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ingress-nginx-metrics-v4
+  namespace: ingress-nginx
+  labels:
+    app: ingress-nginx-metrics-v4
+spec:
+  selector:
+    app.kubernetes.io/name: ingress-nginx
+    app.kubernetes.io/component: controller
+  ports:
+    - name: metrics
+      port: 10254
+      targetPort: 10254
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ingress-nginx-v4
+  namespace: ingress-nginx
+  labels:
+    release: prom
+spec:
+  namespaceSelector:
+    matchNames: [ingress-nginx]
+  selector:
+    matchLabels:
+      app: ingress-nginx-metrics-v4
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 5s

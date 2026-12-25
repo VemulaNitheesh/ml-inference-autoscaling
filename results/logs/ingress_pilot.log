@@ -1,0 +1,98 @@
+===== exp9_v4_pilot_amp3C: pilot, amplitude 3C, arms [keda-ingress], attempt 1 (Fri Dec 25 12:56:24 PM IST 2026)
+=== 2026-12-25 12:56:25  [exp3] keda-ingress  bursty  run1/3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run1] 
+[keda-ingress bursty run1] precheck
+  platform gate OK: 8.9 ms = 0.98x reference
+[keda-ingress bursty run1] load started
+[keda-ingress bursty run1] load finished; waiting for replicas to return to 1
+[keda-ingress bursty run1] done: requests=24002 p50=16ms p95=10827ms p99=10962ms failures=6501 peak=4 scale_down=169.90902757644653
+PASSED
+
+======================== 1 passed in 860.00s (0:14:19) =========================
+=== 2026-12-25 13:10:45  [exp3] keda-ingress  bursty  run2/3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run2] 
+[keda-ingress bursty run2] precheck
+  platform gate OK: 8.9 ms = 0.97x reference
+[keda-ingress bursty run2] load started
+[keda-ingress bursty run2] load finished; waiting for replicas to return to 1
+[keda-ingress bursty run2] done: requests=24002 p50=16ms p95=10849ms p99=10968ms failures=7171 peak=4 scale_down=183.90269136428833
+PASSED
+
+======================== 1 passed in 860.97s (0:14:20) =========================
+=== 2026-12-25 13:25:07  [exp3] keda-ingress  bursty  run3/3
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run3] 
+[keda-ingress bursty run3] precheck
+  platform gate OK: 9.0 ms = 0.99x reference
+[keda-ingress bursty run3] load started
+[keda-ingress bursty run3] load finished; waiting for replicas to return to 1
+[keda-ingress bursty run3] done: requests=24002 p50=16ms p95=10851ms p99=10968ms failures=8156 peak=4 scale_down=179.90931582450867
+PASSED
+
+======================== 1 passed in 856.96s (0:14:16) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 10 items / 9 deselected / 1 selected
+
+tests/test_scaler_runs.py::test_aggregate 
+keda-ingress / bursty (3 runs): mean +- std (CV %)
+  p50_ms                        15.73 +-     0.12  (CV 0.7%)
+  p95_ms                     10842.43 +-    13.30  (CV 0.1%)
+  p99_ms                     10965.93 +-     3.76  (CV 0.0%)
+  throughput_rps                28.58 +-     0.00  (CV 0.0%)
+  failure_rate                   0.30 +-     0.03  (CV 11.4%)
+  peak_replicas                  4.00 +-     0.00  (CV 0.0%)
+  scale_response_mean_s         21.88 +-     5.29  (CV 24.2%)
+  time_to_peak_s                72.55 +-     8.09  (CV 11.1%)
+  scale_down_s                 177.91 +-     7.21  (CV 4.1%)
+  replica_minutes               42.44 +-     0.32  (CV 0.7%)
+  pooled p50/p95/p99 (ms): 16 / 10835 / 10968
+PASSED
+
+======================= 1 passed, 9 deselected in 0.13s ========================
+== 1. CPU-ms per request (flag: >1.5x or <1/1.5 of the median of the same load)
+Empty DataFrame
+Columns: [scaler, load, run, cpu_ms_per_request, cpu_ratio_to_load_median]
+Index: []
+   overall median 17.4 CPU-ms/request; range 17.3-17.5
+
+== 2. Failed requests vs pod removal
+      scaler   load  run  failures  failures_near_pod_removal  pod_removals
+keda-ingress bursty run1      6501                          0             6
+keda-ingress bursty run2      7171                          0             6
+keda-ingress bursty run3      8156                          0             6
+   0 of 21828 failures fall within [-6 s,+2 s] of a pod removal
+
+== 3. Server in-flight gauge over client outstanding requests (runs with >=5 outstanding)
+              count  mean   min   max
+scaler                               
+keda-ingress    3.0  0.04  0.02  0.06
+
+Wrote results/exp9_v4_pilot_amp3C/anomalies.csv
+no completed runs under results/exp9_v4_pilot_amp3C
+Done. Results in results/exp9_v4_pilot_amp3C (failures, if any, in failures.log)
+exp9_v4_pilot_amp3C complete (3 runs)
+PILOT DONE (Fri Dec 25 01:39:26 PM IST 2026)

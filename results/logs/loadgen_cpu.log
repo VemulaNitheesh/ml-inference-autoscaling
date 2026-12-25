@@ -1,0 +1,14 @@
+=== generator CPU: 40 req/s on 4 static pods, order ['open', 'closed', 'open', 'closed', 'open', 'closed']
+  open   40 req/s on 4 pods: 9.39 ms/request (net of idle 9.31), generator 0.033 cores, host busy 0.088, p95 11 ms
+  closed 40 req/s on 4 pods: 16.13 ms/request (net of idle 15.93), generator 0.037 cores, host busy 0.14, p95 510 ms
+  open   40 req/s on 4 pods: 8.09 ms/request (net of idle 7.44), generator 0.033 cores, host busy 0.092, p95 10 ms
+  closed 40 req/s on 4 pods: 17.51 ms/request (net of idle 17.24), generator 0.038 cores, host busy 0.153, p95 526 ms
+  open   40 req/s on 4 pods: 8.16 ms/request (net of idle 7.96), generator 0.033 cores, host busy 0.09, p95 10 ms
+  closed 40 req/s on 4 pods: 17.13 ms/request (net of idle 16.88), generator 0.038 cores, host busy 0.15, p95 511 ms
+
+SUMMARY (medians):
+  closed: {'cpu_ms_per_request': 17.13, 'cpu_ms_per_request_net_of_idle': 16.88, 'generator_cores': 0.038, 'host_busy_share': 0.15, 'served_rps': 40.0, 'p95_ms': 511}
+  open  : {'cpu_ms_per_request': 8.16, 'cpu_ms_per_request_net_of_idle': 7.96, 'generator_cores': 0.033, 'host_busy_share': 0.09, 'served_rps': 40.0, 'p95_ms': 10}
+  extra_pod_cpu_cores_closed_vs_open: 0.359
+  extra_generator_cores_closed_vs_open: 0.005
+Saved results/v4/loadgen_cpu.json

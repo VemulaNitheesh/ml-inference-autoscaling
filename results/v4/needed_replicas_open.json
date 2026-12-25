@@ -1,0 +1,51 @@
+{
+  "amps": {
+    "2": {
+      "rate": 40,
+      "needed": 1,
+      "tests": [
+        {
+          "p95_ms": 10,
+          "fail_rate": 0.0,
+          "rps": 40.0,
+          "passed": true,
+          "k": 1
+        },
+        {
+          "p95_ms": 10,
+          "fail_rate": 0.0,
+          "rps": 40.0,
+          "passed": true,
+          "k": 1,
+          "confirm": true
+        }
+      ]
+    },
+    "3": {
+      "rate": 60,
+      "needed": 2,
+      "tests": [
+        {
+          "p95_ms": 13,
+          "fail_rate": 0.0,
+          "rps": 60.0,
+          "passed": true,
+          "k": 2
+        },
+        {
+          "p95_ms": 14,
+          "fail_rate": 0.0,
+          "rps": 60.0,
+          "passed": true,
+          "k": 2,
+          "confirm": true
+        }
+      ]
+    }
+  },
+  "C_RPS": 20.0,
+  "slo_ms": 500,
+  "seconds": 180,
+  "generator": "open loop (load/openloop.py)",
+  "rule": "p95 <= 500 ms, no failed request, throughput >= 85% of offered rate, passed twice in a row"
+}

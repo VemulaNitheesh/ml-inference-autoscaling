@@ -1,0 +1,11 @@
+
+C per pass: [30.0, 20.0, 22.0, 20.0, 20.0] | median 20.0 | allowed 16.0 - 24.0
+  pass 1: C=30.0  plateau 28.3 req/s  cost@20 users 6.9 ms  probe 6.7 ms  clock 2121 MHz  load 0.9  restarts [1]->[1]
+  pass 2: C=20.0  plateau 28.4 req/s  cost@20 users 11.5 ms  probe 8.9 ms  clock 3944 MHz  load 0.3  restarts [1]->[1]
+  pass 3: C=22.0  plateau 28.6 req/s  cost@20 users 11.4 ms  probe 8.9 ms  clock 3788 MHz  load 0.7  restarts [1]->[1]
+  pass 4: C=20.0  plateau 28.2 req/s  cost@20 users 10.9 ms  probe 9.1 ms  clock 2258 MHz  load 0.5  restarts [1]->[1]
+  pass 5: C=20.0  plateau 26.6 req/s  cost@20 users 7.2 ms  probe 9.1 ms  clock 3559 MHz  load 0.3  restarts [1]->[1]
+
+VERDICT: NOT CONSISTENT
+STOP: the single-pod capacity is not reproducible, so the targets (16 req/s, 65% CPU) rest on an unstable calibration.
+Send this output to the assistant before anything else is run.

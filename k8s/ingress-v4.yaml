@@ -1,0 +1,21 @@
+# Routes http://<minikube ip>/ to the service (host-less rule). Used only by the ingress variant of the v4 experiment.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ml-inference
+  namespace: default
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "10"
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ml-inference
+                port:
+                  number: 8000

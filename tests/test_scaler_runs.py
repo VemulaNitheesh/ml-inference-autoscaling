@@ -43,12 +43,13 @@ SCALER_SETTINGS = {
     "hpa-inflight": {"hpa": "ml-inference-inflight", "manifest": GENERATED / "hpa-inflight.yaml"},
     "keda": {"hpa": "ml-inference-keda", "manifest": GENERATED / "scaledobject-keda.yaml"},
     "keda-cpu": {"hpa": "ml-inference-keda-cpu", "manifest": GENERATED / "scaledobject-keda-cpu.yaml"},
+    "keda-ingress": {"hpa": "ml-inference-keda-ingress", "manifest": GENERATED / "scaledobject-keda-ingress.yaml"},
     "static": {"hpa": None, "manifest": None},   # fixed replica count: noise-floor control
 }
 if SCALER not in SCALER_SETTINGS:
     raise SystemExit(f"SCALER must be one of {list(SCALER_SETTINGS)}, got {SCALER!r}")
 HPA_NAME = os.environ.get("HPA_NAME", SCALER_SETTINGS[SCALER]["hpa"])
-SCALEDOBJECT_NAME = os.environ.get("SCALEDOBJECT_NAME", "ml-inference-keda-cpu" if SCALER == "keda-cpu" else "ml-inference-keda")
+SCALEDOBJECT_NAME = os.environ.get("SCALEDOBJECT_NAME", {"keda-cpu": "ml-inference-keda-cpu", "keda-ingress": "ml-inference-keda-ingress"}.get(SCALER, "ml-inference-keda"))
 PROM_URL = os.environ.get("PROM_URL", "http://localhost:9090")  # needed for the in-flight total
 DEPLOYMENT = "ml-inference"
 LABEL = "app=ml-inference"
@@ -350,7 +351,7 @@ def check_targets(spec):
             v = metric_number(m["pods"]["target"].get("averageValue"))
             if v is None or abs(v - TARGETS["request_rate_target"]) > 1e-6:
                 out.append(f"request-rate target is {v}, expected {TARGETS['request_rate_target']}")
-        if SCALER == "keda" and m.get("type") == "External":
+        if SCALER in ("keda", "keda-ingress") and m.get("type") == "External":
             v = metric_number(m["external"]["target"].get("averageValue"))
             if v is None or abs(v - TARGETS["request_rate_target"]) > 1e-6:
                 out.append(f"KEDA HPA target is {v}, expected {TARGETS['request_rate_target']}")
@@ -391,7 +392,7 @@ def check_cluster():
         else:
             problems += check_targets(spec)
 
-    if SCALER in ("keda", "keda-cpu"):
+    if SCALER in ("keda", "keda-cpu", "keda-ingress"):
         so = kube_json("get", "scaledobject", SCALEDOBJECT_NAME)
         if not so:
             problems.append(f"ScaledObject {SCALEDOBJECT_NAME} not found")
@@ -403,7 +404,7 @@ def check_cluster():
             trig = next((t for t in so.get("spec", {}).get("triggers", []) if t.get("type") == want), None)
             if not trig:
                 problems.append(f"ScaledObject has no {want} trigger")
-            elif SCALER == "keda" and TARGETS and trig.get("metadata", {}).get("threshold") != TARGETS["request_rate_threshold_str"]:
+            elif SCALER in ("keda", "keda-ingress") and TARGETS and trig.get("metadata", {}).get("threshold") != TARGETS["request_rate_threshold_str"]:
                 problems.append(f"KEDA threshold is {trig.get('metadata', {}).get('threshold')}, "
                                 f"expected {TARGETS['request_rate_threshold_str']}")
             elif SCALER == "keda-cpu" and TARGETS and str(trig.get("metadata", {}).get("value")) != str(TARGETS["cpu_target_pct"]):
@@ -782,7 +783,7 @@ def activate_scaler():
         return
     for name in ("ml-inference-cpu", "ml-inference-inflight"):
         sh("kubectl", "delete", "hpa", name, "--ignore-not-found")
-    for _so in ("ml-inference-keda", "ml-inference-keda-cpu"):   # also removes KEDA's HPA
+    for _so in ("ml-inference-keda", "ml-inference-keda-cpu", "ml-inference-keda-ingress"):   # also removes KEDA's HPA
         sh("kubectl", "delete", "scaledobject", _so, "--ignore-not-found")
     sh("kubectl", "scale", "deployment", DEPLOYMENT, f"--replicas={STATIC_REPLICAS if SCALER == 'static' else 1}")
     sh("kubectl", "rollout", "status", f"deployment/{DEPLOYMENT}", "--timeout=300s", timeout=330)
@@ -825,7 +826,7 @@ def gate_check(run_dir):
                     "calibration (or SKIP_GATE=1 to disable the gate)")
     attempts, deadline = [], time.time() + GATE_WAIT_S
     while True:
-        res = P.gate(service_url(), ref, GATE_FACTOR)
+        res = P.gate(os.environ.get("GATE_URL") or service_url(), ref, GATE_FACTOR)
         attempts.append(res)
         (run_dir / "platform_gate.json").write_text(json.dumps({"attempts": attempts, "passed": res["ok"]}, indent=2))
         if res["ok"]:

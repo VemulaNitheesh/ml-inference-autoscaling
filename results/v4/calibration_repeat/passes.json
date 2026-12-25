@@ -1,0 +1,2547 @@
+[
+  {
+    "pass": 1,
+    "before": {
+      "machine": {
+        "time": "2026-12-24T03:28:53+00:00",
+        "loadavg": [
+          0.87646484375,
+          1.12939453125,
+          0.81689453125
+        ],
+        "cpu_mhz_mean": 2121,
+        "cpu_mhz_min": 400,
+        "governor": "performance"
+      },
+      "pods": [
+        {
+          "name": "ml-inference-8586798446-g97f2",
+          "uid": "e469318d-f3ab-42d0-a97b-b8559693bc34",
+          "started": "2026-12-21T15:29:10Z",
+          "restarts": 1,
+          "last_state": {
+            "terminated": {
+              "containerID": "containerd://df7eb4ee321575d7badc01cf744ea6095f9e918dca671db1bff6412424085841",
+              "exitCode": 255,
+              "finishedAt": "2026-12-24T03:16:08Z",
+              "reason": "Unknown",
+              "startedAt": "2026-12-21T15:29:10Z"
+            }
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "env": {
+            "CPU_WORKLOAD_ITERATIONS": "50",
+            "CPU_WORKLOAD_MATRIX_SIZE": "256"
+          },
+          "image": "ml-inference:v3"
+        }
+      ],
+      "probe": {
+        "ok": true,
+        "ratio": 0.7300369967190962,
+        "probe_ms": 6.668297000032908,
+        "reference_ms": 9.134190499935357,
+        "factor": 1.5,
+        "checked_at": "2026-12-24T03:28:55+00:00"
+      }
+    },
+    "after": {
+      "machine": {
+        "time": "2026-12-24T03:48:57+00:00",
+        "loadavg": [
+          0.54638671875,
+          0.93701171875,
+          1.068359375
+        ],
+        "cpu_mhz_mean": 2400,
+        "cpu_mhz_min": 524,
+        "governor": "performance"
+      },
+      "pods": [
+        {
+          "name": "ml-inference-8586798446-g97f2",
+          "uid": "e469318d-f3ab-42d0-a97b-b8559693bc34",
+          "started": "2026-12-21T15:29:10Z",
+          "restarts": 1,
+          "last_state": {
+            "terminated": {
+              "containerID": "containerd://df7eb4ee321575d7badc01cf744ea6095f9e918dca671db1bff6412424085841",
+              "exitCode": 255,
+              "finishedAt": "2026-12-24T03:16:08Z",
+              "reason": "Unknown",
+              "startedAt": "2026-12-21T15:29:10Z"
+            }
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "env": {
+            "CPU_WORKLOAD_ITERATIONS": "50",
+            "CPU_WORKLOAD_MATRIX_SIZE": "256"
+          },
+          "image": "ml-inference:v3"
+        }
+      ]
+    },
+    "C": 30.0,
+    "cpu_pct_at_C": 89.9,
+    "plateau_rps": 28.3,
+    "plateau_cpu_pct": 200.2,
+    "cpu_ms_per_request_at_plateau": 17.7,
+    "cpu_ms_per_request_at_20_users": 6.9,
+    "table": [
+      {
+        "users": 2,
+        "rps": 2.0,
+        "p50_ms": 15,
+        "p95_ms": 16,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 2.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.03
+      },
+      {
+        "users": 4,
+        "rps": 4.0,
+        "p50_ms": 15,
+        "p95_ms": 17,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 8.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.061
+      },
+      {
+        "users": 6,
+        "rps": 6.0,
+        "p50_ms": 15,
+        "p95_ms": 17,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 16.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.089
+      },
+      {
+        "users": 8,
+        "rps": 8.0,
+        "p50_ms": 15,
+        "p95_ms": 41,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 17.9,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.175
+      },
+      {
+        "users": 10,
+        "rps": 10.0,
+        "p50_ms": 16,
+        "p95_ms": 53,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 20.4,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.258
+      },
+      {
+        "users": 12,
+        "rps": 12.0,
+        "p50_ms": 24,
+        "p95_ms": 95,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 26.1,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.458
+      },
+      {
+        "users": 14,
+        "rps": 14.0,
+        "p50_ms": 47,
+        "p95_ms": 105,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 33.6,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.742
+      },
+      {
+        "users": 16,
+        "rps": 16.0,
+        "p50_ms": 49,
+        "p95_ms": 116,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 39.9,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.938
+      },
+      {
+        "users": 18,
+        "rps": 18.0,
+        "p50_ms": 82,
+        "p95_ms": 168,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 48.4,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 1.452
+      },
+      {
+        "users": 20,
+        "rps": 20.0,
+        "p50_ms": 99,
+        "p95_ms": 181,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 54.9,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 1.833
+      },
+      {
+        "users": 22,
+        "rps": 22.0,
+        "p50_ms": 112,
+        "p95_ms": 227,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 63.6,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 2.412
+      },
+      {
+        "users": 24,
+        "rps": 24.0,
+        "p50_ms": 123,
+        "p95_ms": 234,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 70.5,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 2.954
+      },
+      {
+        "users": 26,
+        "rps": 26.0,
+        "p50_ms": 166,
+        "p95_ms": 254,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 79.6,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 3.515
+      },
+      {
+        "users": 28,
+        "rps": 28.0,
+        "p50_ms": 175,
+        "p95_ms": 274,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 85.8,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 4.148
+      },
+      {
+        "users": 30,
+        "rps": 30.0,
+        "p50_ms": 195,
+        "p95_ms": 299,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 94.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 4.92
+      },
+      {
+        "users": 32,
+        "rps": 31.85,
+        "p50_ms": 727,
+        "p95_ms": 1208,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 99.7,
+        "inflight_gauge": 16.571,
+        "inflight_littles_law": 20.635
+      },
+      {
+        "users": 34,
+        "rps": 28.95,
+        "p50_ms": 1189,
+        "p95_ms": 1301,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 107.2,
+        "inflight_gauge": 34.0,
+        "inflight_littles_law": 33.969
+      },
+      {
+        "users": 36,
+        "rps": 29.0,
+        "p50_ms": 1254,
+        "p95_ms": 1395,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 141.5,
+        "inflight_gauge": 35.857,
+        "inflight_littles_law": 36.277
+      },
+      {
+        "users": 38,
+        "rps": 28.65,
+        "p50_ms": 1314,
+        "p95_ms": 1488,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 187.2,
+        "inflight_gauge": 37.857,
+        "inflight_littles_law": 37.836
+      },
+      {
+        "users": 40,
+        "rps": 28.4,
+        "p50_ms": 1408,
+        "p95_ms": 1590,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 192.7,
+        "inflight_gauge": 39.714,
+        "inflight_littles_law": 40.1
+      },
+      {
+        "users": 42,
+        "rps": 28.4,
+        "p50_ms": 1494,
+        "p95_ms": 1662,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 41.714,
+        "inflight_littles_law": 42.078
+      },
+      {
+        "users": 44,
+        "rps": 28.5,
+        "p50_ms": 1573,
+        "p95_ms": 1716,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 44.0,
+        "inflight_littles_law": 44.308
+      },
+      {
+        "users": 46,
+        "rps": 28.2,
+        "p50_ms": 1621,
+        "p95_ms": 1834,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 45.571,
+        "inflight_littles_law": 46.016
+      },
+      {
+        "users": 48,
+        "rps": 28.0,
+        "p50_ms": 1697,
+        "p95_ms": 1918,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 47.714,
+        "inflight_littles_law": 47.518
+      },
+      {
+        "users": 50,
+        "rps": 28.0,
+        "p50_ms": 1792,
+        "p95_ms": 1985,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 49.714,
+        "inflight_littles_law": 49.995
+      },
+      {
+        "users": 52,
+        "rps": 28.4,
+        "p50_ms": 1829,
+        "p95_ms": 2034,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 51.857,
+        "inflight_littles_law": 52.162
+      },
+      {
+        "users": 54,
+        "rps": 28.05,
+        "p50_ms": 1912,
+        "p95_ms": 2110,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 54.0,
+        "inflight_littles_law": 53.937
+      },
+      {
+        "users": 56,
+        "rps": 27.6,
+        "p50_ms": 1989,
+        "p95_ms": 2241,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 56.0,
+        "inflight_littles_law": 54.945
+      },
+      {
+        "users": 58,
+        "rps": 28.45,
+        "p50_ms": 2050,
+        "p95_ms": 2242,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 57.429,
+        "inflight_littles_law": 58.385
+      },
+      {
+        "users": 60,
+        "rps": 28.25,
+        "p50_ms": 2132,
+        "p95_ms": 2390,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 60.0,
+        "inflight_littles_law": 60.359
+      },
+      {
+        "users": 62,
+        "rps": 28.4,
+        "p50_ms": 2191,
+        "p95_ms": 2396,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 61.714,
+        "inflight_littles_law": 61.97
+      },
+      {
+        "users": 64,
+        "rps": 28.45,
+        "p50_ms": 2254,
+        "p95_ms": 2485,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 64.0,
+        "inflight_littles_law": 64.067
+      },
+      {
+        "users": 66,
+        "rps": 28.45,
+        "p50_ms": 2326,
+        "p95_ms": 2525,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 66.0,
+        "inflight_littles_law": 66.071
+      },
+      {
+        "users": 68,
+        "rps": 28.2,
+        "p50_ms": 2404,
+        "p95_ms": 2657,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 67.714,
+        "inflight_littles_law": 67.813
+      },
+      {
+        "users": 70,
+        "rps": 27.8,
+        "p50_ms": 2500,
+        "p95_ms": 2706,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 69.857,
+        "inflight_littles_law": 69.52
+      },
+      {
+        "users": 72,
+        "rps": 28.3,
+        "p50_ms": 2551,
+        "p95_ms": 2764,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 72.0,
+        "inflight_littles_law": 72.201
+      },
+      {
+        "users": 74,
+        "rps": 28.45,
+        "p50_ms": 2636,
+        "p95_ms": 2809,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 74.0,
+        "inflight_littles_law": 74.628
+      },
+      {
+        "users": 76,
+        "rps": 28.3,
+        "p50_ms": 2693,
+        "p95_ms": 2874,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 75.429,
+        "inflight_littles_law": 75.757
+      },
+      {
+        "users": 78,
+        "rps": 28.2,
+        "p50_ms": 2769,
+        "p95_ms": 2942,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 78.0,
+        "inflight_littles_law": 77.575
+      },
+      {
+        "users": 80,
+        "rps": 25.3,
+        "p50_ms": 2826,
+        "p95_ms": 3024,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 79.714,
+        "inflight_littles_law": 71.768
+      }
+    ]
+  },
+  {
+    "pass": 2,
+    "before": {
+      "machine": {
+        "time": "2026-12-24T03:50:55+00:00",
+        "loadavg": [
+          0.2822265625,
+          0.7041015625,
+          0.96533203125
+        ],
+        "cpu_mhz_mean": 3944,
+        "cpu_mhz_min": 3508,
+        "governor": "performance"
+      },
+      "pods": [
+        {
+          "name": "ml-inference-8586798446-g97f2",
+          "uid": "e469318d-f3ab-42d0-a97b-b8559693bc34",
+          "started": "2026-12-21T15:29:10Z",
+          "restarts": 1,
+          "last_state": {
+            "terminated": {
+              "containerID": "containerd://df7eb4ee321575d7badc01cf744ea6095f9e918dca671db1bff6412424085841",
+              "exitCode": 255,
+              "finishedAt": "2026-12-24T03:16:08Z",
+              "reason": "Unknown",
+              "startedAt": "2026-12-21T15:29:10Z"
+            }
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "env": {
+            "CPU_WORKLOAD_ITERATIONS": "50",
+            "CPU_WORKLOAD_MATRIX_SIZE": "256"
+          },
+          "image": "ml-inference:v3"
+        }
+      ],
+      "probe": {
+        "ok": true,
+        "ratio": 0.9795251697839923,
+        "probe_ms": 8.94716950028851,
+        "reference_ms": 9.134190499935357,
+        "factor": 1.5,
+        "checked_at": "2026-12-24T03:50:57+00:00"
+      }
+    },
+    "after": {
+      "machine": {
+        "time": "2026-12-24T04:11:00+00:00",
+        "loadavg": [
+          1.0341796875,
+          1.212890625,
+          0.9697265625
+        ],
+        "cpu_mhz_mean": 2256,
+        "cpu_mhz_min": 595,
+        "governor": "performance"
+      },
+      "pods": [
+        {
+          "name": "ml-inference-8586798446-g97f2",
+          "uid": "e469318d-f3ab-42d0-a97b-b8559693bc34",
+          "started": "2026-12-21T15:29:10Z",
+          "restarts": 1,
+          "last_state": {
+            "terminated": {
+              "containerID": "containerd://df7eb4ee321575d7badc01cf744ea6095f9e918dca671db1bff6412424085841",
+              "exitCode": 255,
+              "finishedAt": "2026-12-24T03:16:08Z",
+              "reason": "Unknown",
+              "startedAt": "2026-12-21T15:29:10Z"
+            }
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "env": {
+            "CPU_WORKLOAD_ITERATIONS": "50",
+            "CPU_WORKLOAD_MATRIX_SIZE": "256"
+          },
+          "image": "ml-inference:v3"
+        }
+      ]
+    },
+    "C": 20.0,
+    "cpu_pct_at_C": 87.0,
+    "plateau_rps": 28.4,
+    "plateau_cpu_pct": 200.2,
+    "cpu_ms_per_request_at_plateau": 17.6,
+    "cpu_ms_per_request_at_20_users": 11.5,
+    "table": [
+      {
+        "users": 2,
+        "rps": 2.0,
+        "p50_ms": 21,
+        "p95_ms": 24,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 0.8,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.043
+      },
+      {
+        "users": 4,
+        "rps": 4.0,
+        "p50_ms": 21,
+        "p95_ms": 25,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 8.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.086
+      },
+      {
+        "users": 6,
+        "rps": 6.0,
+        "p50_ms": 25,
+        "p95_ms": 76,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 17.6,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.25
+      },
+      {
+        "users": 8,
+        "rps": 8.0,
+        "p50_ms": 77,
+        "p95_ms": 149,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 20.7,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.528
+      },
+      {
+        "users": 10,
+        "rps": 10.0,
+        "p50_ms": 149,
+        "p95_ms": 173,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 24.8,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 1.049
+      },
+      {
+        "users": 12,
+        "rps": 12.0,
+        "p50_ms": 180,
+        "p95_ms": 254,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 36.8,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 1.76
+      },
+      {
+        "users": 14,
+        "rps": 14.0,
+        "p50_ms": 229,
+        "p95_ms": 327,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 52.8,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 2.631
+      },
+      {
+        "users": 16,
+        "rps": 16.0,
+        "p50_ms": 287,
+        "p95_ms": 356,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 65.3,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 3.623
+      },
+      {
+        "users": 18,
+        "rps": 18.0,
+        "p50_ms": 326,
+        "p95_ms": 406,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 82.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 4.734
+      },
+      {
+        "users": 20,
+        "rps": 20.0,
+        "p50_ms": 380,
+        "p95_ms": 452,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 91.9,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 6.175
+      },
+      {
+        "users": 22,
+        "rps": 22.0,
+        "p50_ms": 442,
+        "p95_ms": 535,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 105.2,
+        "inflight_gauge": 9.0,
+        "inflight_littles_law": 8.099
+      },
+      {
+        "users": 24,
+        "rps": 24.0,
+        "p50_ms": 500,
+        "p95_ms": 564,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 116.2,
+        "inflight_gauge": 13.714,
+        "inflight_littles_law": 9.806
+      },
+      {
+        "users": 26,
+        "rps": 26.0,
+        "p50_ms": 533,
+        "p95_ms": 604,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 130.8,
+        "inflight_gauge": 18.143,
+        "inflight_littles_law": 11.69
+      },
+      {
+        "users": 28,
+        "rps": 28.0,
+        "p50_ms": 595,
+        "p95_ms": 670,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 142.8,
+        "inflight_gauge": 22.0,
+        "inflight_littles_law": 14.074
+      },
+      {
+        "users": 30,
+        "rps": 30.0,
+        "p50_ms": 645,
+        "p95_ms": 739,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 158.8,
+        "inflight_gauge": 23.571,
+        "inflight_littles_law": 16.419
+      },
+      {
+        "users": 32,
+        "rps": 30.45,
+        "p50_ms": 1080,
+        "p95_ms": 1202,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 171.1,
+        "inflight_gauge": 30.714,
+        "inflight_littles_law": 30.082
+      },
+      {
+        "users": 34,
+        "rps": 28.85,
+        "p50_ms": 1194,
+        "p95_ms": 1301,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 187.6,
+        "inflight_gauge": 33.857,
+        "inflight_littles_law": 34.166
+      },
+      {
+        "users": 36,
+        "rps": 28.95,
+        "p50_ms": 1263,
+        "p95_ms": 1394,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 192.9,
+        "inflight_gauge": 35.857,
+        "inflight_littles_law": 36.289
+      },
+      {
+        "users": 38,
+        "rps": 28.55,
+        "p50_ms": 1316,
+        "p95_ms": 1485,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 38.0,
+        "inflight_littles_law": 37.874
+      },
+      {
+        "users": 40,
+        "rps": 28.8,
+        "p50_ms": 1398,
+        "p95_ms": 1573,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 39.571,
+        "inflight_littles_law": 40.15
+      },
+      {
+        "users": 42,
+        "rps": 28.7,
+        "p50_ms": 1484,
+        "p95_ms": 1624,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 41.714,
+        "inflight_littles_law": 42.232
+      },
+      {
+        "users": 44,
+        "rps": 28.45,
+        "p50_ms": 1570,
+        "p95_ms": 1724,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 43.857,
+        "inflight_littles_law": 44.118
+      },
+      {
+        "users": 46,
+        "rps": 28.45,
+        "p50_ms": 1613,
+        "p95_ms": 1809,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 46.0,
+        "inflight_littles_law": 46.273
+      },
+      {
+        "users": 48,
+        "rps": 28.15,
+        "p50_ms": 1691,
+        "p95_ms": 1893,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 48.0,
+        "inflight_littles_law": 47.658
+      },
+      {
+        "users": 50,
+        "rps": 28.5,
+        "p50_ms": 1719,
+        "p95_ms": 2001,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 50.0,
+        "inflight_littles_law": 49.831
+      },
+      {
+        "users": 52,
+        "rps": 28.4,
+        "p50_ms": 1817,
+        "p95_ms": 2012,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 52.0,
+        "inflight_littles_law": 51.815
+      },
+      {
+        "users": 54,
+        "rps": 28.3,
+        "p50_ms": 1902,
+        "p95_ms": 2108,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 53.714,
+        "inflight_littles_law": 53.845
+      },
+      {
+        "users": 56,
+        "rps": 28.25,
+        "p50_ms": 1982,
+        "p95_ms": 2181,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 56.0,
+        "inflight_littles_law": 55.696
+      },
+      {
+        "users": 58,
+        "rps": 28.45,
+        "p50_ms": 2022,
+        "p95_ms": 2296,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 58.0,
+        "inflight_littles_law": 57.899
+      },
+      {
+        "users": 60,
+        "rps": 28.4,
+        "p50_ms": 2115,
+        "p95_ms": 2320,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 59.571,
+        "inflight_littles_law": 60.064
+      },
+      {
+        "users": 62,
+        "rps": 28.1,
+        "p50_ms": 2200,
+        "p95_ms": 2401,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 62.0,
+        "inflight_littles_law": 61.818
+      },
+      {
+        "users": 64,
+        "rps": 28.15,
+        "p50_ms": 2277,
+        "p95_ms": 2475,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 63.857,
+        "inflight_littles_law": 63.632
+      },
+      {
+        "users": 66,
+        "rps": 28.2,
+        "p50_ms": 2319,
+        "p95_ms": 2505,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 66.0,
+        "inflight_littles_law": 65.741
+      },
+      {
+        "users": 68,
+        "rps": 28.45,
+        "p50_ms": 2399,
+        "p95_ms": 2587,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 68.0,
+        "inflight_littles_law": 68.101
+      },
+      {
+        "users": 70,
+        "rps": 28.7,
+        "p50_ms": 2467,
+        "p95_ms": 2628,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 69.857,
+        "inflight_littles_law": 70.256
+      },
+      {
+        "users": 72,
+        "rps": 28.75,
+        "p50_ms": 2504,
+        "p95_ms": 2697,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 71.429,
+        "inflight_littles_law": 72.085
+      },
+      {
+        "users": 74,
+        "rps": 28.65,
+        "p50_ms": 2602,
+        "p95_ms": 2797,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 73.857,
+        "inflight_littles_law": 74.451
+      },
+      {
+        "users": 76,
+        "rps": 28.5,
+        "p50_ms": 2680,
+        "p95_ms": 2826,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 75.857,
+        "inflight_littles_law": 75.804
+      },
+      {
+        "users": 78,
+        "rps": 28.5,
+        "p50_ms": 2733,
+        "p95_ms": 2910,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 77.286,
+        "inflight_littles_law": 78.045
+      },
+      {
+        "users": 80,
+        "rps": 25.7,
+        "p50_ms": 2798,
+        "p95_ms": 2988,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 80.0,
+        "inflight_littles_law": 71.81
+      }
+    ]
+  },
+  {
+    "pass": 3,
+    "before": {
+      "machine": {
+        "time": "2026-12-24T04:12:57+00:00",
+        "loadavg": [
+          0.6552734375,
+          0.95947265625,
+          0.9013671875
+        ],
+        "cpu_mhz_mean": 3788,
+        "cpu_mhz_min": 2770,
+        "governor": "performance"
+      },
+      "pods": [
+        {
+          "name": "ml-inference-8586798446-g97f2",
+          "uid": "e469318d-f3ab-42d0-a97b-b8559693bc34",
+          "started": "2026-12-21T15:29:10Z",
+          "restarts": 1,
+          "last_state": {
+            "terminated": {
+              "containerID": "containerd://df7eb4ee321575d7badc01cf744ea6095f9e918dca671db1bff6412424085841",
+              "exitCode": 255,
+              "finishedAt": "2026-12-24T03:16:08Z",
+              "reason": "Unknown",
+              "startedAt": "2026-12-21T15:29:10Z"
+            }
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "env": {
+            "CPU_WORKLOAD_ITERATIONS": "50",
+            "CPU_WORKLOAD_MATRIX_SIZE": "256"
+          },
+          "image": "ml-inference:v3"
+        }
+      ],
+      "probe": {
+        "ok": true,
+        "ratio": 0.9784251269967634,
+        "probe_ms": 8.937121499911882,
+        "reference_ms": 9.134190499935357,
+        "factor": 1.5,
+        "checked_at": "2026-12-24T04:12:59+00:00"
+      }
+    },
+    "after": {
+      "machine": {
+        "time": "2026-12-24T04:33:02+00:00",
+        "loadavg": [
+          1.37451171875,
+          0.96875,
+          0.8662109375
+        ],
+        "cpu_mhz_mean": 1560,
+        "cpu_mhz_min": 400,
+        "governor": "performance"
+      },
+      "pods": [
+        {
+          "name": "ml-inference-8586798446-g97f2",
+          "uid": "e469318d-f3ab-42d0-a97b-b8559693bc34",
+          "started": "2026-12-21T15:29:10Z",
+          "restarts": 1,
+          "last_state": {
+            "terminated": {
+              "containerID": "containerd://df7eb4ee321575d7badc01cf744ea6095f9e918dca671db1bff6412424085841",
+              "exitCode": 255,
+              "finishedAt": "2026-12-24T03:16:08Z",
+              "reason": "Unknown",
+              "startedAt": "2026-12-21T15:29:10Z"
+            }
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "env": {
+            "CPU_WORKLOAD_ITERATIONS": "50",
+            "CPU_WORKLOAD_MATRIX_SIZE": "256"
+          },
+          "image": "ml-inference:v3"
+        }
+      ]
+    },
+    "C": 22.0,
+    "cpu_pct_at_C": 97.2,
+    "plateau_rps": 28.6,
+    "plateau_cpu_pct": 200.2,
+    "cpu_ms_per_request_at_plateau": 17.5,
+    "cpu_ms_per_request_at_20_users": 11.4,
+    "table": [
+      {
+        "users": 2,
+        "rps": 2.0,
+        "p50_ms": 21,
+        "p95_ms": 26,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 0.8,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.048
+      },
+      {
+        "users": 4,
+        "rps": 4.0,
+        "p50_ms": 22,
+        "p95_ms": 29,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 11.8,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.091
+      },
+      {
+        "users": 6,
+        "rps": 6.0,
+        "p50_ms": 24,
+        "p95_ms": 73,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 20.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.236
+      },
+      {
+        "users": 8,
+        "rps": 8.0,
+        "p50_ms": 73,
+        "p95_ms": 139,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 23.7,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.492
+      },
+      {
+        "users": 10,
+        "rps": 10.0,
+        "p50_ms": 106,
+        "p95_ms": 182,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 26.4,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.972
+      },
+      {
+        "users": 12,
+        "rps": 12.0,
+        "p50_ms": 164,
+        "p95_ms": 248,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 39.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 1.676
+      },
+      {
+        "users": 14,
+        "rps": 14.0,
+        "p50_ms": 236,
+        "p95_ms": 310,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 48.4,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 2.698
+      },
+      {
+        "users": 16,
+        "rps": 16.0,
+        "p50_ms": 296,
+        "p95_ms": 349,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 64.4,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 3.674
+      },
+      {
+        "users": 18,
+        "rps": 18.0,
+        "p50_ms": 337,
+        "p95_ms": 391,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 76.4,
+        "inflight_gauge": 4.571,
+        "inflight_littles_law": 4.814
+      },
+      {
+        "users": 20,
+        "rps": 20.0,
+        "p50_ms": 387,
+        "p95_ms": 445,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 91.5,
+        "inflight_gauge": 11.286,
+        "inflight_littles_law": 6.222
+      },
+      {
+        "users": 22,
+        "rps": 22.0,
+        "p50_ms": 441,
+        "p95_ms": 496,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 102.8,
+        "inflight_gauge": 15.571,
+        "inflight_littles_law": 7.876
+      },
+      {
+        "users": 24,
+        "rps": 24.0,
+        "p50_ms": 497,
+        "p95_ms": 556,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 117.9,
+        "inflight_gauge": 18.143,
+        "inflight_littles_law": 9.826
+      },
+      {
+        "users": 26,
+        "rps": 26.0,
+        "p50_ms": 547,
+        "p95_ms": 636,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 129.2,
+        "inflight_gauge": 20.0,
+        "inflight_littles_law": 12.119
+      },
+      {
+        "users": 28,
+        "rps": 28.0,
+        "p50_ms": 601,
+        "p95_ms": 677,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 145.9,
+        "inflight_gauge": 21.429,
+        "inflight_littles_law": 14.037
+      },
+      {
+        "users": 30,
+        "rps": 30.0,
+        "p50_ms": 644,
+        "p95_ms": 734,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 158.4,
+        "inflight_gauge": 24.429,
+        "inflight_littles_law": 16.484
+      },
+      {
+        "users": 32,
+        "rps": 28.95,
+        "p50_ms": 1101,
+        "p95_ms": 1222,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 174.6,
+        "inflight_gauge": 32.0,
+        "inflight_littles_law": 31.783
+      },
+      {
+        "users": 34,
+        "rps": 28.95,
+        "p50_ms": 1186,
+        "p95_ms": 1308,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 186.8,
+        "inflight_gauge": 34.0,
+        "inflight_littles_law": 34.031
+      },
+      {
+        "users": 36,
+        "rps": 28.85,
+        "p50_ms": 1247,
+        "p95_ms": 1391,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 194.6,
+        "inflight_gauge": 36.0,
+        "inflight_littles_law": 35.976
+      },
+      {
+        "users": 38,
+        "rps": 29.2,
+        "p50_ms": 1315,
+        "p95_ms": 1490,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 38.0,
+        "inflight_littles_law": 38.482
+      },
+      {
+        "users": 40,
+        "rps": 28.95,
+        "p50_ms": 1403,
+        "p95_ms": 1580,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 39.714,
+        "inflight_littles_law": 40.487
+      },
+      {
+        "users": 42,
+        "rps": 28.8,
+        "p50_ms": 1480,
+        "p95_ms": 1626,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 41.571,
+        "inflight_littles_law": 42.128
+      },
+      {
+        "users": 44,
+        "rps": 28.8,
+        "p50_ms": 1534,
+        "p95_ms": 1739,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 44.0,
+        "inflight_littles_law": 44.289
+      },
+      {
+        "users": 46,
+        "rps": 28.8,
+        "p50_ms": 1601,
+        "p95_ms": 1801,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 45.429,
+        "inflight_littles_law": 46.158
+      },
+      {
+        "users": 48,
+        "rps": 28.65,
+        "p50_ms": 1687,
+        "p95_ms": 1866,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 48.0,
+        "inflight_littles_law": 47.996
+      },
+      {
+        "users": 50,
+        "rps": 28.65,
+        "p50_ms": 1753,
+        "p95_ms": 1941,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 49.714,
+        "inflight_littles_law": 50.159
+      },
+      {
+        "users": 52,
+        "rps": 28.7,
+        "p50_ms": 1811,
+        "p95_ms": 2021,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 52.0,
+        "inflight_littles_law": 52.08
+      },
+      {
+        "users": 54,
+        "rps": 28.6,
+        "p50_ms": 1898,
+        "p95_ms": 2083,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 53.714,
+        "inflight_littles_law": 54.09
+      },
+      {
+        "users": 56,
+        "rps": 28.5,
+        "p50_ms": 1958,
+        "p95_ms": 2188,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 56.0,
+        "inflight_littles_law": 55.653
+      },
+      {
+        "users": 58,
+        "rps": 28.7,
+        "p50_ms": 2004,
+        "p95_ms": 2299,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 58.0,
+        "inflight_littles_law": 57.959
+      },
+      {
+        "users": 60,
+        "rps": 28.35,
+        "p50_ms": 2104,
+        "p95_ms": 2332,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 59.857,
+        "inflight_littles_law": 59.624
+      },
+      {
+        "users": 62,
+        "rps": 28.75,
+        "p50_ms": 2189,
+        "p95_ms": 2371,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 62.0,
+        "inflight_littles_law": 62.368
+      },
+      {
+        "users": 64,
+        "rps": 28.55,
+        "p50_ms": 2246,
+        "p95_ms": 2466,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 64.0,
+        "inflight_littles_law": 64.145
+      },
+      {
+        "users": 66,
+        "rps": 28.75,
+        "p50_ms": 2301,
+        "p95_ms": 2511,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 65.714,
+        "inflight_littles_law": 66.098
+      },
+      {
+        "users": 68,
+        "rps": 28.5,
+        "p50_ms": 2369,
+        "p95_ms": 2599,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 68.0,
+        "inflight_littles_law": 67.625
+      },
+      {
+        "users": 70,
+        "rps": 28.4,
+        "p50_ms": 2467,
+        "p95_ms": 2668,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 69.714,
+        "inflight_littles_law": 69.702
+      },
+      {
+        "users": 72,
+        "rps": 28.55,
+        "p50_ms": 2521,
+        "p95_ms": 2707,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 72.0,
+        "inflight_littles_law": 71.869
+      },
+      {
+        "users": 74,
+        "rps": 28.25,
+        "p50_ms": 2597,
+        "p95_ms": 2799,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 74.0,
+        "inflight_littles_law": 73.244
+      },
+      {
+        "users": 76,
+        "rps": 28.8,
+        "p50_ms": 2662,
+        "p95_ms": 2864,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 76.0,
+        "inflight_littles_law": 76.236
+      },
+      {
+        "users": 78,
+        "rps": 28.55,
+        "p50_ms": 2717,
+        "p95_ms": 2911,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 77.714,
+        "inflight_littles_law": 77.801
+      },
+      {
+        "users": 80,
+        "rps": 25.45,
+        "p50_ms": 2803,
+        "p95_ms": 2996,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 80.0,
+        "inflight_littles_law": 71.382
+      }
+    ]
+  },
+  {
+    "pass": 4,
+    "before": {
+      "machine": {
+        "time": "2026-12-24T04:34:50+00:00",
+        "loadavg": [
+          0.48681640625,
+          0.76611328125,
+          0.8017578125
+        ],
+        "cpu_mhz_mean": 2258,
+        "cpu_mhz_min": 458,
+        "governor": "performance"
+      },
+      "pods": [
+        {
+          "name": "ml-inference-8586798446-g97f2",
+          "uid": "e469318d-f3ab-42d0-a97b-b8559693bc34",
+          "started": "2026-12-21T15:29:10Z",
+          "restarts": 1,
+          "last_state": {
+            "terminated": {
+              "containerID": "containerd://df7eb4ee321575d7badc01cf744ea6095f9e918dca671db1bff6412424085841",
+              "exitCode": 255,
+              "finishedAt": "2026-12-24T03:16:08Z",
+              "reason": "Unknown",
+              "startedAt": "2026-12-21T15:29:10Z"
+            }
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "env": {
+            "CPU_WORKLOAD_ITERATIONS": "50",
+            "CPU_WORKLOAD_MATRIX_SIZE": "256"
+          },
+          "image": "ml-inference:v3"
+        }
+      ],
+      "probe": {
+        "ok": true,
+        "ratio": 0.9989090439795855,
+        "probe_ms": 9.12422549981784,
+        "reference_ms": 9.134190499935357,
+        "factor": 1.5,
+        "checked_at": "2026-12-24T04:34:53+00:00"
+      }
+    },
+    "after": {
+      "machine": {
+        "time": "2026-12-24T04:54:55+00:00",
+        "loadavg": [
+          1.2548828125,
+          0.751953125,
+          0.7587890625
+        ],
+        "cpu_mhz_mean": 3700,
+        "cpu_mhz_min": 3700,
+        "governor": "performance"
+      },
+      "pods": [
+        {
+          "name": "ml-inference-8586798446-g97f2",
+          "uid": "e469318d-f3ab-42d0-a97b-b8559693bc34",
+          "started": "2026-12-21T15:29:10Z",
+          "restarts": 1,
+          "last_state": {
+            "terminated": {
+              "containerID": "containerd://df7eb4ee321575d7badc01cf744ea6095f9e918dca671db1bff6412424085841",
+              "exitCode": 255,
+              "finishedAt": "2026-12-24T03:16:08Z",
+              "reason": "Unknown",
+              "startedAt": "2026-12-21T15:29:10Z"
+            }
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "env": {
+            "CPU_WORKLOAD_ITERATIONS": "50",
+            "CPU_WORKLOAD_MATRIX_SIZE": "256"
+          },
+          "image": "ml-inference:v3"
+        }
+      ]
+    },
+    "C": 20.0,
+    "cpu_pct_at_C": 83.6,
+    "plateau_rps": 28.2,
+    "plateau_cpu_pct": 200.1,
+    "cpu_ms_per_request_at_plateau": 17.7,
+    "cpu_ms_per_request_at_20_users": 10.9,
+    "table": [
+      {
+        "users": 2,
+        "rps": 2.0,
+        "p50_ms": 20,
+        "p95_ms": 21,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 0.8,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.04
+      },
+      {
+        "users": 4,
+        "rps": 4.0,
+        "p50_ms": 24,
+        "p95_ms": 28,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 6.4,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.096
+      },
+      {
+        "users": 6,
+        "rps": 6.0,
+        "p50_ms": 28,
+        "p95_ms": 84,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 20.4,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.251
+      },
+      {
+        "users": 8,
+        "rps": 8.0,
+        "p50_ms": 35,
+        "p95_ms": 96,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 23.6,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.443
+      },
+      {
+        "users": 10,
+        "rps": 10.0,
+        "p50_ms": 95,
+        "p95_ms": 174,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 31.6,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.937
+      },
+      {
+        "users": 12,
+        "rps": 12.0,
+        "p50_ms": 157,
+        "p95_ms": 242,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 38.5,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 1.527
+      },
+      {
+        "users": 14,
+        "rps": 14.0,
+        "p50_ms": 224,
+        "p95_ms": 279,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 55.6,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 2.344
+      },
+      {
+        "users": 16,
+        "rps": 16.0,
+        "p50_ms": 282,
+        "p95_ms": 353,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 62.6,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 3.414
+      },
+      {
+        "users": 18,
+        "rps": 18.0,
+        "p50_ms": 323,
+        "p95_ms": 383,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 80.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 4.545
+      },
+      {
+        "users": 20,
+        "rps": 20.0,
+        "p50_ms": 375,
+        "p95_ms": 461,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 87.2,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 5.925
+      },
+      {
+        "users": 22,
+        "rps": 22.0,
+        "p50_ms": 443,
+        "p95_ms": 531,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 105.2,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 7.891
+      },
+      {
+        "users": 24,
+        "rps": 24.0,
+        "p50_ms": 470,
+        "p95_ms": 551,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 113.3,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 9.166
+      },
+      {
+        "users": 26,
+        "rps": 26.0,
+        "p50_ms": 527,
+        "p95_ms": 589,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 133.6,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 11.107
+      },
+      {
+        "users": 28,
+        "rps": 28.0,
+        "p50_ms": 567,
+        "p95_ms": 654,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 141.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 13.031
+      },
+      {
+        "users": 30,
+        "rps": 30.0,
+        "p50_ms": 629,
+        "p95_ms": 713,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 159.6,
+        "inflight_gauge": 0.857,
+        "inflight_littles_law": 15.741
+      },
+      {
+        "users": 32,
+        "rps": 29.6,
+        "p50_ms": 1100,
+        "p95_ms": 1210,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 167.8,
+        "inflight_gauge": 29.429,
+        "inflight_littles_law": 32.399
+      },
+      {
+        "users": 34,
+        "rps": 29.0,
+        "p50_ms": 1188,
+        "p95_ms": 1305,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 188.4,
+        "inflight_gauge": 34.0,
+        "inflight_littles_law": 34.078
+      },
+      {
+        "users": 36,
+        "rps": 28.85,
+        "p50_ms": 1262,
+        "p95_ms": 1391,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 191.8,
+        "inflight_gauge": 35.714,
+        "inflight_littles_law": 36.032
+      },
+      {
+        "users": 38,
+        "rps": 28.75,
+        "p50_ms": 1321,
+        "p95_ms": 1493,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 38.0,
+        "inflight_littles_law": 38.207
+      },
+      {
+        "users": 40,
+        "rps": 28.75,
+        "p50_ms": 1400,
+        "p95_ms": 1554,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 40.0,
+        "inflight_littles_law": 40.01
+      },
+      {
+        "users": 42,
+        "rps": 28.4,
+        "p50_ms": 1486,
+        "p95_ms": 1630,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 41.857,
+        "inflight_littles_law": 41.826
+      },
+      {
+        "users": 44,
+        "rps": 28.55,
+        "p50_ms": 1532,
+        "p95_ms": 1704,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.3,
+        "inflight_gauge": 43.571,
+        "inflight_littles_law": 43.875
+      },
+      {
+        "users": 46,
+        "rps": 28.5,
+        "p50_ms": 1604,
+        "p95_ms": 1801,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 46.0,
+        "inflight_littles_law": 45.809
+      },
+      {
+        "users": 48,
+        "rps": 28.6,
+        "p50_ms": 1688,
+        "p95_ms": 1888,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 47.429,
+        "inflight_littles_law": 48.114
+      },
+      {
+        "users": 50,
+        "rps": 28.65,
+        "p50_ms": 1740,
+        "p95_ms": 1918,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 50.0,
+        "inflight_littles_law": 50.022
+      },
+      {
+        "users": 52,
+        "rps": 28.1,
+        "p50_ms": 1846,
+        "p95_ms": 2076,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.1,
+        "inflight_gauge": 51.429,
+        "inflight_littles_law": 52.073
+      },
+      {
+        "users": 54,
+        "rps": 28.4,
+        "p50_ms": 1892,
+        "p95_ms": 2104,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 53.286,
+        "inflight_littles_law": 53.538
+      },
+      {
+        "users": 56,
+        "rps": 28.6,
+        "p50_ms": 1964,
+        "p95_ms": 2168,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 56.0,
+        "inflight_littles_law": 55.894
+      },
+      {
+        "users": 58,
+        "rps": 28.55,
+        "p50_ms": 2023,
+        "p95_ms": 2260,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 58.0,
+        "inflight_littles_law": 58.071
+      },
+      {
+        "users": 60,
+        "rps": 28.4,
+        "p50_ms": 2122,
+        "p95_ms": 2354,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.3,
+        "inflight_gauge": 59.429,
+        "inflight_littles_law": 60.242
+      },
+      {
+        "users": 62,
+        "rps": 28.15,
+        "p50_ms": 2194,
+        "p95_ms": 2482,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 61.857,
+        "inflight_littles_law": 61.752
+      },
+      {
+        "users": 64,
+        "rps": 28.4,
+        "p50_ms": 2281,
+        "p95_ms": 2472,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 63.571,
+        "inflight_littles_law": 64.318
+      },
+      {
+        "users": 66,
+        "rps": 28.0,
+        "p50_ms": 2368,
+        "p95_ms": 2601,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 66.0,
+        "inflight_littles_law": 65.592
+      },
+      {
+        "users": 68,
+        "rps": 27.85,
+        "p50_ms": 2416,
+        "p95_ms": 2636,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 68.0,
+        "inflight_littles_law": 67.649
+      },
+      {
+        "users": 70,
+        "rps": 28.0,
+        "p50_ms": 2497,
+        "p95_ms": 2740,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 70.0,
+        "inflight_littles_law": 69.447
+      },
+      {
+        "users": 72,
+        "rps": 26.75,
+        "p50_ms": 2690,
+        "p95_ms": 3124,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.1,
+        "inflight_gauge": 71.857,
+        "inflight_littles_law": 72.615
+      },
+      {
+        "users": 74,
+        "rps": 28.25,
+        "p50_ms": 2602,
+        "p95_ms": 2794,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 74.0,
+        "inflight_littles_law": 73.58
+      },
+      {
+        "users": 76,
+        "rps": 28.3,
+        "p50_ms": 2697,
+        "p95_ms": 2876,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.3,
+        "inflight_gauge": 75.714,
+        "inflight_littles_law": 76.06
+      },
+      {
+        "users": 78,
+        "rps": 28.3,
+        "p50_ms": 2770,
+        "p95_ms": 2941,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 77.857,
+        "inflight_littles_law": 77.976
+      },
+      {
+        "users": 80,
+        "rps": 25.4,
+        "p50_ms": 2812,
+        "p95_ms": 3004,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.1,
+        "inflight_gauge": 79.857,
+        "inflight_littles_law": 71.661
+      }
+    ]
+  },
+  {
+    "pass": 5,
+    "before": {
+      "machine": {
+        "time": "2026-12-24T04:56:53+00:00",
+        "loadavg": [
+          0.3203125,
+          0.57421875,
+          0.69189453125
+        ],
+        "cpu_mhz_mean": 3559,
+        "cpu_mhz_min": 2554,
+        "governor": "performance"
+      },
+      "pods": [
+        {
+          "name": "ml-inference-8586798446-g97f2",
+          "uid": "e469318d-f3ab-42d0-a97b-b8559693bc34",
+          "started": "2026-12-21T15:29:10Z",
+          "restarts": 1,
+          "last_state": {
+            "terminated": {
+              "containerID": "containerd://df7eb4ee321575d7badc01cf744ea6095f9e918dca671db1bff6412424085841",
+              "exitCode": 255,
+              "finishedAt": "2026-12-24T03:16:08Z",
+              "reason": "Unknown",
+              "startedAt": "2026-12-21T15:29:10Z"
+            }
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "env": {
+            "CPU_WORKLOAD_ITERATIONS": "50",
+            "CPU_WORKLOAD_MATRIX_SIZE": "256"
+          },
+          "image": "ml-inference:v3"
+        }
+      ],
+      "probe": {
+        "ok": true,
+        "ratio": 0.9979900243764838,
+        "probe_ms": 9.115830999689933,
+        "reference_ms": 9.134190499935357,
+        "factor": 1.5,
+        "checked_at": "2026-12-24T04:56:55+00:00"
+      }
+    },
+    "after": {
+      "machine": {
+        "time": "2026-12-24T05:16:57+00:00",
+        "loadavg": [
+          1.21240234375,
+          1.00244140625,
+          0.80078125
+        ],
+        "cpu_mhz_mean": 2321,
+        "cpu_mhz_min": 683,
+        "governor": "performance"
+      },
+      "pods": [
+        {
+          "name": "ml-inference-8586798446-g97f2",
+          "uid": "e469318d-f3ab-42d0-a97b-b8559693bc34",
+          "started": "2026-12-21T15:29:10Z",
+          "restarts": 1,
+          "last_state": {
+            "terminated": {
+              "containerID": "containerd://df7eb4ee321575d7badc01cf744ea6095f9e918dca671db1bff6412424085841",
+              "exitCode": 255,
+              "finishedAt": "2026-12-24T03:16:08Z",
+              "reason": "Unknown",
+              "startedAt": "2026-12-21T15:29:10Z"
+            }
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "256Mi"
+            }
+          },
+          "env": {
+            "CPU_WORKLOAD_ITERATIONS": "50",
+            "CPU_WORKLOAD_MATRIX_SIZE": "256"
+          },
+          "image": "ml-inference:v3"
+        }
+      ]
+    },
+    "C": 20.0,
+    "cpu_pct_at_C": 52.4,
+    "plateau_rps": 26.6,
+    "plateau_cpu_pct": 200.0,
+    "cpu_ms_per_request_at_plateau": 18.8,
+    "cpu_ms_per_request_at_20_users": 7.2,
+    "table": [
+      {
+        "users": 2,
+        "rps": 2.0,
+        "p50_ms": 20,
+        "p95_ms": 22,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 0.8,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.041
+      },
+      {
+        "users": 4,
+        "rps": 4.0,
+        "p50_ms": 21,
+        "p95_ms": 26,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 9.7,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.087
+      },
+      {
+        "users": 6,
+        "rps": 6.0,
+        "p50_ms": 24,
+        "p95_ms": 81,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 21.6,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.263
+      },
+      {
+        "users": 8,
+        "rps": 8.0,
+        "p50_ms": 67,
+        "p95_ms": 105,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 23.5,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.47
+      },
+      {
+        "users": 10,
+        "rps": 10.0,
+        "p50_ms": 57,
+        "p95_ms": 176,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 26.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.757
+      },
+      {
+        "users": 12,
+        "rps": 12.0,
+        "p50_ms": 33,
+        "p95_ms": 78,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 33.4,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.487
+      },
+      {
+        "users": 14,
+        "rps": 14.0,
+        "p50_ms": 65,
+        "p95_ms": 135,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 43.2,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 0.863
+      },
+      {
+        "users": 16,
+        "rps": 16.0,
+        "p50_ms": 76,
+        "p95_ms": 148,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 45.1,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 1.191
+      },
+      {
+        "users": 18,
+        "rps": 18.0,
+        "p50_ms": 106,
+        "p95_ms": 170,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 47.6,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 1.571
+      },
+      {
+        "users": 20,
+        "rps": 20.0,
+        "p50_ms": 387,
+        "p95_ms": 464,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 57.2,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 6.335
+      },
+      {
+        "users": 22,
+        "rps": 22.0,
+        "p50_ms": 447,
+        "p95_ms": 510,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 70.0,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 7.946
+      },
+      {
+        "users": 24,
+        "rps": 24.0,
+        "p50_ms": 505,
+        "p95_ms": 567,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 96.7,
+        "inflight_gauge": 0.0,
+        "inflight_littles_law": 9.974
+      },
+      {
+        "users": 26,
+        "rps": 26.0,
+        "p50_ms": 537,
+        "p95_ms": 604,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 132.4,
+        "inflight_gauge": 1.429,
+        "inflight_littles_law": 11.71
+      },
+      {
+        "users": 28,
+        "rps": 28.0,
+        "p50_ms": 601,
+        "p95_ms": 680,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 144.4,
+        "inflight_gauge": 12.143,
+        "inflight_littles_law": 14.198
+      },
+      {
+        "users": 30,
+        "rps": 30.0,
+        "p50_ms": 659,
+        "p95_ms": 755,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 160.4,
+        "inflight_gauge": 16.714,
+        "inflight_littles_law": 16.737
+      },
+      {
+        "users": 32,
+        "rps": 29.1,
+        "p50_ms": 1101,
+        "p95_ms": 1207,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 172.1,
+        "inflight_gauge": 32.0,
+        "inflight_littles_law": 31.843
+      },
+      {
+        "users": 34,
+        "rps": 28.6,
+        "p50_ms": 1196,
+        "p95_ms": 1347,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 187.6,
+        "inflight_gauge": 34.0,
+        "inflight_littles_law": 34.146
+      },
+      {
+        "users": 36,
+        "rps": 28.55,
+        "p50_ms": 1283,
+        "p95_ms": 1405,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 192.9,
+        "inflight_gauge": 36.0,
+        "inflight_littles_law": 36.136
+      },
+      {
+        "users": 38,
+        "rps": 28.0,
+        "p50_ms": 1364,
+        "p95_ms": 1513,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 38.0,
+        "inflight_littles_law": 37.871
+      },
+      {
+        "users": 40,
+        "rps": 28.4,
+        "p50_ms": 1405,
+        "p95_ms": 1590,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 40.0,
+        "inflight_littles_law": 40.175
+      },
+      {
+        "users": 42,
+        "rps": 28.75,
+        "p50_ms": 1490,
+        "p95_ms": 1650,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 41.857,
+        "inflight_littles_law": 42.51
+      },
+      {
+        "users": 44,
+        "rps": 28.15,
+        "p50_ms": 1572,
+        "p95_ms": 1772,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 43.857,
+        "inflight_littles_law": 43.921
+      },
+      {
+        "users": 46,
+        "rps": 28.2,
+        "p50_ms": 1614,
+        "p95_ms": 1815,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 45.0,
+        "inflight_littles_law": 45.956
+      },
+      {
+        "users": 48,
+        "rps": 28.0,
+        "p50_ms": 1697,
+        "p95_ms": 1902,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 48.0,
+        "inflight_littles_law": 47.665
+      },
+      {
+        "users": 50,
+        "rps": 28.35,
+        "p50_ms": 1780,
+        "p95_ms": 1991,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 49.714,
+        "inflight_littles_law": 50.051
+      },
+      {
+        "users": 52,
+        "rps": 28.2,
+        "p50_ms": 1824,
+        "p95_ms": 2083,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 51.714,
+        "inflight_littles_law": 51.995
+      },
+      {
+        "users": 54,
+        "rps": 27.55,
+        "p50_ms": 1929,
+        "p95_ms": 2187,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 54.0,
+        "inflight_littles_law": 53.589
+      },
+      {
+        "users": 56,
+        "rps": 27.8,
+        "p50_ms": 2008,
+        "p95_ms": 2208,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 56.0,
+        "inflight_littles_law": 56.016
+      },
+      {
+        "users": 58,
+        "rps": 26.95,
+        "p50_ms": 2122,
+        "p95_ms": 2399,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 58.0,
+        "inflight_littles_law": 57.388
+      },
+      {
+        "users": 60,
+        "rps": 27.0,
+        "p50_ms": 2203,
+        "p95_ms": 2436,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 60.0,
+        "inflight_littles_law": 59.591
+      },
+      {
+        "users": 62,
+        "rps": 26.6,
+        "p50_ms": 2308,
+        "p95_ms": 2590,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 62.0,
+        "inflight_littles_law": 61.808
+      },
+      {
+        "users": 64,
+        "rps": 26.55,
+        "p50_ms": 2409,
+        "p95_ms": 2618,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 63.857,
+        "inflight_littles_law": 64.066
+      },
+      {
+        "users": 66,
+        "rps": 26.75,
+        "p50_ms": 2496,
+        "p95_ms": 2704,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 65.571,
+        "inflight_littles_law": 66.267
+      },
+      {
+        "users": 68,
+        "rps": 26.4,
+        "p50_ms": 2583,
+        "p95_ms": 2809,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 68.0,
+        "inflight_littles_law": 67.507
+      },
+      {
+        "users": 70,
+        "rps": 26.7,
+        "p50_ms": 2621,
+        "p95_ms": 2811,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 70.0,
+        "inflight_littles_law": 70.13
+      },
+      {
+        "users": 72,
+        "rps": 26.4,
+        "p50_ms": 2710,
+        "p95_ms": 2911,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 72.0,
+        "inflight_littles_law": 71.652
+      },
+      {
+        "users": 74,
+        "rps": 25.4,
+        "p50_ms": 2877,
+        "p95_ms": 3508,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.4,
+        "inflight_gauge": 73.429,
+        "inflight_littles_law": 74.367
+      },
+      {
+        "users": 76,
+        "rps": 26.15,
+        "p50_ms": 2896,
+        "p95_ms": 3128,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.2,
+        "inflight_gauge": 75.714,
+        "inflight_littles_law": 75.715
+      },
+      {
+        "users": 78,
+        "rps": 26.2,
+        "p50_ms": 2963,
+        "p95_ms": 3186,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 77.714,
+        "inflight_littles_law": 77.625
+      },
+      {
+        "users": 80,
+        "rps": 23.6,
+        "p50_ms": 3010,
+        "p95_ms": 3207,
+        "fail_rate": 0.0,
+        "cpu_pct_of_request": 200.0,
+        "inflight_gauge": 79.714,
+        "inflight_littles_law": 71.186
+      }
+    ]
+  }
+]

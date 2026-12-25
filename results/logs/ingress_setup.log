@@ -1,0 +1,15 @@
+
+================================================================
+[12:56:03] ingress controller
+================================================================
+deployment "ingress-nginx-controller" successfully rolled out
+  [ OK ]  controller ready
+  [ OK ]  ingress rule created
+service/ingress-nginx-metrics-v4 unchanged
+servicemonitor.monitoring.coreos.com/ingress-nginx-v4 unchanged
+  [ OK ]  the service answers through the ingress: http://192.168.49.2
+[12:56:04] waiting for Prometheus to scrape the ingress controller (up to 2 min)
+  metric nginx_ingress_controller_nginx_process_requests_total: counter 73 -> 382 after 300 requests through the ingress (300 answered 200)
+  chosen: sum(rate(nginx_ingress_controller_nginx_process_requests_total[1m]))
+  wrote k8s/generated/scaledobject-keda-ingress.yaml (threshold 16 req/s per pod)
+  [ OK ]  ingress variant ready. Load address for it: http://192.168.49.2

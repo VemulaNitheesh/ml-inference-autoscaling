@@ -1,0 +1,770 @@
+[2026-12-25 10:51:57] push round
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
+[main 2dc0423] v4 progress: progress   : 0 of 60 runs finished | about 24 h 0 min left (warm-ups not counted)
+ 157 files changed, 399440 insertions(+), 11 deletions(-)
+ create mode 100644 k8s/ingress-v4.yaml
+ create mode 100644 k8s/monitoring/ingress-metrics-v4.yaml
+ create mode 100644 k8s/templates/scaledobject-keda-ingress.yaml.tpl
+ create mode 100644 results/.state/v4_gate_done
+ create mode 100644 results/.state/v4_loadgen
+ create mode 100644 results/.state/v4_needed_open
+ create mode 100644 results/.state/v4_recal
+ create mode 100644 results/.v4_chain.pid
+ create mode 100644 results/logs/loadgen_cpu.log
+ create mode 100644 results/logs/needed_replicas_open.log
+ create mode 100644 results/logs/push_progress_v4.log
+ create mode 100644 results/logs/recalibration.log
+ create mode 100644 results/logs/start_v4.log
+ create mode 100644 results/v4/calibration_repeat.json
+ create mode 100644 results/v4/calibration_repeat/pass1/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/calibration_repeat/pass1/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/calibration_repeat/pass1/locust.log
+ create mode 100644 results/v4/calibration_repeat/pass1/locust.stdout
+ create mode 100644 results/v4/calibration_repeat/pass1/request_logger.py
+ create mode 100644 results/v4/calibration_repeat/pass1/requests.csv
+ create mode 100644 results/v4/calibration_repeat/pass1/shape.py
+ create mode 100644 results/v4/calibration_repeat/pass1/table.json
+ create mode 100644 results/v4/calibration_repeat/pass2/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/calibration_repeat/pass2/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/calibration_repeat/pass2/locust.log
+ create mode 100644 results/v4/calibration_repeat/pass2/locust.stdout
+ create mode 100644 results/v4/calibration_repeat/pass2/request_logger.py
+ create mode 100644 results/v4/calibration_repeat/pass2/requests.csv
+ create mode 100644 results/v4/calibration_repeat/pass2/shape.py
+ create mode 100644 results/v4/calibration_repeat/pass2/table.json
+ create mode 100644 results/v4/calibration_repeat/pass3/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/calibration_repeat/pass3/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/calibration_repeat/pass3/locust.log
+ create mode 100644 results/v4/calibration_repeat/pass3/locust.stdout
+ create mode 100644 results/v4/calibration_repeat/pass3/request_logger.py
+ create mode 100644 results/v4/calibration_repeat/pass3/requests.csv
+ create mode 100644 results/v4/calibration_repeat/pass3/shape.py
+ create mode 100644 results/v4/calibration_repeat/pass3/table.json
+ create mode 100644 results/v4/calibration_repeat/pass4/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/calibration_repeat/pass4/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/calibration_repeat/pass4/locust.log
+ create mode 100644 results/v4/calibration_repeat/pass4/locust.stdout
+ create mode 100644 results/v4/calibration_repeat/pass4/request_logger.py
+ create mode 100644 results/v4/calibration_repeat/pass4/requests.csv
+ create mode 100644 results/v4/calibration_repeat/pass4/shape.py
+ create mode 100644 results/v4/calibration_repeat/pass4/table.json
+ create mode 100644 results/v4/calibration_repeat/pass5/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/calibration_repeat/pass5/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/calibration_repeat/pass5/locust.log
+ create mode 100644 results/v4/calibration_repeat/pass5/locust.stdout
+ create mode 100644 results/v4/calibration_repeat/pass5/request_logger.py
+ create mode 100644 results/v4/calibration_repeat/pass5/requests.csv
+ create mode 100644 results/v4/calibration_repeat/pass5/shape.py
+ create mode 100644 results/v4/calibration_repeat/pass5/table.json
+ create mode 100644 results/v4/calibration_repeat/passes.json
+ create mode 100644 results/v4/calibration_v3_backup/calibration.json
+ create mode 100644 results/v4/calibration_v3_backup/calibration/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/calibration_v3_backup/calibration/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/calibration_v3_backup/calibration/locust.log
+ create mode 100644 results/v4/calibration_v3_backup/calibration/locust.stdout
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass1/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass1/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass1/locust.log
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass1/locust.stdout
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass1/request_logger.py
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass1/requests.csv
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass1/shape.py
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass1/table.json
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass2/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass2/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass2/locust.log
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass2/locust.stdout
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass2/request_logger.py
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass2/requests.csv
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass2/shape.py
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass2/table.json
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass3/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass3/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass3/locust.log
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass3/locust.stdout
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass3/request_logger.py
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass3/requests.csv
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass3/shape.py
+ create mode 100644 results/v4/calibration_v3_backup/calibration/pass3/table.json
+ create mode 100644 results/v4/calibration_v3_backup/calibration/request_logger.py
+ create mode 100644 results/v4/calibration_v3_backup/calibration/requests.csv
+ create mode 100644 results/v4/calibration_v3_backup/calibration/shape.py
+ create mode 100644 results/v4/loadgen_cpu.json
+ create mode 100644 results/v4/loadgen_cpu/rep1_open/open.stdout
+ create mode 100644 results/v4/loadgen_cpu/rep1_open/openloop_stats.json
+ create mode 100644 results/v4/loadgen_cpu/rep1_open/requests.csv
+ create mode 100644 results/v4/loadgen_cpu/rep2_closed/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/loadgen_cpu/rep2_closed/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/loadgen_cpu/rep2_closed/closed.stdout
+ create mode 100644 results/v4/loadgen_cpu/rep2_closed/locust.log
+ create mode 100644 results/v4/loadgen_cpu/rep2_closed/request_logger.py
+ create mode 100644 results/v4/loadgen_cpu/rep2_closed/requests.csv
+ create mode 100644 results/v4/loadgen_cpu/rep2_closed/shape.py
+ create mode 100644 results/v4/loadgen_cpu/rep3_open/open.stdout
+ create mode 100644 results/v4/loadgen_cpu/rep3_open/openloop_stats.json
+ create mode 100644 results/v4/loadgen_cpu/rep3_open/requests.csv
+ create mode 100644 results/v4/loadgen_cpu/rep4_closed/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/loadgen_cpu/rep4_closed/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/loadgen_cpu/rep4_closed/closed.stdout
+ create mode 100644 results/v4/loadgen_cpu/rep4_closed/locust.log
+ create mode 100644 results/v4/loadgen_cpu/rep4_closed/request_logger.py
+ create mode 100644 results/v4/loadgen_cpu/rep4_closed/requests.csv
+ create mode 100644 results/v4/loadgen_cpu/rep4_closed/shape.py
+ create mode 100644 results/v4/loadgen_cpu/rep5_open/open.stdout
+ create mode 100644 results/v4/loadgen_cpu/rep5_open/openloop_stats.json
+ create mode 100644 results/v4/loadgen_cpu/rep5_open/requests.csv
+ create mode 100644 results/v4/loadgen_cpu/rep6_closed/__pycache__/request_logger.cpython-312.pyc
+ create mode 100644 results/v4/loadgen_cpu/rep6_closed/__pycache__/shape.cpython-312.pyc
+ create mode 100644 results/v4/loadgen_cpu/rep6_closed/closed.stdout
+ create mode 100644 results/v4/loadgen_cpu/rep6_closed/locust.log
+ create mode 100644 results/v4/loadgen_cpu/rep6_closed/request_logger.py
+ create mode 100644 results/v4/loadgen_cpu/rep6_closed/requests.csv
+ create mode 100644 results/v4/loadgen_cpu/rep6_closed/shape.py
+ create mode 100644 results/v4/needed_open/amp2C_k1_t1/open.stdout
+ create mode 100644 results/v4/needed_open/amp2C_k1_t1/openloop_stats.json
+ create mode 100644 results/v4/needed_open/amp2C_k1_t1/requests.csv
+ create mode 100644 results/v4/needed_open/amp2C_k1_t2/open.stdout
+ create mode 100644 results/v4/needed_open/amp2C_k1_t2/openloop_stats.json
+ create mode 100644 results/v4/needed_open/amp2C_k1_t2/requests.csv
+ create mode 100644 results/v4/needed_open/amp3C_k2_t1/open.stdout
+ create mode 100644 results/v4/needed_open/amp3C_k2_t1/openloop_stats.json
+ create mode 100644 results/v4/needed_open/amp3C_k2_t1/requests.csv
+ create mode 100644 results/v4/needed_open/amp3C_k2_t2/open.stdout
+ create mode 100644 results/v4/needed_open/amp3C_k2_t2/openloop_stats.json
+ create mode 100644 results/v4/needed_open/amp3C_k2_t2/requests.csv
+ create mode 100644 results/v4/needed_replicas_open.json
+ create mode 100644 scripts/__pycache__/needed_replicas.cpython-312.pyc
+ create mode 100644 scripts/__pycache__/v4_common.cpython-312.pyc
+ create mode 100644 scripts/analyze_v4.py
+ create mode 100644 scripts/apply_v4_patch.py
+ create mode 100644 scripts/finish_v4.sh
+ create mode 100644 scripts/gate_report_v4.py
+ create mode 100644 scripts/lib_v4.sh
+ create mode 100644 scripts/loadgen_cpu_v4.py
+ create mode 100644 scripts/needed_replicas_open.py
+ create mode 100644 scripts/pilot_verdict_v4.py
+ create mode 100644 scripts/push_progress_v4.sh
+ create mode 100644 scripts/recalibrate_v4.py
+ create mode 100644 scripts/render_ingress_scaler.py
+ create mode 100644 scripts/run_v4_all.sh
+ create mode 100644 scripts/setup_ingress_v4.sh
+ create mode 100644 scripts/signal_logger_v4.py
+ create mode 100644 scripts/start_v4.sh
+ create mode 100644 scripts/status_v4.sh
+ create mode 100644 scripts/v4_common.py
+ create mode 100644 scripts/watch_v4.sh
+ create mode 100644 tests/__pycache__/calibrate_c.cpython-312.pyc
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/VemulaNitheesh/ml-inference-autoscaling.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+  PUSH FAILED (login or network?). Will retry next round.
+[2026-12-25 12:42:21] push round
+[main 78f5b25] v4 progress: progress   : 0 of 90 runs finished | about 36 h 0 min left (warm-ups not counted)
+ 6 files changed, 229 insertions(+), 18 deletions(-)
+ create mode 100644 results/logs/ingress_setup.log
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/VemulaNitheesh/ml-inference-autoscaling.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+  PUSH FAILED (login or network?). Will retry next round.
+[2026-12-25 12:54:04] push round
+[main 9fe483e] v4 progress: progress   : 0 of 90 runs finished | about 36 h 0 min left (warm-ups not counted)
+ 4 files changed, 23 insertions(+), 16 deletions(-)
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/VemulaNitheesh/ml-inference-autoscaling.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+  PUSH FAILED (login or network?). Will retry next round.
+[2026-12-25 13:39:27] push round
+no finished v4 runs found
+  (analysis failed, pushing raw data anyway)
+[main ead3625] v4 progress: progress   : 0 of 90 runs finished | about 36 h 0 min left (warm-ups not counted)
+ 56 files changed, 79844 insertions(+), 8 deletions(-)
+ create mode 100644 k8s/generated/scaledobject-keda-ingress.yaml
+ create mode 100644 results/.state/v4_pilot_done
+ create mode 100644 results/exp9_v4_pilot_amp3C/anomalies.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/environment.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/aggregate.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/deployment.yaml
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/events.log
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/hpa.yaml
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/hpa_describe.log
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/meta.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/openloop.stdout
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/openloop_stats.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/platform_gate.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/pod_lifecycle.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/pods.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/requests.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/summary.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run1/timeseries.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/deployment.yaml
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/events.log
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/hpa.yaml
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/hpa_describe.log
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/meta.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/openloop.stdout
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/openloop_stats.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/platform_gate.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/pod_lifecycle.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/pods.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/requests.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/summary.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run2/timeseries.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/deployment.yaml
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/events.log
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/hpa.yaml
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/hpa_describe.log
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/meta.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/openloop.stdout
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/openloop_stats.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/platform_gate.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/pod_lifecycle.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/pods.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/requests.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/summary.json
+ create mode 100644 results/exp9_v4_pilot_amp3C/keda-ingress/bursty/run3/timeseries.csv
+ create mode 100644 results/exp9_v4_pilot_amp3C/order.log
+ create mode 100644 results/exp9_v4_pilot_amp3C/run.log
+ create mode 100644 results/logs/ingress_pilot.log
+ create mode 100644 results/v4/ingress_query.json
+ create mode 100644 results/v4/ingress_url.txt
+ create mode 100644 results/v4/pilot_verdict.json
+ create mode 100644 results/v4/signals.csv
+ create mode 100644 scripts/__pycache__/analyze_v3.cpython-312.pyc
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/VemulaNitheesh/ml-inference-autoscaling.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+  PUSH FAILED (login or network?). Will retry next round.
+[2026-12-25 13:41:07] push round
+no finished v4 runs found
+  (analysis failed, pushing raw data anyway)
+[main 83153b8] v4 progress: progress   : 0 of 90 runs finished | about 36 h 0 min left (warm-ups not counted)
+ 8 files changed, 260 insertions(+)
+ create mode 100644 results/.v4.pid
+ create mode 100644 results/.v4_config
+ create mode 100644 results/.v4_push.pid
+ create mode 100644 results/v4.log
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/environment.json
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/VemulaNitheesh/ml-inference-autoscaling.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+  PUSH FAILED (login or network?). Will retry next round.
+[2026-12-25 14:42:48] push round
+no finished v4 runs found
+  (analysis failed, pushing raw data anyway)
+[main e5fe98b] v4 progress: progress   : 0 of 90 runs finished | about 36 h 0 min left (warm-ups not counted)
+ 53 files changed, 105889 insertions(+)
+ create mode 100644 results/exp8_v4_open_amp3C/environment.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/timeseries.csv
+ create mode 100644 results/exp8_v4_open_amp3C/order.log
+ create mode 100644 results/exp8_v4_open_amp3C/run.log
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/deployment.yaml
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/events.log
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/hpa.yaml
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/hpa_describe.log
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/meta.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/openloop.stdout
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/openloop_stats.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/platform_gate.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/pod_lifecycle.csv
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/pods.csv
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/requests.csv
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/summary.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/cpu-hpa/bursty/run1/timeseries.csv
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/deployment.yaml
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/events.log
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/hpa.yaml
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/hpa_describe.log
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/meta.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/openloop.stdout
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/openloop_stats.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/platform_gate.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/pod_lifecycle.csv
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/pods.csv
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/requests.csv
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/summary.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda-cpu/bursty/run1/timeseries.csv
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/deployment.yaml
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/events.log
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/hpa.yaml
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/hpa_describe.log
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/meta.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/openloop.stdout
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/openloop_stats.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/platform_gate.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/pod_lifecycle.csv
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/pods.csv
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/requests.csv
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/summary.json
+ create mode 100644 results/warmup_v4_exp8_v4_open_amp3C/keda/bursty/run1/timeseries.csv
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/VemulaNitheesh/ml-inference-autoscaling.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+  PUSH FAILED (login or network?). Will retry next round.
+[2026-12-25 15:44:28] push round
+/home/iiitb/ml-inference-autoscaling/scripts/analyze_v4.py:66: RuntimeWarning: Mean of empty slice
+  pod.append(np.nanmean(sp) if sp else np.nan)
+MEDIANS PER CASE (primary metrics first)
+                runs  runs_without_scale_up  decision_time_s  slow_share_pct  replica_minutes  failed_share  slo_violation_duration_s  peak_replicas  rmin_per_1k_ok  cpu_ms_per_request  needed_emp1  under_emp  no_decision  pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
+block scaler                                                                                                                                                                                                                                                                                       
+d3    cpu-hpa      2                      0            44.88           46.53            54.79          0.32                     325.0            6.5            4.12               16.50        50.88        0.0          0.0                             0.69                                 0.01
+      keda         1                      1           180.00           99.92            14.23          0.95                     720.0            1.0           23.03               14.11          NaN        1.0          1.0                              NaN                                 0.01
+      keda-cpu     1                      0            37.87           49.91            52.40          0.34                     400.0            6.0            3.99               16.20        41.87        0.0          0.0                             0.68                                 0.01
+
+ORDER EFFECTS (repetition 1 against the rest; warm-up runs were discarded)
+block   scaler  failed_pct_run1  failed_pct_median_runs_2plus  runs_with_failures  spearman_run_vs_failed
+   d3  cpu-hpa            41.10                          22.2                   2                     NaN
+   d3     keda            95.49                           NaN                   1                     NaN
+   d3 keda-cpu            33.52                           NaN                   1                     NaN
+
+DISCARDED WARM-UP RUNS
+             block   scaler  failed_pct  peak_replicas
+exp8_v4_open_amp3C  cpu-hpa       32.89              7
+exp8_v4_open_amp3C     keda       95.49              1
+exp8_v4_open_amp3C keda-cpu       36.03              6
+
+HOW OFTEN EACH SCALER RAN FIRST IN A REPETITION (random order check)
+block  repetitions  first_cpu-hpa  first_keda  first_keda-cpu
+   d3            2              1           0               1
+
+SHARE OF THE OFFERED RATE THAT EACH COUNTER SAW DURING THE SPIKES (median over runs)
+                pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
+block scaler                                                                        
+d3    cpu-hpa                              0.69                                 0.01
+      keda                                  NaN                                 0.01
+      keda-cpu                             0.68                                 0.01
+
+CENSORING: runs without any scale-up decision are counted as 180 s for decision_time_s (column runs_without_scale_up above).
+machine-speed gate ratios before the runs: 0.98 to 1.01
+open-loop generator: 0 requests dropped by the in-flight cap, schedule lag p99 at most 1.7 ms
+
+wrote /home/iiitb/ml-inference-autoscaling/results/v4_analysis/per_run_v4.csv, medians_v4.csv, tests_v4.csv, order_effects_v4.csv, report_v4.txt
+[main 3d622f5] v4 progress: progress   : 4 of 90 runs finished | about 34 h 24 min left (warm-ups not counted)
+ 66 files changed, 98547 insertions(+)
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run1/timeseries.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run2/timeseries.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run1/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/timeseries.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run1/timeseries.csv
+ create mode 100644 results/v4_analysis/medians_v4.csv
+ create mode 100644 results/v4_analysis/order_effects_v4.csv
+ create mode 100644 results/v4_analysis/per_run_v4.csv
+ create mode 100644 results/v4_analysis/report_v4.txt
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/VemulaNitheesh/ml-inference-autoscaling.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+  PUSH FAILED (login or network?). Will retry next round.
+[2026-12-25 16:46:18] push round
+/home/iiitb/ml-inference-autoscaling/scripts/analyze_v4.py:66: RuntimeWarning: Mean of empty slice
+  pod.append(np.nanmean(sp) if sp else np.nan)
+MEDIANS PER CASE (primary metrics first)
+                runs  runs_without_scale_up  decision_time_s  slow_share_pct  replica_minutes  failed_share  slo_violation_duration_s  peak_replicas  rmin_per_1k_ok  cpu_ms_per_request  needed_emp1  under_emp  no_decision  pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
+block scaler                                                                                                                                                                                                                                                                                       
+d3    cpu-hpa      3                      0            45.88           41.58            54.50          0.32                     365.0            7.0            3.65               15.20        51.88        0.0          0.0                             0.74                                 0.01
+      keda         3                      3           180.00           99.92            14.23          0.95                     720.0            1.0           23.03               14.11          NaN        1.0          1.0                              NaN                                 0.01
+      keda-cpu     2                      0            44.88           48.72            52.79          0.34                     395.0            5.5            3.94               16.29        49.88        0.0          0.0                             0.66                                 0.01
+
+PRIMARY TESTS (3 tests; Holm within a block over 9, and over all)
+block          metric       a    b  n_a  n_b  median_a  median_b  A12_a_gt_b      p  p_holm_block  p_holm_all_primary
+   d3 decision_time_s cpu-hpa keda    3    3   45.8758  180.0000         0.0 0.0636        0.1908              0.1908
+   d3  slow_share_pct cpu-hpa keda    3    3   41.5774   99.9167         0.0 0.0765        0.1908              0.1908
+   d3 replica_minutes cpu-hpa keda    3    3   54.5033   14.2341         1.0 0.1000        0.1908              0.1908
+  significant after Holm within a block (<0.05): 0; over all: 0
+
+EXPLORATORY comparisons with raw p < 0.01 (no multiplicity claim): 0
+
+ORDER EFFECTS (repetition 1 against the rest; warm-up runs were discarded)
+block   scaler  failed_pct_run1  failed_pct_median_runs_2plus  runs_with_failures  spearman_run_vs_failed
+   d3  cpu-hpa            41.10                         27.23                   3                     NaN
+   d3     keda            95.49                         95.44                   3                     NaN
+   d3 keda-cpu            33.52                         35.30                   2                     NaN
+
+DISCARDED WARM-UP RUNS
+             block   scaler  failed_pct  peak_replicas
+exp8_v4_open_amp3C  cpu-hpa       32.89              7
+exp8_v4_open_amp3C     keda       95.49              1
+exp8_v4_open_amp3C keda-cpu       36.03              6
+
+HOW OFTEN EACH SCALER RAN FIRST IN A REPETITION (random order check)
+block  repetitions  first_cpu-hpa  first_keda  first_keda-cpu
+   d3            3              1           1               1
+
+SHARE OF THE OFFERED RATE THAT EACH COUNTER SAW DURING THE SPIKES (median over runs)
+                pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
+block scaler                                                                        
+d3    cpu-hpa                              0.74                                 0.01
+      keda                                  NaN                                 0.01
+      keda-cpu                             0.66                                 0.01
+
+CENSORING: runs without any scale-up decision are counted as 180 s for decision_time_s (column runs_without_scale_up above).
+machine-speed gate ratios before the runs: 0.96 to 1.01
+open-loop generator: 0 requests dropped by the in-flight cap, schedule lag p99 at most 1.7 ms
+
+wrote /home/iiitb/ml-inference-autoscaling/results/v4_analysis/per_run_v4.csv, medians_v4.csv, tests_v4.csv, order_effects_v4.csv, report_v4.txt
+[main 47c617c] v4 progress: progress   : 8 of 90 runs finished | about 32 h 48 min left (warm-ups not counted)
+ 67 files changed, 90874 insertions(+), 16 deletions(-)
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run3/timeseries.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run2/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/timeseries.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run2/timeseries.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run3/timeseries.csv
+ create mode 100644 results/v4_analysis/tests_v4.csv
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/VemulaNitheesh/ml-inference-autoscaling.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+  PUSH FAILED (login or network?). Will retry next round.
+[2026-12-25 17:47:57] push round
+/home/iiitb/ml-inference-autoscaling/scripts/analyze_v4.py:66: RuntimeWarning: Mean of empty slice
+  pod.append(np.nanmean(sp) if sp else np.nan)
+MEDIANS PER CASE (primary metrics first)
+                runs  runs_without_scale_up  decision_time_s  slow_share_pct  replica_minutes  failed_share  slo_violation_duration_s  peak_replicas  rmin_per_1k_ok  cpu_ms_per_request  needed_emp1  under_emp  no_decision  pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
+block scaler                                                                                                                                                                                                                                                                                       
+d3    cpu-hpa      4                      0            48.87           46.21            52.70          0.34                     367.5            6.0            3.73               15.24        54.87        0.0          0.0                             0.71                                 0.01
+      keda         4                      4           180.00           99.92            14.23          0.95                     720.0            1.0           23.05               14.08          NaN        1.0          1.0                              NaN                                 0.01
+      keda-cpu     3                      0            51.88           47.52            52.40          0.34                     390.0            5.0            3.89               16.20        57.88        0.0          0.0                             0.68                                 0.01
+
+PRIMARY TESTS (9 tests; Holm within a block over 9, and over all)
+block          metric       a        b  n_a  n_b  median_a  median_b  A12_a_gt_b      p  p_holm_block  p_holm_all_primary
+   d3 decision_time_s cpu-hpa     keda    4    4   48.8731  180.0000      0.0000 0.0211        0.1896              0.1896
+   d3 decision_time_s cpu-hpa keda-cpu    4    3   48.8731   51.8760      0.4167 0.8571        1.0000              1.0000
+   d3 decision_time_s    keda keda-cpu    4    3  180.0000   51.8760      1.0000 0.0319        0.2286              0.2286
+   d3  slow_share_pct cpu-hpa     keda    4    4   46.2091   99.9190      0.0000 0.0294        0.2286              0.2286
+   d3  slow_share_pct cpu-hpa keda-cpu    4    3   46.2091   47.5214      0.6667 0.6286        1.0000              1.0000
+   d3  slow_share_pct    keda keda-cpu    4    3   99.9190   47.5214      1.0000 0.0497        0.2487              0.2487
+   d3 replica_minutes cpu-hpa     keda    4    4   52.7031   14.2341      1.0000 0.0286        0.2286              0.2286
+   d3 replica_minutes cpu-hpa keda-cpu    4    3   52.7031   52.4032      0.6667 0.6286        1.0000              1.0000
+   d3 replica_minutes    keda keda-cpu    4    3   14.2341   52.4032      0.0000 0.0571        0.2487              0.2487
+  significant after Holm within a block (<0.05): 0; over all: 0
+
+EXPLORATORY comparisons with raw p < 0.01 (no multiplicity claim): 0
+
+ORDER EFFECTS (repetition 1 against the rest; warm-up runs were discarded)
+block   scaler  failed_pct_run1  failed_pct_median_runs_2plus  runs_with_failures  spearman_run_vs_failed
+   d3  cpu-hpa            41.10                         32.27                   4                    -0.2
+   d3     keda            95.49                         95.46                   4                    -0.4
+   d3 keda-cpu            33.52                         30.05                   3                     NaN
+
+DISCARDED WARM-UP RUNS
+             block   scaler  failed_pct  peak_replicas
+exp8_v4_open_amp3C  cpu-hpa       32.89              7
+exp8_v4_open_amp3C     keda       95.49              1
+exp8_v4_open_amp3C keda-cpu       36.03              6
+
+HOW OFTEN EACH SCALER RAN FIRST IN A REPETITION (random order check)
+block  repetitions  first_cpu-hpa  first_keda  first_keda-cpu
+   d3            4              2           1               1
+
+SHARE OF THE OFFERED RATE THAT EACH COUNTER SAW DURING THE SPIKES (median over runs)
+                pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
+block scaler                                                                        
+d3    cpu-hpa                              0.71                                 0.01
+      keda                                  NaN                                 0.01
+      keda-cpu                             0.68                                 0.01
+
+CENSORING: runs without any scale-up decision are counted as 180 s for decision_time_s (column runs_without_scale_up above).
+machine-speed gate ratios before the runs: 0.96 to 1.01
+open-loop generator: 0 requests dropped by the in-flight cap, schedule lag p99 at most 2.7 ms
+
+wrote /home/iiitb/ml-inference-autoscaling/results/v4_analysis/per_run_v4.csv, medians_v4.csv, tests_v4.csv, order_effects_v4.csv, report_v4.txt
+[main d1e8902] v4 progress: progress   : 11 of 90 runs finished | about 31 h 36 min left (warm-ups not counted)
+ 54 files changed, 102661 insertions(+), 30 deletions(-)
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run4/timeseries.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run3/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run4/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run4/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run4/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run4/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run4/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run4/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run4/timeseries.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run4/timeseries.csv
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/VemulaNitheesh/ml-inference-autoscaling.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+  PUSH FAILED (login or network?). Will retry next round.
+[2026-12-25 18:49:30] push round
+/home/iiitb/ml-inference-autoscaling/scripts/analyze_v4.py:66: RuntimeWarning: Mean of empty slice
+  pod.append(np.nanmean(sp) if sp else np.nan)
+MEDIANS PER CASE (primary metrics first)
+                runs  runs_without_scale_up  decision_time_s  slow_share_pct  replica_minutes  failed_share  slo_violation_duration_s  peak_replicas  rmin_per_1k_ok  cpu_ms_per_request  needed_emp1  under_emp  no_decision  pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
+block scaler                                                                                                                                                                                                                                                                                       
+d3    cpu-hpa      5                      0            51.87           41.58            50.90          0.32                     365.0            5.0            3.65               15.20        57.87        0.0          0.0                             0.74                                 0.01
+      keda         5                      5           180.00           99.92            14.23          0.95                     720.0            1.0           23.07               14.11          NaN        1.0          1.0                              NaN                                 0.01
+      keda-cpu     5                      0            45.88           47.35            50.70          0.34                     365.0            5.0            3.70               15.18        51.88        0.0          0.0                             0.68                                 0.01
+
+PRIMARY TESTS (9 tests; Holm within a block over 9, and over all)
+block          metric       a        b  n_a  n_b  median_a  median_b  A12_a_gt_b      p  p_holm_block  p_holm_all_primary
+   d3 decision_time_s cpu-hpa     keda    5    5   51.8703  180.0000        0.00 0.0075        0.0675              0.0675
+   d3 decision_time_s cpu-hpa keda-cpu    5    5   51.8703   45.8755        0.60 0.6905        1.0000              1.0000
+   d3 decision_time_s    keda keda-cpu    5    5  180.0000   45.8755        1.00 0.0075        0.0675              0.0675
+   d3  slow_share_pct cpu-hpa     keda    5    5   41.5774   99.9213        0.00 0.0119        0.0675              0.0675
+   d3  slow_share_pct cpu-hpa keda-cpu    5    5   41.5774   47.3453        0.60 0.6905        1.0000              1.0000
+   d3  slow_share_pct    keda keda-cpu    5    5   99.9213   47.3453        1.00 0.0119        0.0675              0.0675
+   d3 replica_minutes cpu-hpa     keda    5    5   50.9029   14.2341        1.00 0.0079        0.0675              0.0675
+   d3 replica_minutes cpu-hpa keda-cpu    5    5   50.9029   50.7029        0.64 0.5476        1.0000              1.0000
+   d3 replica_minutes    keda keda-cpu    5    5   14.2341   50.7029        0.00 0.0079        0.0675              0.0675
+  significant after Holm within a block (<0.05): 0; over all: 0
+
+EXPLORATORY comparisons with raw p < 0.01 (no multiplicity claim): 10
+block                   metric       a        b  median_a  median_b      p
+   d3             failed_share cpu-hpa     keda    0.3227    0.9546 0.0079
+   d3             failed_share    keda keda-cpu    0.9546    0.3352 0.0079
+   d3 slo_violation_duration_s cpu-hpa     keda  365.0000  720.0000 0.0075
+   d3 slo_violation_duration_s    keda keda-cpu  720.0000  365.0000 0.0075
+   d3            peak_replicas cpu-hpa     keda    5.0000    1.0000 0.0067
+   d3            peak_replicas    keda keda-cpu    1.0000    5.0000 0.0065
+   d3           rmin_per_1k_ok cpu-hpa     keda    3.6491   23.0699 0.0079
+   d3           rmin_per_1k_ok    keda keda-cpu   23.0699    3.7028 0.0079
+   d3                under_emp cpu-hpa     keda    0.0000    1.0000 0.0040
+   d3                under_emp    keda keda-cpu    1.0000    0.0000 0.0040
+
+ORDER EFFECTS (repetition 1 against the rest; warm-up runs were discarded)
+block   scaler  failed_pct_run1  failed_pct_median_runs_2plus  runs_with_failures  spearman_run_vs_failed
+   d3  cpu-hpa            41.10                         28.20                   5                    -0.3
+   d3     keda            95.49                         95.46                   5                    -0.5
+   d3 keda-cpu            33.52                         29.20                   5                    -0.2
+
+DISCARDED WARM-UP RUNS
+             block   scaler  failed_pct  peak_replicas
+exp8_v4_open_amp3C  cpu-hpa       32.89              7
+exp8_v4_open_amp3C     keda       95.49              1
+exp8_v4_open_amp3C keda-cpu       36.03              6
+
+HOW OFTEN EACH SCALER RAN FIRST IN A REPETITION (random order check)
+block  repetitions  first_cpu-hpa  first_keda  first_keda-cpu
+   d3            6              4           1               1
+
+SHARE OF THE OFFERED RATE THAT EACH COUNTER SAW DURING THE SPIKES (median over runs)
+                pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
+block scaler                                                                        
+d3    cpu-hpa                              0.74                                 0.01
+      keda                                  NaN                                 0.01
+      keda-cpu                             0.68                                 0.01
+
+CENSORING: runs without any scale-up decision are counted as 180 s for decision_time_s (column runs_without_scale_up above).
+machine-speed gate ratios before the runs: 0.96 to 1.01
+open-loop generator: 0 requests dropped by the in-flight cap, schedule lag p99 at most 2.7 ms
+
+wrote /home/iiitb/ml-inference-autoscaling/results/v4_analysis/per_run_v4.csv, medians_v4.csv, tests_v4.csv, order_effects_v4.csv, report_v4.txt
+[main 1329d92] v4 progress: progress   : 15 of 90 runs finished | about 30 h 0 min left (warm-ups not counted)
+ 17 files changed, 24266 insertions(+), 52 deletions(-)
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run6/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run6/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run6/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run6/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run6/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run6/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run6/timeseries.csv
+remote: error: Trace: 5c643a889dcb8545a720ad499de5790f91ff7a330d9623c675a3881c72041147        
+remote: error: See https://gh.io/lfs for more information.        
+remote: error: File results/logs/start_v4.log is 14884.70 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File results/logs/start_v4.log is 14884.69 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File results/logs/start_v4.log is 14884.64 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File results/logs/start_v4.log is 14884.64 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File results/logs/start_v4.log is 11504.53 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File results/logs/start_v4.log is 14884.70 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File results/logs/start_v4.log is 14884.68 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File results/logs/start_v4.log is 14884.67 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File results/logs/start_v4.log is 14884.66 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File results/logs/start_v4.log is 12384.85 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: File results/logs/start_v4.log is 11827.69 MB; this exceeds GitHub's file size limit of 100.00 MB        
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
+remote: pre-receive hook declined
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+ ! [remote rejected] main -> main (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/VemulaNitheesh/ml-inference-autoscaling.git'
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+  PUSH FAILED (login or network?). Will retry next round.
