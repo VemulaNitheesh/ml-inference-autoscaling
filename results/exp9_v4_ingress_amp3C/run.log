@@ -332,3 +332,35 @@ tests/test_scaler_runs.py::test_run[bursty-run5]
 [keda-ingress bursty run5] precheck
   platform gate OK: 9.1 ms = 0.99x reference
 [keda-ingress bursty run5] load started
+[keda-ingress bursty run5] load finished; waiting for replicas to return to 1
+[keda-ingress bursty run5] done: requests=24002 p50=15ms p95=10834ms p99=10968ms failures=7067 peak=4 scale_down=173.91680574417114
+PASSED
+
+======================== 1 passed in 856.83s (0:14:16) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run6] 
+[cpu-hpa bursty run6] precheck
+  platform gate OK: 9.1 ms = 1.00x reference
+[cpu-hpa bursty run6] load started
+[cpu-hpa bursty run6] load finished; waiting for replicas to return to 1
+[cpu-hpa bursty run6] done: requests=24002 p50=13ms p95=10805ms p99=10955ms failures=6306 peak=7 scale_down=201.91956782341003
+PASSED
+
+======================== 1 passed in 878.81s (0:14:38) =========================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/iiitb/ml-inference-autoscaling/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iiitb/ml-inference-autoscaling
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 1 item
+
+tests/test_scaler_runs.py::test_run[bursty-run6] 
+[keda-ingress bursty run6] precheck
+  platform gate OK: 8.9 ms = 0.97x reference
+[keda-ingress bursty run6] load started
