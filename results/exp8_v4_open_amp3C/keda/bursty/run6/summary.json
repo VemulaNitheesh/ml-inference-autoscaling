@@ -1,0 +1,63 @@
+{
+  "requests": 24002,
+  "failures": 22922,
+  "failure_rate": 0.955003749687526,
+  "avg_ms": 10140.696621114908,
+  "p50_ms": 10479.849999999999,
+  "p95_ms": 10944.6,
+  "p99_ms": 10993.7,
+  "max_ms": 10996.3,
+  "throughput_rps": 28.220698041108065,
+  "slo_violation_rate": 0.9743771352387302,
+  "load_duration_s": 850.5104999542236,
+  "scale_response_s_per_step": [
+    null,
+    null
+  ],
+  "scale_response_steps": [
+    {
+      "step_start_s": 120,
+      "window_end_s": 480,
+      "baseline_desired": 1,
+      "scaled_up": false
+    },
+    {
+      "step_start_s": 480,
+      "window_end_s": 840,
+      "baseline_desired": 1,
+      "scaled_up": false
+    }
+  ],
+  "steps_total": 2,
+  "steps_scaled_up": 0,
+  "scale_response_mean_s": null,
+  "scale_response_definition": "seconds from the start of a load step (spike onset) to the first rise of the HPA desired replica count above its value at that moment, counted only if it occurs before the next step; mean over the steps in which it occurred",
+  "peak_replicas": 1,
+  "peak_pods": 1,
+  "time_to_peak_s_per_step": [
+    1.8578555583953857,
+    1.8765764236450195
+  ],
+  "time_to_peak_s": 1.8672159910202026,
+  "time_to_peak_definition": "seconds from the start of each load step to the first moment the replica count reached its maximum inside that step's window; mean over steps",
+  "scale_down_s": 1.8864121437072754,
+  "direction_changes": 0,
+  "replica_minutes": 14.234145788351695,
+  "cpu_ms_per_request": 14.157120536510254,
+  "failures_near_pod_removal": 0,
+  "inflight_server_over_client": 0.0032890354383160137,
+  "cpu_util_pct_mean": 159.8964705882353,
+  "cpu_util_pct_max": 200.4,
+  "mem_mi_per_pod_mean": 421.0305882352941,
+  "mem_mi_per_pod_max": 482.0,
+  "inflight_mean": 0.9294117647058824,
+  "inflight_max": 79.0,
+  "inflight_p95": 0.0,
+  "users_peak": 60,
+  "pod_startup_mean_s": null,
+  "pod_startup_max_s": null,
+  "per_spike_peak_pods": [
+    1,
+    1
+  ]
+}

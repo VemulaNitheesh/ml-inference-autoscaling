@@ -1,0 +1,63 @@
+{
+  "requests": 24002,
+  "failures": 8914,
+  "failure_rate": 0.37138571785684527,
+  "avg_ms": 4306.872081493209,
+  "p50_ms": 21.25,
+  "p95_ms": 10868.295,
+  "p99_ms": 10983.6,
+  "max_ms": 11002.1,
+  "throughput_rps": 28.580216252024126,
+  "slo_violation_rate": 0.4649612532288976,
+  "load_duration_s": 839.8117001056671,
+  "scale_response_s_per_step": [
+    41.86074924468994,
+    221.88894128799438
+  ],
+  "scale_response_steps": [
+    {
+      "step_start_s": 120,
+      "window_end_s": 480,
+      "baseline_desired": 1,
+      "scaled_up": true
+    },
+    {
+      "step_start_s": 480,
+      "window_end_s": 840,
+      "baseline_desired": 5,
+      "scaled_up": true
+    }
+  ],
+  "steps_total": 2,
+  "steps_scaled_up": 2,
+  "scale_response_mean_s": 131.87484526634216,
+  "scale_response_definition": "seconds from the start of a load step (spike onset) to the first rise of the HPA desired replica count above its value at that moment, counted only if it occurs before the next step; mean over the steps in which it occurred",
+  "peak_replicas": 6,
+  "peak_pods": 6,
+  "time_to_peak_s_per_step": [
+    177.8680920600891,
+    237.88982152938843
+  ],
+  "time_to_peak_s": 207.87895679473877,
+  "time_to_peak_definition": "seconds from the start of each load step to the first moment the replica count reached its maximum inside that step's window; mean over steps",
+  "scale_down_s": 281.9030578136444,
+  "direction_changes": 3,
+  "replica_minutes": 54.63635001182556,
+  "cpu_ms_per_request": 16.663504069849367,
+  "failures_near_pod_removal": 339,
+  "inflight_server_over_client": 0.046769453879326794,
+  "cpu_util_pct_mean": 54.44945107398568,
+  "cpu_util_pct_max": 321.20000000000005,
+  "mem_mi_per_pod_mean": 249.28305489260146,
+  "mem_mi_per_pod_max": 585.0,
+  "inflight_mean": 6.145584725536993,
+  "inflight_max": 193.0,
+  "inflight_p95": 37.0,
+  "users_peak": 60,
+  "pod_startup_mean_s": 6.111111111111111,
+  "pod_startup_max_s": 8.0,
+  "per_spike_peak_pods": [
+    5,
+    6
+  ]
+}
