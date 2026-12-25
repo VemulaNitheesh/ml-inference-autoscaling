@@ -62,3 +62,68 @@ machine-speed gate ratios before the runs: 0.96 to 1.09
 open-loop generator: 0 requests dropped by the in-flight cap, schedule lag p99 at most 2.7 ms
 
 wrote /home/iiitb/ml-inference-autoscaling/results/v4_analysis/per_run_v4.csv, medians_v4.csv, tests_v4.csv, order_effects_v4.csv, report_v4.txt
+  pushed
+[2026-12-25 19:05:03] push
+/home/iiitb/ml-inference-autoscaling/scripts/analyze_v4.py:66: RuntimeWarning: Mean of empty slice
+  pod.append(np.nanmean(sp) if sp else np.nan)
+MEDIANS PER CASE (primary metrics first)
+                runs  runs_without_scale_up  decision_time_s  slow_share_pct  replica_minutes  failed_share  slo_violation_duration_s  peak_replicas  rmin_per_1k_ok  cpu_ms_per_request  needed_emp1  under_emp  no_decision  pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
+block scaler                                                                                                                                                                                                                                                                                       
+d3    cpu-hpa      6                      0            50.87           39.14            52.70          0.28                     367.5            6.0            3.73               15.24        56.87        0.0          0.0                             0.76                                 0.01
+      keda         5                      5           180.00           99.92            14.23          0.95                     720.0            1.0           23.07               14.11          NaN        1.0          1.0                              NaN                                 0.01
+      keda-cpu     5                      0            45.88           47.35            50.70          0.34                     365.0            5.0            3.70               15.18        51.88        0.0          0.0                             0.68                                 0.01
+
+PRIMARY TESTS (9 tests; Holm within a block over 9, and over all)
+block          metric       a        b  n_a  n_b  median_a  median_b  A12_a_gt_b      p  p_holm_block  p_holm_all_primary
+   d3 decision_time_s cpu-hpa     keda    6    5   50.8668  180.0000      0.0000 0.0055        0.0440              0.0440
+   d3 decision_time_s cpu-hpa keda-cpu    6    5   50.8668   45.8755      0.6000 0.6623        1.0000              1.0000
+   d3 decision_time_s    keda keda-cpu    5    5  180.0000   45.8755      1.0000 0.0075        0.0525              0.0525
+   d3  slow_share_pct cpu-hpa     keda    6    5   39.1356   99.9213      0.0000 0.0080        0.0525              0.0525
+   d3  slow_share_pct cpu-hpa keda-cpu    6    5   39.1356   47.3453      0.5667 0.7922        1.0000              1.0000
+   d3  slow_share_pct    keda keda-cpu    5    5   99.9213   47.3453      1.0000 0.0119        0.0525              0.0525
+   d3 replica_minutes cpu-hpa     keda    6    5   52.7031   14.2341      1.0000 0.0043        0.0390              0.0390
+   d3 replica_minutes cpu-hpa keda-cpu    6    5   52.7031   50.7029      0.7000 0.3290        0.9870              0.9870
+   d3 replica_minutes    keda keda-cpu    5    5   14.2341   50.7029      0.0000 0.0079        0.0525              0.0525
+  significant after Holm within a block (<0.05): 2; over all: 2
+
+EXPLORATORY comparisons with raw p < 0.01 (no multiplicity claim): 10
+block                   metric       a        b  median_a  median_b      p
+   d3             failed_share cpu-hpa     keda    0.2820    0.9546 0.0043
+   d3             failed_share    keda keda-cpu    0.9546    0.3352 0.0079
+   d3 slo_violation_duration_s cpu-hpa     keda  367.5000  720.0000 0.0055
+   d3 slo_violation_duration_s    keda keda-cpu  720.0000  365.0000 0.0075
+   d3            peak_replicas cpu-hpa     keda    6.0000    1.0000 0.0049
+   d3            peak_replicas    keda keda-cpu    1.0000    5.0000 0.0065
+   d3           rmin_per_1k_ok cpu-hpa     keda    3.7280   23.0699 0.0043
+   d3           rmin_per_1k_ok    keda keda-cpu   23.0699    3.7028 0.0079
+   d3                under_emp cpu-hpa     keda    0.0000    1.0000 0.0022
+   d3                under_emp    keda keda-cpu    1.0000    0.0000 0.0040
+
+ORDER EFFECTS (repetition 1 against the rest; warm-up runs were discarded)
+block   scaler  failed_pct_run1  failed_pct_median_runs_2plus  runs_with_failures  spearman_run_vs_failed
+   d3  cpu-hpa            41.10                         24.14                   6                   -0.37
+   d3     keda            95.49                         95.46                   5                   -0.50
+   d3 keda-cpu            33.52                         29.20                   5                   -0.20
+
+DISCARDED WARM-UP RUNS
+             block   scaler  failed_pct  peak_replicas
+exp8_v4_open_amp3C  cpu-hpa       32.89              7
+exp8_v4_open_amp3C     keda       95.49              1
+exp8_v4_open_amp3C keda-cpu       36.03              6
+
+HOW OFTEN EACH SCALER RAN FIRST IN A REPETITION (random order check)
+block  repetitions  first_cpu-hpa  first_keda  first_keda-cpu
+   d3            6              4           1               1
+
+SHARE OF THE OFFERED RATE THAT EACH COUNTER SAW DURING THE SPIKES (median over runs)
+                pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
+block scaler                                                                        
+d3    cpu-hpa                              0.76                                 0.01
+      keda                                  NaN                                 0.01
+      keda-cpu                             0.68                                 0.01
+
+CENSORING: runs without any scale-up decision are counted as 180 s for decision_time_s (column runs_without_scale_up above).
+machine-speed gate ratios before the runs: 0.96 to 1.09
+open-loop generator: 0 requests dropped by the in-flight cap, schedule lag p99 at most 2.7 ms
+
+wrote /home/iiitb/ml-inference-autoscaling/results/v4_analysis/per_run_v4.csv, medians_v4.csv, tests_v4.csv, order_effects_v4.csv, report_v4.txt
