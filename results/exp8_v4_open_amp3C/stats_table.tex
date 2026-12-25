@@ -1,0 +1,15 @@
+\begin{tabular}{@{}llllrrr@{}}
+\toprule
+Metric & Load & A vs B & median A / B & $A_{12}$ & $p$ (Holm) & 95\% CI of diff \\
+\midrule
+p95 ms & bursty & HPA (CPU) vs KEDA & 1.08e+04 / 1.09e+04 & 0.00 & 0.001 & [-159, -78.3] \\
+p95 ms & bursty & HPA (CPU) vs KEDA (CPU) & 1.08e+04 / 1.08e+04 & 0.46 & 0.791 & [-60.7, 53.1] \\
+p95 ms & bursty & KEDA vs KEDA (CPU) & 1.09e+04 / 1.08e+04 & 1.00 & 0.001 & [75, 152] \\
+slo violation rate & bursty & HPA (CPU) vs KEDA & 0.405 / 0.974 & 0.00 & 0.001 & [-0.64, -0.499] \\
+slo violation rate & bursty & HPA (CPU) vs KEDA (CPU) & 0.405 / 0.43 & 0.48 & 0.910 & [-0.107, 0.0985] \\
+slo violation rate & bursty & KEDA vs KEDA (CPU) & 0.974 / 0.43 & 1.00 & 0.001 & [0.499, 0.645] \\
+replica minutes & bursty & HPA (CPU) vs KEDA & 54.7 / 14.2 & 1.00 & 0.001 & [34.8, 43.9] \\
+replica minutes & bursty & HPA (CPU) vs KEDA (CPU) & 54.7 / 51.8 & 0.66 & 0.241 & [-3.73, 7.68] \\
+replica minutes & bursty & KEDA vs KEDA (CPU) & 14.2 / 51.8 & 0.00 & 0.001 & [-40.4, -34.3] \\
+\bottomrule
+\end{tabular}
