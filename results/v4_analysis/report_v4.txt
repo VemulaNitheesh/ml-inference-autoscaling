@@ -5,7 +5,7 @@ d3    cpu-hpa         10                      0            50.87           44.44
       keda            10                     10           180.00           99.92            14.23          0.95                     720.0            1.0           23.09               14.17          NaN        1.0          1.0                              NaN                                 0.01
       keda-cpu        10                      0            42.86           47.43            51.82          0.34                     377.5            5.0            3.80               15.64        48.86        0.0          0.0                             0.70                                 0.01
 i3    cpu-hpa          2                      0            39.87           53.97            52.52          0.35                     392.5            5.5            4.29               16.09        43.87        0.0          0.0                             0.66                                 1.01
-      keda             1                      1           180.00           99.91            14.23          0.96                     720.0            1.0           22.96               14.00          NaN        1.0          1.0                              NaN                                 1.01
+      keda             3                      3           180.00           99.91            14.23          0.95                     720.0            1.0           22.96               14.12          NaN        1.0          1.0                              NaN                                 1.01
       keda-ingress     2                      0            24.88           42.52            42.59          0.32                     385.0            4.0            2.89               18.52        30.88        0.0          0.0                             0.69                                 1.01
 
 PRIMARY TESTS (9 tests; Holm within a block over 9, and over all)
@@ -42,7 +42,7 @@ block       scaler  failed_pct_run1  failed_pct_median_runs_2plus  runs_with_fai
    d3         keda            95.49                         95.46                  10                   -0.09
    d3     keda-cpu            33.52                         33.59                  10                    0.36
    i3      cpu-hpa            36.34                         33.16                   2                     NaN
-   i3         keda            95.50                           NaN                   1                     NaN
+   i3         keda            95.50                         95.49                   3                     NaN
    i3 keda-ingress            33.71                         29.69                   2                     NaN
 
 DISCARDED WARM-UP RUNS
@@ -57,7 +57,7 @@ exp9_v4_ingress_amp3C keda-ingress       29.79              4
 HOW OFTEN EACH SCALER RAN FIRST IN A REPETITION (random order check)
 block  repetitions  first_cpu-hpa  first_keda  first_keda-cpu  first_keda-ingress
    d3           10              6           2             2.0                 NaN
-   i3            2              2           0             NaN                 0.0
+   i3            3              2           1             NaN                 0.0
 
 SHARE OF THE OFFERED RATE THAT EACH COUNTER SAW DURING THE SPIKES (median over runs)
                     pod_counter_saw_frac_of_offered  ingress_counter_saw_frac_of_offered
