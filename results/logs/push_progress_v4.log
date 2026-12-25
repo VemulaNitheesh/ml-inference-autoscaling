@@ -920,3 +920,34 @@ machine-speed gate ratios before the runs: 0.96 to 1.09
 open-loop generator: 0 requests dropped by the in-flight cap, schedule lag p99 at most 2.7 ms
 
 wrote /home/iiitb/ml-inference-autoscaling/results/v4_analysis/per_run_v4.csv, medians_v4.csv, tests_v4.csv, order_effects_v4.csv, report_v4.txt
+[main f878b6a] v4 progress: progress   : 23 of 90 runs finished | about 26 h 48 min left (warm-ups not counted)
+ 42 files changed, 32214 insertions(+), 56 deletions(-)
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run8/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run8/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run8/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run8/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run8/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run8/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run8/timeseries.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run8/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run8/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run8/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run8/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run8/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run8/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda/bursty/run8/timeseries.csv
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+   6d0444e..f878b6a  main -> main
+  pushed
