@@ -1107,3 +1107,48 @@ machine-speed gate ratios before the runs: 0.96 to 1.09
 open-loop generator: 0 requests dropped by the in-flight cap, schedule lag p99 at most 2.7 ms
 
 wrote /home/iiitb/ml-inference-autoscaling/results/v4_analysis/per_run_v4.csv, medians_v4.csv, tests_v4.csv, order_effects_v4.csv, report_v4.txt
+[main 5c22ca0] v4 progress: progress   : 30 of 90 runs finished | about 24 h 0 min left (warm-ups not counted)
+ 56 files changed, 43645 insertions(+), 56 deletions(-)
+ create mode 100644 results/exp8_v4_open_amp3C/anomalies.csv
+ create mode 100644 results/exp8_v4_open_amp3C/comparison.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/aggregate.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run10/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run10/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run10/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run10/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run10/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/cpu-hpa/bursty/run10/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/figures/fig_cost_slo.png
+ create mode 100644 results/exp8_v4_open_amp3C/figures/fig_latency.png
+ create mode 100644 results/exp8_v4_open_amp3C/figures/fig_scaling.png
+ create mode 100644 results/exp8_v4_open_amp3C/figures/fig_timeline_bursty.png
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/aggregate.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/deployment.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/events.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/hpa.yaml
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/hpa_describe.log
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/meta.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/openloop.stdout
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/openloop_stats.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/platform_gate.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/pod_lifecycle.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/pods.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/requests.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/summary.json
+ create mode 100644 results/exp8_v4_open_amp3C/keda-cpu/bursty/run10/timeseries.csv
+ create mode 100644 results/exp8_v4_open_amp3C/keda/aggregate.csv
+ create mode 100644 results/exp8_v4_open_amp3C/pooled_latency.csv
+ create mode 100644 results/exp8_v4_open_amp3C/run_table.csv
+ create mode 100644 results/exp8_v4_open_amp3C/stats_table.tex
+ create mode 100644 results/exp8_v4_open_amp3C/stats_tests.csv
+ create mode 100644 results/warmup_v4_exp9_v4_ingress_amp3C/environment.json
+ create mode 100644 results/warmup_v4_exp9_v4_ingress_amp3C/keda/bursty/run1/deployment.yaml
+ create mode 100644 results/warmup_v4_exp9_v4_ingress_amp3C/keda/bursty/run1/hpa.yaml
+ create mode 100644 results/warmup_v4_exp9_v4_ingress_amp3C/keda/bursty/run1/openloop.stdout
+ create mode 100644 results/warmup_v4_exp9_v4_ingress_amp3C/keda/bursty/run1/platform_gate.json
+ create mode 100644 results/warmup_v4_exp9_v4_ingress_amp3C/keda/bursty/run1/pods.csv
+ create mode 100644 results/warmup_v4_exp9_v4_ingress_amp3C/keda/bursty/run1/requests.csv
+ create mode 100644 results/warmup_v4_exp9_v4_ingress_amp3C/keda/bursty/run1/timeseries.csv
+To https://github.com/VemulaNitheesh/ml-inference-autoscaling.git
+   521b670..5c22ca0  main -> main
+  pushed
