@@ -4,30 +4,30 @@ block scaler
 d3    cpu-hpa         10                      0            50.87           44.44            54.65          0.34                     370.0            6.5            3.96               15.30        56.87        0.0          0.0                             0.71                                 0.01
       keda            10                     10           180.00           99.92            14.23          0.95                     720.0            1.0           23.09               14.17          NaN        1.0          1.0                              NaN                                 0.01
       keda-cpu        10                      0            42.86           47.43            51.82          0.34                     377.5            5.0            3.80               15.64        48.86        0.0          0.0                             0.70                                 0.01
-i3    cpu-hpa          7                      0            51.86           50.73            52.54          0.36                     415.0            6.0            4.20               15.84        57.86        0.0          0.0                             0.67                                 1.01
+i3    cpu-hpa          8                      0            48.86           48.91            51.52          0.35                     392.5            6.0            4.18               15.82        54.86        0.0          0.0                             0.68                                 1.01
       keda             7                      7           180.00           99.91            14.23          0.95                     720.0            1.0           22.96               14.11          NaN        1.0          1.0                              NaN                                 1.01
-      keda-ingress     7                      0            21.87           40.77            42.60          0.31                     375.0            4.0            2.78               17.99        27.87        0.0          0.0                             0.70                                 1.01
+      keda-ingress     8                      0            21.87           40.70            42.59          0.31                     375.0            4.0            2.78               18.08        27.87        0.0          0.0                             0.69                                 1.01
 
 PRIMARY TESTS (18 tests; Holm within a block over 9, and over all)
 block          metric       a            b  n_a  n_b  median_a  median_b  A12_a_gt_b      p  p_holm_block  p_holm_all_primary
    d3 decision_time_s cpu-hpa         keda   10   10   50.8668  180.0000      0.0000 0.0001        0.0006              0.0011
-   d3 decision_time_s cpu-hpa     keda-cpu   10   10   50.8668   42.8619      0.6900 0.1620        0.4859              0.6479
+   d3 decision_time_s cpu-hpa     keda-cpu   10   10   50.8668   42.8619      0.6900 0.1620        0.4859              0.5215
    d3 decision_time_s    keda     keda-cpu   10   10  180.0000   42.8619      1.0000 0.0001        0.0006              0.0011
-   d3  slow_share_pct cpu-hpa         keda   10   10   44.4429   99.9236      0.0000 0.0002        0.0012              0.0028
+   d3  slow_share_pct cpu-hpa         keda   10   10   44.4429   99.9236      0.0000 0.0002        0.0012              0.0025
    d3  slow_share_pct cpu-hpa     keda-cpu   10   10   44.4429   47.4333      0.4800 0.9097        0.9097              0.9097
-   d3  slow_share_pct    keda     keda-cpu   10   10   99.9236   47.4333      1.0000 0.0002        0.0012              0.0028
-   d3 replica_minutes cpu-hpa         keda   10   10   54.6534   14.2341      1.0000 0.0002        0.0012              0.0028
-   d3 replica_minutes cpu-hpa     keda-cpu   10   10   54.6534   51.8198      0.6600 0.2413        0.4859              0.6479
-   d3 replica_minutes    keda     keda-cpu   10   10   14.2341   51.8198      0.0000 0.0002        0.0012              0.0028
-   i3 decision_time_s cpu-hpa         keda    7    7   51.8614  180.0000      0.0000 0.0011        0.0053              0.0085
-   i3 decision_time_s cpu-hpa keda-ingress    7    7   51.8614   21.8735      1.0000 0.0006        0.0052              0.0070
-   i3 decision_time_s    keda keda-ingress    7    7  180.0000   21.8735      1.0000 0.0011        0.0053              0.0085
-   i3  slow_share_pct cpu-hpa         keda    7    7   50.7297   99.9074      0.0000 0.0020        0.0061              0.0123
-   i3  slow_share_pct cpu-hpa keda-ingress    7    7   50.7297   40.7666      0.7143 0.2086        0.2086              0.6479
-   i3  slow_share_pct    keda keda-ingress    7    7   99.9074   40.7666      1.0000 0.0020        0.0061              0.0123
-   i3 replica_minutes cpu-hpa         keda    7    7   52.5365   14.2341      1.0000 0.0006        0.0052              0.0070
-   i3 replica_minutes cpu-hpa keda-ingress    7    7   52.5365   42.6024      1.0000 0.0006        0.0052              0.0070
-   i3 replica_minutes    keda keda-ingress    7    7   14.2341   42.6024      0.0000 0.0006        0.0052              0.0070
+   d3  slow_share_pct    keda     keda-cpu   10   10   99.9236   47.4333      1.0000 0.0002        0.0012              0.0025
+   d3 replica_minutes cpu-hpa         keda   10   10   54.6534   14.2341      1.0000 0.0002        0.0012              0.0025
+   d3 replica_minutes cpu-hpa     keda-cpu   10   10   54.6534   51.8198      0.6600 0.2413        0.4859              0.5215
+   d3 replica_minutes    keda     keda-cpu   10   10   14.2341   51.8198      0.0000 0.0002        0.0012              0.0025
+   i3 decision_time_s cpu-hpa         keda    8    7   48.8606  180.0000      0.0000 0.0008        0.0040              0.0064
+   i3 decision_time_s cpu-hpa keda-ingress    8    8   48.8606   21.8734      1.0000 0.0002        0.0014              0.0025
+   i3 decision_time_s    keda keda-ingress    7    8  180.0000   21.8734      1.0000 0.0008        0.0040              0.0064
+   i3  slow_share_pct cpu-hpa         keda    8    7   48.9080   99.9074      0.0000 0.0014        0.0042              0.0083
+   i3  slow_share_pct cpu-hpa keda-ingress    8    8   48.9080   40.6972      0.7344 0.1304        0.1304              0.5215
+   i3  slow_share_pct    keda keda-ingress    7    8   99.9074   40.6972      1.0000 0.0014        0.0042              0.0083
+   i3 replica_minutes cpu-hpa         keda    8    7   51.5198   14.2341      1.0000 0.0003        0.0022              0.0031
+   i3 replica_minutes cpu-hpa keda-ingress    8    8   51.5198   42.5858      1.0000 0.0002        0.0014              0.0025
+   i3 replica_minutes    keda keda-ingress    7    8   14.2341   42.5858      0.0000 0.0003        0.0022              0.0031
   significant after Holm within a block (<0.05): 14; over all: 14
 
 EXPLORATORY comparisons with raw p < 0.01 (no multiplicity claim): 27
@@ -44,30 +44,30 @@ block                   metric       a            b  median_a  median_b      p
    d3       cpu_ms_per_request    keda     keda-cpu   14.1663   15.6404 0.0028
    d3                under_emp cpu-hpa         keda    0.0000    1.0000 0.0000
    d3                under_emp    keda     keda-cpu    1.0000    0.0000 0.0000
-   i3             failed_share cpu-hpa         keda    0.3616    0.9550 0.0021
-   i3             failed_share    keda keda-ingress    0.9550    0.3058 0.0021
-   i3 slo_violation_duration_s cpu-hpa         keda  415.0000  720.0000 0.0011
-   i3 slo_violation_duration_s    keda keda-ingress  720.0000  375.0000 0.0009
-   i3            peak_replicas cpu-hpa         keda    6.0000    1.0000 0.0010
-   i3            peak_replicas cpu-hpa keda-ingress    6.0000    4.0000 0.0010
-   i3            peak_replicas    keda keda-ingress    1.0000    4.0000 0.0004
-   i3           rmin_per_1k_ok cpu-hpa         keda    4.1967   22.9583 0.0006
-   i3           rmin_per_1k_ok cpu-hpa keda-ingress    4.1967    2.7833 0.0012
-   i3           rmin_per_1k_ok    keda keda-ingress   22.9583    2.7833 0.0006
-   i3       cpu_ms_per_request cpu-hpa keda-ingress   15.8449   17.9865 0.0006
-   i3       cpu_ms_per_request    keda keda-ingress   14.1083   17.9865 0.0006
-   i3              needed_emp1 cpu-hpa keda-ingress   57.8620   27.8740 0.0006
-   i3                under_emp cpu-hpa         keda    0.0000    1.0000 0.0004
-   i3                under_emp    keda keda-ingress    1.0000    0.0000 0.0004
+   i3             failed_share cpu-hpa         keda    0.3493    0.9550 0.0014
+   i3             failed_share    keda keda-ingress    0.9550    0.3079 0.0014
+   i3 slo_violation_duration_s cpu-hpa         keda  392.5000  720.0000 0.0008
+   i3 slo_violation_duration_s    keda keda-ingress  720.0000  375.0000 0.0007
+   i3            peak_replicas cpu-hpa         keda    6.0000    1.0000 0.0007
+   i3            peak_replicas cpu-hpa keda-ingress    6.0000    4.0000 0.0004
+   i3            peak_replicas    keda keda-ingress    1.0000    4.0000 0.0002
+   i3           rmin_per_1k_ok cpu-hpa         keda    4.1835   22.9583 0.0003
+   i3           rmin_per_1k_ok cpu-hpa keda-ingress    4.1835    2.7759 0.0003
+   i3           rmin_per_1k_ok    keda keda-ingress   22.9583    2.7759 0.0003
+   i3       cpu_ms_per_request cpu-hpa keda-ingress   15.8178   18.0849 0.0002
+   i3       cpu_ms_per_request    keda keda-ingress   14.1083   18.0849 0.0003
+   i3              needed_emp1 cpu-hpa keda-ingress   54.8610   27.8735 0.0002
+   i3                under_emp cpu-hpa         keda    0.0000    1.0000 0.0002
+   i3                under_emp    keda keda-ingress    1.0000    0.0000 0.0002
 
 ORDER EFFECTS (repetition 1 against the rest; warm-up runs were discarded)
 block       scaler  failed_pct_run1  failed_pct_median_runs_2plus  runs_with_failures  spearman_run_vs_failed
    d3      cpu-hpa            41.10                         34.03                  10                    0.08
    d3         keda            95.49                         95.46                  10                   -0.09
    d3     keda-cpu            33.52                         33.59                  10                    0.36
-   i3      cpu-hpa            36.34                         34.66                   7                    0.21
+   i3      cpu-hpa            36.34                         33.70                   8                    0.10
    i3         keda            95.50                         95.49                   7                   -0.58
-   i3 keda-ingress            33.71                         30.53                   7                   -0.14
+   i3 keda-ingress            33.71                         30.58                   8                    0.07
 
 DISCARDED WARM-UP RUNS
                 block       scaler  failed_pct  peak_replicas
@@ -89,9 +89,9 @@ block scaler
 d3    cpu-hpa                                  0.71                                 0.01
       keda                                      NaN                                 0.01
       keda-cpu                                 0.70                                 0.01
-i3    cpu-hpa                                  0.67                                 1.01
+i3    cpu-hpa                                  0.68                                 1.01
       keda                                      NaN                                 1.01
-      keda-ingress                             0.70                                 1.01
+      keda-ingress                             0.69                                 1.01
 
 CENSORING: runs without any scale-up decision are counted as 180 s for decision_time_s (column runs_without_scale_up above).
 machine-speed gate ratios before the runs: 0.95 to 1.09
