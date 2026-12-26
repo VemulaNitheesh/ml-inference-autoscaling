@@ -1,0 +1,63 @@
+{
+  "requests": 24002,
+  "failures": 7238,
+  "failure_rate": 0.3015582034830431,
+  "avg_ms": 3502.5881468210982,
+  "p50_ms": 15.7,
+  "p95_ms": 10823.295,
+  "p99_ms": 10957.199,
+  "max_ms": 10990.5,
+  "throughput_rps": 28.580267295959004,
+  "slo_violation_rate": 0.354053828847596,
+  "load_duration_s": 839.810200214386,
+  "scale_response_s_per_step": [
+    21.87933850288391,
+    21.901614665985107
+  ],
+  "scale_response_steps": [
+    {
+      "step_start_s": 120,
+      "window_end_s": 480,
+      "baseline_desired": 1,
+      "scaled_up": true
+    },
+    {
+      "step_start_s": 480,
+      "window_end_s": 840,
+      "baseline_desired": 1,
+      "scaled_up": true
+    }
+  ],
+  "steps_total": 2,
+  "steps_scaled_up": 2,
+  "scale_response_mean_s": 21.89047658443451,
+  "scale_response_definition": "seconds from the start of a load step (spike onset) to the first rise of the HPA desired replica count above its value at that moment, counted only if it occurs before the next step; mean over the steps in which it occurred",
+  "peak_replicas": 4,
+  "peak_pods": 4,
+  "time_to_peak_s_per_step": [
+    67.88205003738403,
+    67.90399503707886
+  ],
+  "time_to_peak_s": 67.89302253723145,
+  "time_to_peak_definition": "seconds from the start of each load step to the first moment the replica count reached its maximum inside that step's window; mean over steps",
+  "scale_down_s": 173.92390823364258,
+  "direction_changes": 3,
+  "replica_minutes": 42.602791587511696,
+  "cpu_ms_per_request": 18.012020594129442,
+  "failures_near_pod_removal": 0,
+  "inflight_server_over_client": 0.037282619255804915,
+  "cpu_util_pct_mean": 54.93094669848846,
+  "cpu_util_pct_max": 121.39999999999999,
+  "mem_mi_per_pod_mean": 252.38882259347653,
+  "mem_mi_per_pod_max": 519.0,
+  "inflight_mean": 4.009546539379475,
+  "inflight_max": 246.0,
+  "inflight_p95": 1.1000000000000227,
+  "users_peak": 60,
+  "pod_startup_mean_s": 6.5,
+  "pod_startup_max_s": 7.0,
+  "per_spike_peak_pods": [
+    4,
+    4
+  ]
+}
